@@ -67,16 +67,160 @@ export class Blocks extends React.Component {
     let pagination;
 
     if (this.props.loading && !this.props.previousBlock) {
+      // alert(this.props.match.url)
       content = <LoadingIndicator />;
-    } else {
+    } else if((!this.props.loading) && (this.props.previousBlock) && (this.props.match.url === '/block/testnet')) {
+      // alert(this.props.match.url)
       const { blocks } = this.props.blocks;
       const list =
         isEmpty(blocks) || this.block > blocks[0].block + 9 ? (
-          // <NoOmniBlocks />
-          <NewBlockList blocks={blocks} />
+          <NoOmniBlocks />
         ) : (
-          // <BlockList blocks={blocks} />
-          <NewBlockList blocks={blocks} />
+          <BlockList blocks={blocks} />
+        );
+
+      content = <div>{list}</div>;
+
+      const pathname =
+        this.props.location.pathname.toLowerCase().indexOf('block') > -1
+          ? '/blocks/'
+          : '/';
+      const hashLink = blockNum => `${pathname}${blockNum}`;
+      const previousBlockSet = () => {
+        let result;
+        const previous = this.block - 10;
+        if (isEmpty(blocks)) {
+          result = previous > FIRST_BLOCK ? previous : FIRST_BLOCK;
+        } else if (this.block > blocks[0].block + 9) {
+          result = blocks[0].block;
+        } else {
+          result = blocks[blocks.length - 1].block - 1;
+        }
+        return result;
+      };
+
+      const nextBlockSet = () => {
+        let result;
+        if (isEmpty(blocks) || this.block > blocks[0].block + 9) {
+          result = (parseInt(this.block, 10) || FIRST_BLOCK) + 10;
+        } else {
+          result = blocks[0].block + 10;
+        }
+        return result;
+      };
+
+      const LinkPrevious = styled(A)``;
+      const LinkNext = (isEmpty(blocks) || this.props.latest > blocks[0].block)
+        ? styled(A)``
+        : styled(A)`
+          pointer-events: none;
+          text-decoration: none;
+          opacity: 0.5;
+          cursor: not-allowed;
+        `;
+
+      pagination = (
+        <Row>
+          <Col sm={{size:2,offset:1}}>
+            <h3>
+              <LinkPrevious href={hashLink(previousBlockSet())}>&lt;&lt; Older</LinkPrevious>
+            </h3>
+          </Col>
+          <Col sm={{size:2, offset:6}} className="text-right">
+            <h3>
+              <LinkNext href={hashLink(nextBlockSet())}>Newer &gt;&gt;</LinkNext>
+            </h3>
+          </Col>
+        </Row>
+      );
+    } else if((!this.props.loading) && (this.props.previousBlock) && (this.props.match.url === '/block/mainnet')) {
+      // alert(this.props.match.url)
+      const { blocks } = this.props.blocks;
+      const list =
+        isEmpty(blocks) || this.block > blocks[0].block + 9 ? (
+          <NoOmniBlocks />
+        ) : (
+          <BlockList blocks={blocks} />
+        );
+
+      content = <div>{list}</div>;
+
+      const pathname =
+        this.props.location.pathname.toLowerCase().indexOf('block') > -1
+          ? '/blocks/'
+          : '/';
+      const hashLink = blockNum => `${pathname}${blockNum}`;
+      const previousBlockSet = () => {
+        let result;
+        const previous = this.block - 10;
+        if (isEmpty(blocks)) {
+          result = previous > FIRST_BLOCK ? previous : FIRST_BLOCK;
+        } else if (this.block > blocks[0].block + 9) {
+          result = blocks[0].block;
+        } else {
+          result = blocks[blocks.length - 1].block - 1;
+        }
+        return result;
+      };
+
+      const nextBlockSet = () => {
+        let result;
+        if (isEmpty(blocks) || this.block > blocks[0].block + 9) {
+          result = (parseInt(this.block, 10) || FIRST_BLOCK) + 10;
+        } else {
+          result = blocks[0].block + 10;
+        }
+        return result;
+      };
+
+      const LinkPrevious = styled(A)``;
+      const LinkNext = (isEmpty(blocks) || this.props.latest > blocks[0].block)
+        ? styled(A)``
+        : styled(A)`
+          pointer-events: none;
+          text-decoration: none;
+          opacity: 0.5;
+          cursor: not-allowed;
+        `;
+
+      pagination = (
+        <Row>
+          <Col sm={{size:2,offset:1}}>
+            <h3>
+              <LinkPrevious href={hashLink(previousBlockSet())}>&lt;&lt; Older</LinkPrevious>
+            </h3>
+          </Col>
+          <Col sm={{size:2, offset:6}} className="text-right">
+            <h3>
+              <LinkNext href={hashLink(nextBlockSet())}>Newer &gt;&gt;</LinkNext>
+            </h3>
+          </Col>
+        </Row>
+      );
+    } else if((this.props.match.url === '/currency/testnet')) {
+
+      alert(this.props.match.url)
+
+      const list = <NewBlockList />;
+
+      content = <div>{list}</div>;
+
+    } else if((this.props.match.url === '/currency/mainnet')) {
+
+      const list = <NewBlockList />;
+
+      content = <div>{list}</div>;
+    
+    } else {
+
+      alert(this.props.match.url)
+
+      const { blocks } = this.props.blocks;
+      const list =
+        isEmpty(blocks) || this.block > blocks[0].block + 9 ? (
+          <NoOmniBlocks />
+        ) : (
+          <BlockList blocks={blocks} />
         );
 
       content = <div>{list}</div>;

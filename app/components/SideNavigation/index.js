@@ -28,7 +28,15 @@ const StyledTreeItem = withStyles((theme) => ({
       paddingLeft: 18,
       borderLeft: `1px dashed ${fade(theme.palette.text.primary, 0.4)}`,
     },
-}))((props) => <TreeItem {...props} className="treeitem-cover"/>);
+}))((props) => {
+    
+    if(props.label === 'Litecoin Mainnet' || props.label === 'Litecoin Testnet') {
+        return (<TreeItem {...props} className="treeitem-cover" onLabelClick={() => window.location = '/'} />)
+    }else if(props.label === 'LTC Production' || props.label === 'LTC Test') {
+        return (<TreeItem {...props} className="treeitem-cover" onLabelClick={() => window.location = '/properties/production'} />)
+    }
+    return (<TreeItem {...props} className="treeitem-cover" />)
+});
 
 const drawerWidth = 240;
   
@@ -203,10 +211,10 @@ export default function SideNavigation(props) {
                                                 <StyledTreeItem nodeId="1" label="Properties">
                                                     <div className="treeitem-inner-div-cover">
                                                         <StyledTreeItem nodeId="2" label="All properties" />
-                                                        <StyledTreeItem nodeId="2" label="Bitcoin Mainnet" />
-                                                        <StyledTreeItem nodeId="2" label="Bitcoin Testnet" />
-                                                        <StyledTreeItem nodeId="2" label="Litecoin Mainnet" />
-                                                        <StyledTreeItem nodeId="2" label="Litecoin Testnet" />
+                                                        <StyledTreeItem nodeId="2" label="LTC Production" />
+                                                        <StyledTreeItem nodeId="2" label="LTC Test" />
+                                                        <StyledTreeItem nodeId="2" label="BTC Production" />
+                                                        <StyledTreeItem nodeId="2" label="BTC Test" />
                                                     </div>
                                                 </StyledTreeItem>
                                             </div>

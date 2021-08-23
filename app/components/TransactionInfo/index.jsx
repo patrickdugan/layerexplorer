@@ -258,15 +258,15 @@ function TransactionInfo(props) {
               </td>
             </tr>
             <tr>
-              <td className="field">Bitcoin Fees</td>
+              <td className="field">Litecoin Fees</td>
               <td>
-                <span id="lfees">{props.fee} BTC</span>
+                <span id="lfees">{props.fee} LTC</span>
               </td>
             </tr>
             <tr>
-              <td className="field">Omni Layer Fees</td>
+              <td className="field">Tradelayer Layer Fees</td>
               <td>
-                <span id="lomnifees">0.00 OMNI</span>
+                <span id="lomnifees">0.00 TL</span>
               </td>
             </tr>
             <tr className="d-none">

@@ -79,6 +79,10 @@ class App extends React.Component {
         <ErrorBoundary>
           <Switch>
             <Route exact path="/:block(\d+)?" component={HomePage} />
+            <Route path="/block/testnet/:block(\d+)?" component={HomePage} />
+            <Route path="/block/mainnet/:block(\d+)?" component={HomePage} />
+            <Route path="/currency/testnet" component={HomePage} />
+            <Route path="/currency/mainnet" component={HomePage} />
             <Route path="/tx/:tx" component={TransactionDetail} />
             <Route path="/transactions/unconfirmed" component={Transactions} />
             <Route

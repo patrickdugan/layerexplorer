@@ -18,9 +18,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Run full test suite (verifiers, data integrity, HTTP/SSE API, static build)
+      - name: Run full test suite (verifiers, provenance, offline/static, HTTP+SSE API)
         run: npm test
-      - name: Build Netlify static bundle
-        run: npm run build
-      - name: Verify zero runtime deps, static artifacts, and path/secret scrubbing
-        run: node scripts/verify_dist.mjs
+      - name: Run standalone provenance & integrity auditor
+        run: npm run audit
+      - name: Build deterministic static bundle & verify checksums + scrubbing
+        run: npm run build && node scripts/verify_dist.mjs

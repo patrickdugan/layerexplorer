@@ -550,10 +550,11 @@
       "protocol": "utxoref",
       "kind": "BitVM3 Honest CSV=6 Timeout Settlement",
       "outcome": "SETTLED_AFTER_CSV",
-      "network": "isolated-regtest-core31",
+      "network": "local-bitcoin-regtest",
       "blockHeight": 117,
       "blockHash": "51e7c500bd141fe0d04e64442462840df22ea231e453d36104f6851f2eb30341",
       "vsize": 238,
+      "feeSats": null,
       "witnessBytes": 614,
       "leafId": "timeout-settlement",
       "standardRelay": true,
@@ -562,7 +563,9 @@
       "proofIds": [
         "utxoref-bitvm3-whir-dispute"
       ],
-      "summary": "BitVM3 Honest CSV=6 Timeout Settlement (NUMS Taproot 36,387-leaf bond; verifychain 4 0 verified; leaf timeout-settlement)"
+      "summary": "BitVM3 Honest CSV=6 Timeout Settlement on local Core 31.1 regtest (NUMS Taproot 36,387-leaf bond; verifychain 4 0 verified; leaf timeout-settlement)",
+      "sourceRef": "UTXO-Ref@58d995a037",
+      "sourceArtifact": "bitvm3/utxo_referee/fixtures/utxoref_v2_whir_bitvm_regtest_receipt.json"
     },
     {
       "txid": "f0004ba5685ba77b38130abdfa70579270447819ce76575b5b6e338cfb2c778c",
@@ -570,10 +573,11 @@
       "protocol": "utxoref",
       "kind": "BitVM3 L1 Slashing: Forged WHIR Cross-Proof Bridge",
       "outcome": "SLASHED_ON_L1_INPUT_BINDING",
-      "network": "isolated-regtest-core31",
+      "network": "local-bitcoin-regtest",
       "blockHeight": 119,
       "blockHash": "3a229f1f496cae14c36acbc9908377c51a8644d4449742b836751a28703f7e3e",
       "vsize": 254,
+      "feeSats": null,
       "witnessBytes": 678,
       "leafId": "input:whir_b00_lhs_0:0",
       "standardRelay": true,
@@ -582,7 +586,9 @@
       "proofIds": [
         "utxoref-bitvm3-whir-dispute"
       ],
-      "summary": "BitVM3 L1 Slashing: Forged WHIR Cross-Proof Bridge (NUMS Taproot 36,387-leaf bond; verifychain 4 0 verified; leaf input:whir_b00_lhs_0:0)"
+      "summary": "BitVM3 L1 Slashing: Forged WHIR Cross-Proof Bridge on local Core 31.1 regtest (NUMS Taproot 36,387-leaf bond; verifychain 4 0 verified; leaf input:whir_b00_lhs_0:0)",
+      "sourceRef": "UTXO-Ref@58d995a037",
+      "sourceArtifact": "bitvm3/utxo_referee/fixtures/utxoref_v2_whir_bitvm_regtest_receipt.json"
     },
     {
       "txid": "615256be6d4f8c3aafc50f906d29f5367f71bfabf933c53e54e301c0f01f206a",
@@ -590,10 +596,11 @@
       "protocol": "utxoref",
       "kind": "BitVM3 L1 Slashing: Fraudulent KoalaBear WHIR Gate",
       "outcome": "SLASHED_ON_L1_KOALABEAR_GATE",
-      "network": "isolated-regtest-core31",
+      "network": "local-bitcoin-regtest",
       "blockHeight": 121,
       "blockHash": "7e8e1f4848090f8439078711630c4d063018b55a553d5212b34acc4fcf1b5bce",
       "vsize": 288,
+      "feeSats": null,
       "witnessBytes": 812,
       "leafId": "gate:937:00:1",
       "standardRelay": true,
@@ -602,7 +609,9 @@
       "proofIds": [
         "utxoref-bitvm3-whir-dispute"
       ],
-      "summary": "BitVM3 L1 Slashing: Fraudulent KoalaBear WHIR Gate (NUMS Taproot 36,387-leaf bond; verifychain 4 0 verified; leaf gate:937:00:1)"
+      "summary": "BitVM3 L1 Slashing: Fraudulent KoalaBear WHIR Gate on local Core 31.1 regtest (NUMS Taproot 36,387-leaf bond; verifychain 4 0 verified; leaf gate:937:00:1)",
+      "sourceRef": "UTXO-Ref@58d995a037",
+      "sourceArtifact": "bitvm3/utxo_referee/fixtures/utxoref_v2_whir_bitvm_regtest_receipt.json"
     },
     {
       "txid": "f797083ae008afbf13d10565030fd827afb918f531d67f49219545a62bdad8d3",
@@ -610,10 +619,11 @@
       "protocol": "utxoref",
       "kind": "BitVM3 L1 Slashing: Operator Wire Equivocation",
       "outcome": "SLASHED_ON_L1_EQUIVOCATION",
-      "network": "isolated-regtest-core31",
+      "network": "local-bitcoin-regtest",
       "blockHeight": 123,
       "blockHash": "2907cba62fb064aec66867b3882ed0ff835017c5a15af8634502e27b9ed99ec1",
       "vsize": 271,
+      "feeSats": null,
       "witnessBytes": 745,
       "leafId": "equivocation:whir_b03_lhs_0",
       "standardRelay": true,
@@ -622,7 +632,9 @@
       "proofIds": [
         "utxoref-bitvm3-whir-dispute"
       ],
-      "summary": "BitVM3 L1 Slashing: Operator Wire Equivocation (NUMS Taproot 36,387-leaf bond; verifychain 4 0 verified; leaf equivocation:whir_b03_lhs_0)"
+      "summary": "BitVM3 L1 Slashing: Operator Wire Equivocation on local Core 31.1 regtest (NUMS Taproot 36,387-leaf bond; verifychain 4 0 verified; leaf equivocation:whir_b03_lhs_0)",
+      "sourceRef": "UTXO-Ref@58d995a037",
+      "sourceArtifact": "bitvm3/utxo_referee/fixtures/utxoref_v2_whir_bitvm_regtest_receipt.json"
     }
   ],
   "arkZkMiniscript": {
@@ -823,6 +835,7 @@
       "proofSystem": "shinigami-stwo",
       "outcomeCount": 17,
       "materializedCetCount": 0,
+      "proofBytes": 9307296,
       "bindingCommitment": "0x41036c6cd88532a744f6c90940aa477b8c11b0b",
       "verified": true
     },
@@ -832,6 +845,7 @@
       "proofSystem": "shinigami-stwo",
       "outcomeCount": 101,
       "materializedCetCount": 0,
+      "proofBytes": null,
       "bindingCommitment": "0x456e99ebacae5d27d9c5c9cd19b8a3c5284a95d",
       "verified": false
     },
@@ -841,6 +855,7 @@
       "proofSystem": "shinigami-stwo",
       "outcomeCount": 1001,
       "materializedCetCount": 0,
+      "proofBytes": null,
       "bindingCommitment": "0x4f93008734940d8c265867ddb65e1b7d8bd80fc",
       "verified": false
     }
@@ -877,7 +892,7 @@
           "sha256_binding"
         ],
         "sorryCount": 0,
-        "githubUrl": "UTXORefAxioms.lean"
+        "githubUrl": "https://github.com/patrickdugan/UTXO-Ref/blob/58d995a037359933f808d0cfb74c16ff14936862/formal/UTXORefAxioms.lean"
       },
       {
         "file": "formal/UTXORefFormal.lean",
@@ -887,7 +902,7 @@
         "theorems": [],
         "axioms": [],
         "sorryCount": 0,
-        "githubUrl": "UTXORefFormal.lean"
+        "githubUrl": "https://github.com/patrickdugan/UTXO-Ref/blob/58d995a037359933f808d0cfb74c16ff14936862/formal/UTXORefFormal.lean"
       },
       {
         "file": "formal/UTXORefFormal/Adaptor.lean",
@@ -930,7 +945,7 @@
         ],
         "axioms": [],
         "sorryCount": 0,
-        "githubUrl": "Adaptor.lean"
+        "githubUrl": "https://github.com/patrickdugan/UTXO-Ref/blob/58d995a037359933f808d0cfb74c16ff14936862/formal/UTXORefFormal/Adaptor.lean"
       },
       {
         "file": "formal/UTXORefFormal/BitVM.lean",
@@ -973,7 +988,7 @@
         ],
         "axioms": [],
         "sorryCount": 0,
-        "githubUrl": "BitVM.lean"
+        "githubUrl": "https://github.com/patrickdugan/UTXO-Ref/blob/58d995a037359933f808d0cfb74c16ff14936862/formal/UTXORefFormal/BitVM.lean"
       },
       {
         "file": "formal/UTXORefFormal/EspressoAccounting.lean",
@@ -1007,7 +1022,7 @@
         ],
         "axioms": [],
         "sorryCount": 0,
-        "githubUrl": "EspressoAccounting.lean"
+        "githubUrl": "https://github.com/patrickdugan/UTXO-Ref/blob/58d995a037359933f808d0cfb74c16ff14936862/formal/UTXORefFormal/EspressoAccounting.lean"
       },
       {
         "file": "formal/UTXORefFormal/EspressoProfile.lean",
@@ -1033,7 +1048,7 @@
         ],
         "axioms": [],
         "sorryCount": 0,
-        "githubUrl": "EspressoProfile.lean"
+        "githubUrl": "https://github.com/patrickdugan/UTXO-Ref/blob/58d995a037359933f808d0cfb74c16ff14936862/formal/UTXORefFormal/EspressoProfile.lean"
       },
       {
         "file": "formal/UTXORefFormal/OneShot.lean",
@@ -1076,7 +1091,7 @@
         ],
         "axioms": [],
         "sorryCount": 0,
-        "githubUrl": "OneShot.lean"
+        "githubUrl": "https://github.com/patrickdugan/UTXO-Ref/blob/58d995a037359933f808d0cfb74c16ff14936862/formal/UTXORefFormal/OneShot.lean"
       },
       {
         "file": "formal/UTXORefFormal/Signer.lean",
@@ -1110,7 +1125,7 @@
         ],
         "axioms": [],
         "sorryCount": 0,
-        "githubUrl": "Signer.lean"
+        "githubUrl": "https://github.com/patrickdugan/UTXO-Ref/blob/58d995a037359933f808d0cfb74c16ff14936862/formal/UTXORefFormal/Signer.lean"
       },
       {
         "file": "formal/UTXORefFormal/TxSet.lean",
@@ -1140,7 +1155,7 @@
         ],
         "axioms": [],
         "sorryCount": 0,
-        "githubUrl": "TxSet.lean"
+        "githubUrl": "https://github.com/patrickdugan/UTXO-Ref/blob/58d995a037359933f808d0cfb74c16ff14936862/formal/UTXORefFormal/TxSet.lean"
       },
       {
         "file": "formal/UTXORefFormal/WhirBitVMDispute.lean",
@@ -1167,7 +1182,7 @@
         ],
         "axioms": [],
         "sorryCount": 0,
-        "githubUrl": "WhirBitVMDispute.lean"
+        "githubUrl": "https://github.com/patrickdugan/UTXO-Ref/blob/58d995a037359933f808d0cfb74c16ff14936862/formal/UTXORefFormal/WhirBitVMDispute.lean"
       },
       {
         "file": "formal/UTXORefFormal/WhirClearingV3.lean",
@@ -1186,7 +1201,7 @@
         ],
         "axioms": [],
         "sorryCount": 0,
-        "githubUrl": "WhirClearingV3.lean"
+        "githubUrl": "https://github.com/patrickdugan/UTXO-Ref/blob/58d995a037359933f808d0cfb74c16ff14936862/formal/UTXORefFormal/WhirClearingV3.lean"
       }
     ]
   }

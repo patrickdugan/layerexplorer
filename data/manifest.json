@@ -1,31 +1,42 @@
 {
   "schema": "layerexplorer-v4-ecosystem-manifest",
-  "version": "4.0.0",
+  "version": "4.0.0-rc1",
   "domain": "layerexplorer.com",
-  "ingestedAtUtc": "2026-12-24T05:38:33.087Z",
+  "ingestedAtUtc": "2026-12-24T07:03:13.394Z",
+  "snapshotStaleAfterDays": 7,
+  "dataFileSha256": {
+    "tradelayer.json": "7b32274f5bd4dba0a43daf87d143b072f299046cd729b6500bb28a57d06429f1",
+    "lightninger.json": "72b4b2f86929f0fb5b11973bce2740716a2c034bef9ee3666b6d8aa9390a09ef",
+    "utxoref.json": "9bcf18e9806ed220a82d2aba95c1a9ae1e54ff0a9bffc99348f4d1e6417d3e69",
+    "proofs.json": "7466f005fd27e512bd29ceb6d63a39c49b8b874e6f9e6c8d550a5de8466b22c2"
+  },
   "sourcePins": {
     "tradelayerRustBaseline": {
       "repo": "patrickdugan/TradeLayer-Rust",
       "branch": "codex/espresso-whir-oracle-custody",
       "commit": "a67ffa7f2471af1631f0b55a19550f7553ce49d2",
-      "pr": 164
+      "pr": 164,
+      "url": "https://github.com/patrickdugan/TradeLayer-Rust/commit/a67ffa7f2471af1631f0b55a19550f7553ce49d2"
     },
     "tradelayerRustTestnet4": {
       "repo": "patrickdugan/TradeLayer-Rust",
       "branch": "feat/testnet4-whir-readiness",
       "commit": "fc87c6b465f9019a37ffcb4caa810a4c9cb46a50",
-      "pr": 165
+      "pr": 165,
+      "url": "https://github.com/patrickdugan/TradeLayer-Rust/commit/fc87c6b465f9019a37ffcb4caa810a4c9cb46a50"
     },
     "satsHedgeZero": {
       "repo": "patrickdugan/SatsHedgeZero",
       "branch": "main",
-      "commit": "c6e99c5a7e58848400b8e930a44ae4b9fc8ebf92"
+      "commit": "c6e99c5a7e58848400b8e930a44ae4b9fc8ebf92",
+      "url": "https://github.com/patrickdugan/SatsHedgeZero/commit/c6e99c5a7e58848400b8e930a44ae4b9fc8ebf92"
     },
     "utxoRef": {
       "repo": "patrickdugan/UTXO-Ref",
       "branch": "feat/bitvm3-whir-l1-dispute",
       "commit": "58d995a037359933f808d0cfb74c16ff14936862",
-      "pr": 17
+      "pr": 17,
+      "url": "https://github.com/patrickdugan/UTXO-Ref/commit/58d995a037359933f808d0cfb74c16ff14936862"
     }
   },
   "counts": {
@@ -44,13 +55,39 @@
     "totalZkProofSuites": 11,
     "whirV3BridgesVerified": 12
   },
+  "canonicalNetworks": [
+    {
+      "id": "public-bitcoin-testnet4",
+      "label": "PUBLIC TESTNET4",
+      "livePublic": true,
+      "note": "Valueless public tBTC4; SatsHedgeZero historical txids currently return HTTP 404 on mempool.space/testnet4 (#162,934 reorged); TradeLayer headers #168,015..#168,034 verified live on canonical chain."
+    },
+    {
+      "id": "isolated-bip325-signet",
+      "label": "ISOLATED SIGNET",
+      "livePublic": false,
+      "note": "Local Bitcoin Core 31.1 BIP-325 challenge-51 Signet (-acceptnonstdtxn=0, connections=0, zero public peers)."
+    },
+    {
+      "id": "local-bitcoin-regtest",
+      "label": "LOCAL REGTEST",
+      "livePublic": false,
+      "note": "Disposable local Bitcoin Core 31.1 regtest (-acceptnonstdtxn=0, connections=0)."
+    },
+    {
+      "id": "offline-verification-corpus",
+      "label": "OFFLINE CORPUS",
+      "livePublic": false,
+      "note": "Offline theorem/circuit verification receipts (zero chain broadcast)."
+    }
+  ],
   "qualificationBoundaries": {
     "productionQualified": false,
     "mainnetFundedVerdictBinding": false,
     "tradelayerPublicTestnet4Qualified": false,
     "fullWhirL1ScriptVerified": false,
     "tradelayerCustodyModel": "offchain-6proof-whir-gated-espresso-signer-quorum (isolated BIP-325 Signet)",
-    "lightningerLiveNetwork": "public Bitcoin Testnet4 (tBTC4, valueless) + Core regtest",
-    "utxorefBitvm3L1Scope": "Bitcoin L1 Tapscript enforces 7,144-gate WHIR claim-binding + 31-bit KoalaBear fold + equivocation slashing on Core 31.1 regtest; full 6.89B-gate WHIR verifier remains off-chain"
+    "lightningerLiveNetwork": "public Bitcoin Testnet4 receipts (historical txids 404 on mempool.space today) + local Core regtest",
+    "utxorefBitvm3L1Scope": "Bitcoin L1 Tapscript enforces 7,144-gate WHIR claim-binding + 31-bit KoalaBear fold + equivocation slashing on local Core 31.1 regtest; full 6.89B-gate WHIR verifier remains off-chain"
   }
 }

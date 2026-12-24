@@ -1,9 +1,13 @@
 #!/usr/bin/env node
 /**
- * Verifies the built Netlify static bundle (`dist/`) exists, has zero external
- * runtime dependencies, and contains zero unscrubbed local host paths or secrets.
+ * Verifies the built static bundle (`dist/`):
+ *   1. Zero external runtime dependencies in package.json
+ *   2. Every required asset + release-checksums.json exists and hashes match byte-for-byte
+ *   3. Zero external font/CDN script tags (100% offline-safe)
+ *   4. Zero unscrubbed local host paths, secrets, or disallowed mentions
  */
 
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -21,6 +25,7 @@ const required = [
   'dist/app.js',
   'dist/styles.css',
   'dist/_redirects',
+  'dist/release-checksums.json',
   'dist/assets/logo.svg',
   'dist/assets/favicon.svg',
   'dist/lib/verifiers.mjs',
@@ -35,6 +40,22 @@ for (const rel of required) {
   if (!fs.existsSync(path.join(ROOT, rel))) {
     throw new Error(`Missing static build artifact: ${rel}`);
   }
+}
+
+// Verify release-checksums.json matches every file in dist/
+const checksums = JSON.parse(fs.readFileSync(path.join(ROOT, 'dist', 'release-checksums.json'), 'utf8'));
+for (const [rel, meta] of Object.entries(checksums.files || {})) {
+  const buf = fs.readFileSync(path.join(ROOT, 'dist', rel));
+  const actual = crypto.createHash('sha256').update(buf).digest('hex');
+  if (actual !== meta.sha256 || buf.length !== meta.bytes) {
+    throw new Error(`Checksum mismatch in dist/${rel}: expected ${meta.sha256}, got ${actual}`);
+  }
+}
+
+// Enforce zero external third-party stylesheets/fonts/scripts in index.html (100% offline-safe)
+const indexHtml = fs.readFileSync(path.join(ROOT, 'dist', 'index.html'), 'utf8');
+if (/fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr|unpkg\.com/i.test(indexHtml)) {
+  throw new Error('dist/index.html must not depend on external third-party CDN/font origins for offline safety');
 }
 
 const forbidden = [
@@ -68,4 +89,4 @@ if (bad.length > 0) {
   throw new Error(`Unscrubbed tokens found in dist/: ${JSON.stringify(bad)}`);
 }
 
-console.log('VERIFY_DIST=PASS (zero runtime deps, all static artifacts present, 100% scrubbed)');
+console.log(`VERIFY_DIST=PASS (zero runtime deps, ${Object.keys(checksums.files).length} checksummed static artifacts verified, offline-safe, 100% scrubbed)`);

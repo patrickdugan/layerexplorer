@@ -1,16 +1,17 @@
 /**
- * LayerExplorer v4 (`layerexplorer.com`) — Unified TradeLayer, Lightninger (SatsHedgeZero),
+ * LayerExplorer v4 RC (`layerexplorer.com`) — Unified TradeLayer, Lightninger (SatsHedgeZero),
  * and UTXO-Ref / BitVM3 ZK Proof Explorer Frontend.
  *
- * Dual-mode architecture:
+ * Dual-mode, offline-capable architecture:
  *   - Live Node Server mode: uses `/api/*` + `/api/stream` SSE + live Testnet4 proxy.
- *   - Static Netlify mode: loads `/data/*.json` directly and executes pure-JS verifiers
- *     from `/lib/verifiers.mjs` & `/lib/search.mjs` 100% client-side with zero backend.
+ *   - Static Netlify/Nginx mode: detects non-JSON `/api/health` cleanly (0 console errors),
+ *     loads `/data/*.json` directly, and executes pure-JS verifiers 100% client-side offline.
+ *   - Supports both hash routing (`#/tradelayer`) and direct SPA path routing (`/tradelayer`),
+ *     explicit stale/offline/unavailable states, and an accessible 404 route view.
  */
 
 import {
   KOALABEAR_PRIME,
-  WHIR_V3_BRIDGES,
   verifyWhirClearingReportV3,
   verifyBitcoinHeaderPow,
   verifyKoalaBearFold,
@@ -25,6 +26,9 @@ const shortHash = (h, lead = 10, tail = 6) => (!h ? '—' : h.length > lead + ta
 
 const state = {
   mode: 'loading', // 'live' | 'static'
+  online: typeof navigator === 'undefined' ? true : navigator.onLine !== false,
+  sseState: 'idle', // 'idle' | 'connected' | 'disconnected'
+  liveT4Error: null,
   datasets: null,
   index: null,
   connectors: null,
@@ -59,88 +63,168 @@ function protoBadge(proto) {
 
 function networkBadge(net) {
   const n = String(net || '').toLowerCase();
-  if (n.includes('testnet4') && !n.includes('local')) return `<span class="badge b-shz">${esc(net)}</span>`;
-  if (n.includes('signet')) return `<span class="badge b-zk">${esc(net)}</span>`;
-  if (n.includes('regtest') || n.includes('local')) return `<span class="badge b-utxo">${esc(net)}</span>`;
+  if (n === 'public-bitcoin-testnet4') {
+    return '<span class="badge b-shz" title="Public Bitcoin Testnet4 (valueless tBTC4)">PUBLIC TESTNET4</span>';
+  }
+  if (n === 'isolated-bip325-signet' || n.includes('signet')) {
+    return '<span class="badge b-zk" title="Local isolated BIP-325 challenge-51 Signet (zero public peers)">ISOLATED SIGNET</span>';
+  }
+  if (n === 'local-bitcoin-regtest' || n.includes('regtest')) {
+    return '<span class="badge b-utxo" title="Disposable local Bitcoin Core 31.1 regtest (zero public peers)">LOCAL REGTEST</span>';
+  }
+  if (n === 'offline-verification-corpus' || n.includes('offline')) {
+    return '<span class="badge b-muted" title="Offline cryptographic verification corpus">OFFLINE CORPUS</span>';
+  }
   return `<span class="badge b-muted">${esc(net)}</span>`;
+}
+
+function publicStatusBadge(status) {
+  if (!status || status === 'LOCAL_REGTEST_ONLY') return '';
+  if (status === 'REORGED_ANCHOR_AND_TX_404') {
+    return '<span class="badge b-bad" title="Anchor block #162,934 was reorged on public Testnet4 and txid returns HTTP 404 today">ANCHOR REORGED · TX 404</span>';
+  }
+  if (status === 'NOT_FOUND_ON_PUBLIC_MEMPOOL_404') {
+    return '<span class="badge b-warn" title="Receipt recorded mempool acceptance at capture; txid currently returns HTTP 404 on mempool.space/testnet4">PUBLIC MEMPOOL 404</span>';
+  }
+  return `<span class="badge b-muted">${esc(status)}</span>`;
 }
 
 function copyHashHtml(hash, href = null, lead = 10, tail = 6) {
   if (!hash) return '<span class="muted">—</span>';
   const label = shortHash(hash, lead, tail);
-  const link = href ? `<a class="mono" href="${esc(href)}" title="${esc(hash)}">${esc(label)}</a>` : `<span class="mono" title="${esc(hash)}">${esc(label)}</span>`;
-  return `<span class="copy-hash">${link}<button class="copy-btn" type="button" data-copy="${esc(hash)}" title="Copy full hash">copy</button></span>`;
+  const link = href
+    ? `<a class="mono" href="${esc(href)}" title="${esc(hash)}">${esc(label)}</a>`
+    : `<span class="mono" title="${esc(hash)}">${esc(label)}</span>`;
+  return `<span class="copy-hash">${link}<button class="copy-btn" type="button" data-copy="${esc(hash)}" aria-label="Copy full hash ${esc(label)}">copy</button></span>`;
+}
+
+function updateFreshnessBar() {
+  const bar = $('#freshness-bar');
+  const inner = $('#freshness-inner');
+  const pill = $('#runtime-mode-pill');
+  if (!bar || !inner) return;
+
+  const manifest = state.datasets?.manifest;
+  const ingestedUtc = manifest?.ingestedAtUtc || null;
+  const staleDays = manifest?.snapshotStaleAfterDays ?? 7;
+  let ageDays = null;
+  let isStale = false;
+  if (ingestedUtc) {
+    ageDays = Math.max(0, (Date.now() - Date.parse(ingestedUtc)) / 86_400_000);
+    isStale = ageDays > staleDays;
+  }
+
+  const snapLabel = ingestedUtc ? `Pinned snapshot: ${ingestedUtc.replace('T', ' ').slice(0, 19)} UTC` : 'Pinned snapshot';
+  let statusClass = '';
+  let leftMsg = '';
+  let rightMsg = '';
+
+  if (!state.online) {
+    statusClass = 'offline';
+    leftMsg = `OFFLINE MODE — Live public Testnet4 lookups unavailable. ${snapLabel}. All pure-JS client verifiers remain 100% operational offline.`;
+    if (pill) { pill.textContent = 'OFFLINE · CLIENT VERIFIER'; pill.className = 'pill pill-mode offline'; }
+  } else if (state.mode === 'live') {
+    const sseNote = state.sseState === 'disconnected' ? 'SSE disconnected (retrying)' : 'SSE live';
+    const t4Note = state.liveT4Tip
+      ? `Live Testnet4 #${fmt(state.liveT4Tip.height, 0)} (${state.liveT4Tip.recommendedFees?.fastestFee ?? '?'} sat/vB)`
+      : state.liveT4Error
+        ? `Live Testnet4 unreachable (${state.liveT4Error}) — showing pinned snapshot`
+        : 'Live Testnet4 probe pending';
+    statusClass = (isStale || state.liveT4Error || state.sseState === 'disconnected') ? 'degraded' : '';
+    leftMsg = `${snapLabel}${isStale ? ` [STALE >${staleDays}d]` : ''} · ${sseNote}`;
+    rightMsg = t4Note;
+    if (pill) { pill.textContent = 'LIVE API + SSE'; pill.className = 'pill pill-mode live'; }
+  } else {
+    statusClass = isStale ? 'degraded' : '';
+    leftMsg = `STATIC SNAPSHOT MODE (no backend required) · ${snapLabel}${isStale ? ` [STALE >${staleDays}d — re-run npm run ingest]` : ''}`;
+    rightMsg = 'Pure-JS client verifiers active · Live Testnet4 on-demand via mempool.space';
+    if (pill) { pill.textContent = 'STATIC CLIENT VERIFIER'; pill.className = 'pill pill-mode static'; }
+  }
+
+  bar.className = `freshness-bar${statusClass ? ` ${statusClass}` : ''}`;
+  inner.innerHTML = `<span>${esc(leftMsg)}</span><span>${esc(rightMsg)}</span>`;
 }
 
 // ============================================================================
-// BOOTSTRAP DATA LOADING (Auto-detect Live Server vs Static Netlify)
+// BOOTSTRAP DATA LOADING (Zero-Error Static/Netlify Detection)
 // ============================================================================
 
-async function fetchJson(url) {
+async function fetchJsonStrict(url) {
   const r = await fetch(url, { cache: 'no-store' });
+  const ct = (r.headers.get('content-type') || '').toLowerCase();
   if (!r.ok) throw new Error(`HTTP ${r.status} for ${url}`);
+  if (!ct.includes('application/json') && !url.endsWith('.json')) {
+    throw new Error(`Non-JSON response (${ct || 'unknown'}) for ${url}`);
+  }
   return r.json();
 }
 
-async function bootstrap() {
-  const pill = $('#runtime-mode-pill');
+async function detectLiveServer() {
   try {
-    const health = await fetchJson('/api/health');
-    if (health && health.ok) {
-      state.mode = 'live';
-      state.connectors = health.connectors;
-      const [manifest, tradelayer, lightninger, utxoref, proofs] = await Promise.all([
-        fetchJson('/data/manifest.json'),
-        fetchJson('/api/tradelayer'),
-        fetchJson('/api/lightninger'),
-        fetchJson('/api/utxoref'),
-        fetchJson('/api/proofs?bundles=1')
-      ]);
-      state.datasets = { manifest, tradelayer, lightninger, utxoref, proofs };
-      if (pill) {
-        pill.textContent = 'LIVE API + SSE';
-        pill.className = 'pill pill-mode live';
-      }
-      connectSse();
-      fetchLiveTipAsync();
-    }
+    const r = await fetch('/api/health', { cache: 'no-store' });
+    const ct = (r.headers.get('content-type') || '').toLowerCase();
+    if (!r.ok || !ct.includes('application/json')) return null;
+    const j = await r.json();
+    return j && j.ok ? j : null;
   } catch {
-    // Graceful static mode (Netlify / static hosting)
-    state.mode = 'static';
+    return null;
+  }
+}
+
+async function bootstrap() {
+  const health = await detectLiveServer();
+  if (health) {
+    state.mode = 'live';
+    state.connectors = health.connectors;
     const [manifest, tradelayer, lightninger, utxoref, proofs] = await Promise.all([
-      fetchJson('/data/manifest.json'),
-      fetchJson('/data/tradelayer.json'),
-      fetchJson('/data/lightninger.json'),
-      fetchJson('/data/utxoref.json'),
-      fetchJson('/data/proofs.json')
+      fetchJsonStrict('/data/manifest.json'),
+      fetchJsonStrict('/api/tradelayer'),
+      fetchJsonStrict('/api/lightninger'),
+      fetchJsonStrict('/api/utxoref'),
+      fetchJsonStrict('/api/proofs?bundles=1')
     ]);
     state.datasets = { manifest, tradelayer, lightninger, utxoref, proofs };
-    if (pill) {
-      pill.textContent = 'STATIC CLIENT VERIFIER';
-      pill.className = 'pill pill-mode static';
-    }
+    connectSse();
+    fetchLiveTipAsync();
+  } else {
+    state.mode = 'static';
+    const [manifest, tradelayer, lightninger, utxoref, proofs] = await Promise.all([
+      fetchJsonStrict('/data/manifest.json'),
+      fetchJsonStrict('/data/tradelayer.json'),
+      fetchJsonStrict('/data/lightninger.json'),
+      fetchJsonStrict('/data/utxoref.json'),
+      fetchJsonStrict('/data/proofs.json')
+    ]);
+    state.datasets = { manifest, tradelayer, lightninger, utxoref, proofs };
   }
   state.index = buildIndex(state.datasets);
+  updateFreshnessBar();
 }
 
 function connectSse() {
   if (typeof EventSource === 'undefined') return;
   try {
     const es = new EventSource('/api/stream');
-    es.addEventListener('ready', () => {});
-    es.onerror = () => es.close();
+    es.addEventListener('ready', () => { state.sseState = 'connected'; updateFreshnessBar(); });
+    es.onerror = () => { state.sseState = 'disconnected'; updateFreshnessBar(); es.close(); };
   } catch {}
 }
 
 async function fetchLiveTipAsync() {
+  if (!state.online) return;
   try {
-    const tip = await fetchJson('/api/live/testnet4/tip');
+    const tip = await fetchJsonStrict('/api/live/testnet4/tip');
     if (tip && tip.ok) {
       state.liveT4Tip = tip;
+      state.liveT4Error = null;
       const el = $('#live-t4-tip-badge');
       if (el) el.innerHTML = `<span class="badge b-shz">Live Testnet4 Tip #${fmt(tip.height, 0)} · ${tip.recommendedFees?.fastestFee ?? '?'} sat/vB</span>`;
+      updateFreshnessBar();
     }
-  } catch {}
+  } catch (err) {
+    state.liveT4Error = err.message || 'unreachable';
+    updateFreshnessBar();
+  }
 }
 
 // ============================================================================
@@ -168,13 +252,13 @@ function renderDualOracleWalkSvg(longWalk, shortWalk, longLiq, shortLiq) {
     const v = minP + ((maxP - minP) * i) / yTicks;
     const y = yOf(v);
     return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="#1e293b" stroke-dasharray="3,4"/>
-            <text x="${padL - 8}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" fill="#8b9bb4" font-family="JetBrains Mono,monospace" font-size="10">$${v.toFixed(0)}</text>`;
+            <text x="${padL - 8}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" fill="#9fb0c9" font-family="ui-monospace,Consolas,monospace" font-size="10">$${v.toFixed(0)}</text>`;
   }).join('');
 
   const xMarks = [0, 25, 250, 500, 750, 900, 1000].map((s) => {
     const x = xOf(s);
     return `<line x1="${x.toFixed(1)}" y1="${padT}" x2="${x.toFixed(1)}" y2="${H - padB}" stroke="rgba(30,41,59,0.5)"/>
-            <text x="${x.toFixed(1)}" y="${H - 10}" text-anchor="middle" fill="#8b9bb4" font-family="JetBrains Mono,monospace" font-size="10">#${s}</text>`;
+            <text x="${x.toFixed(1)}" y="${H - 10}" text-anchor="middle" fill="#9fb0c9" font-family="ui-monospace,Consolas,monospace" font-size="10">#${s}</text>`;
   }).join('');
 
   const longLiqPt = longWalk.sampledPoints.find((p) => p.step === longLiq.height - 2) || longWalk.sampledPoints.find((p) => p.step >= longLiq.height - 2) || longWalk.sampledPoints.at(-1);
@@ -197,16 +281,16 @@ function renderDualOracleWalkSvg(longWalk, shortWalk, longLiq, shortLiq) {
         <polyline fill="none" stroke="#f5b301" stroke-width="2.2" points="${longPts}"/>
         <circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="5" fill="#ef4444" stroke="#fff" stroke-width="1.5"/>
         <rect x="${longTagX.toFixed(1)}" y="${longTagY.toFixed(1)}" width="116" height="16" rx="4" fill="#070a10" fill-opacity="0.92" stroke="#ef4444" stroke-opacity="0.7"/>
-        <text x="${(longTagX + 58).toFixed(1)}" y="${(longTagY + 11.2).toFixed(1)}" text-anchor="middle" fill="#fca5a5" font-family="JetBrains Mono,monospace" font-size="9" font-weight="700">LIQ dave @#${longLiq.height}</text>
+        <text x="${(longTagX + 58).toFixed(1)}" y="${(longTagY + 11.2).toFixed(1)}" text-anchor="middle" fill="#fca5a5" font-family="ui-monospace,Consolas,monospace" font-size="9" font-weight="700">LIQ dave @#${longLiq.height}</text>
         <circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="5" fill="#a78bfa" stroke="#fff" stroke-width="1.5"/>
         <rect x="${shortTagX.toFixed(1)}" y="${shortTagY.toFixed(1)}" width="116" height="16" rx="4" fill="#070a10" fill-opacity="0.92" stroke="#a78bfa" stroke-opacity="0.7"/>
-        <text x="${(shortTagX + 58).toFixed(1)}" y="${(shortTagY + 11.2).toFixed(1)}" text-anchor="middle" fill="#ddd6fe" font-family="JetBrains Mono,monospace" font-size="9" font-weight="700">LIQ erin @#${shortLiq.height}</text>
+        <text x="${(shortTagX + 58).toFixed(1)}" y="${(shortTagY + 11.2).toFixed(1)}" text-anchor="middle" fill="#ddd6fe" font-family="ui-monospace,Consolas,monospace" font-size="9" font-weight="700">LIQ erin @#${shortLiq.height}</text>
       </svg>
     </div>
     <div class="chart-legend">
-      <span class="legend-item"><span class="swatch" style="background:#f5b301"></span>Primary Long-Liq Seed ($1,000 -> $${longWalk.endPriceUsd.toFixed(2)}, Rust bit-match: ${longWalk.verifiedMatchEnd ? 'YES' : 'NO'})</span>
-      <span class="legend-item"><span class="swatch" style="background:#38bdf8"></span>Secondary Short-Liq Seed ($1,000 -> $${shortWalk.endPriceUsd.toFixed(2)}, Rust bit-match: ${shortWalk.verifiedMatchEnd ? 'YES' : 'NO'})</span>
-      <span class="legend-item"><span class="swatch" style="background:#ef4444"></span>Leveraged Liquidations (0 unfunded loss, 1000/1000 conservation)</span>
+      <span class="legend-item"><span class="swatch" style="background:#f5b301"></span>Primary Long-Liq Seed ($1,000 → $${longWalk.endPriceUsd.toFixed(2)}, Rust bit-match: ${longWalk.verifiedMatchEnd ? 'YES' : 'NO'})</span>
+      <span class="legend-item"><span class="swatch" style="background:#38bdf8"></span>Secondary Short-Liq Seed ($1,000 → $${shortWalk.endPriceUsd.toFixed(2)}, Rust bit-match: ${shortWalk.verifiedMatchEnd ? 'YES' : 'NO'})</span>
+      <span class="legend-item"><span class="swatch" style="background:#ef4444"></span>Leveraged Liquidations (0 unfunded loss, 1,000/1,000 conservation)</span>
     </div>`;
 }
 
@@ -223,42 +307,12 @@ function renderWhirLinkageSvg(linkageResult) {
 
   const statusById = Object.fromEntries((linkageResult?.checks || []).map((c) => [c.id, c.passed]));
   const edges = [
-    {
-      d: 'M 110 88 L 110 238',
-      lx: 110, ly: 162, lw: 136,
-      label: '1 bridge: handoff',
-      ids: ['oracle_handoff_digest']
-    },
-    {
-      d: 'M 203 56 C 390 56, 510 56, 658 132',
-      lx: 455, ly: 56, lw: 194,
-      label: '3 bridges: attest / ckpt / stmt',
-      ids: ['attestation_root', 'checkpoint_digest', 'statement_digest']
-    },
-    {
-      d: 'M 352 196 L 352 238',
-      lx: 352, ly: 217, lw: 168,
-      label: '2 bridges: dep/ckpt merkle',
-      ids: ['deposit_merkle_root', 'checkpoint_merkle_root']
-    },
-    {
-      d: 'M 448 164 L 560 164',
-      lx: 504, ly: 138, lw: 184,
-      label: '4 bridges: prev/ckpt/exp/lock',
-      ids: ['prev_height_and_hash', 'checkpoint_height_and_hash', 'expiry_height', 'tx_locktime_209b']
-    },
-    {
-      d: 'M 448 270 C 540 270, 620 270, 658 200',
-      lx: 572, ly: 270, lw: 156,
-      label: '2 bridges: coins / batch',
-      ids: ['funding_coins', 'block_tx_batch_digest']
-    },
-    {
-      d: 'M 756 166 L 804 166',
-      lx: 883, ly: 220, lw: 134,
-      label: '209B unsigned tx',
-      ids: []
-    }
+    { d: 'M 110 88 L 110 238', lx: 110, ly: 162, lw: 136, label: '1 bridge: handoff', ids: ['oracle_handoff_digest'] },
+    { d: 'M 203 56 C 390 56, 510 56, 658 132', lx: 455, ly: 56, lw: 194, label: '3 bridges: attest / ckpt / stmt', ids: ['attestation_root', 'checkpoint_digest', 'statement_digest'] },
+    { d: 'M 352 196 L 352 238', lx: 352, ly: 217, lw: 168, label: '2 bridges: dep/ckpt merkle', ids: ['deposit_merkle_root', 'checkpoint_merkle_root'] },
+    { d: 'M 448 164 L 560 164', lx: 504, ly: 138, lw: 184, label: '4 bridges: prev/ckpt/exp/lock', ids: ['prev_height_and_hash', 'checkpoint_height_and_hash', 'expiry_height', 'tx_locktime_209b'] },
+    { d: 'M 448 270 C 540 270, 620 270, 658 200', lx: 572, ly: 270, lw: 156, label: '2 bridges: coins / batch', ids: ['funding_coins', 'block_tx_batch_digest'] },
+    { d: 'M 756 166 L 804 166', lx: 883, ly: 220, lw: 134, label: '209B unsigned tx', ids: [] }
   ];
 
   const linesSvg = edges.map((e) => {
@@ -270,8 +324,8 @@ function renderWhirLinkageSvg(linkageResult) {
   const nodeSvg = Object.values(boxes).map((b) => `
     <g>
       <rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="7" fill="#0b101b" stroke="${b.color}" stroke-width="1.6"/>
-      <text x="${b.x + 12}" y="${b.y + 26}" fill="#f8fafc" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700">${esc(b.title)}</text>
-      <text x="${b.x + 12}" y="${b.y + 45}" fill="#94a3b8" font-family="JetBrains Mono,monospace" font-size="9.5">${esc(b.sub)}</text>
+      <text x="${b.x + 12}" y="${b.y + 26}" fill="#f8fafc" font-family="ui-monospace,Consolas,monospace" font-size="11" font-weight="700">${esc(b.title)}</text>
+      <text x="${b.x + 12}" y="${b.y + 45}" fill="#9fb0c9" font-family="ui-monospace,Consolas,monospace" font-size="9.5">${esc(b.sub)}</text>
     </g>`).join('');
 
   const pillsSvg = edges.map((e) => {
@@ -279,7 +333,7 @@ function renderWhirLinkageSvg(linkageResult) {
     const col = ok ? '#22c55e' : '#ef4444';
     return `<g>
       <rect x="${e.lx - e.lw / 2}" y="${e.ly - 10}" width="${e.lw}" height="20" rx="5" fill="#070a10" stroke="${col}" stroke-width="1.1"/>
-      <text x="${e.lx}" y="${e.ly + 3.5}" text-anchor="middle" fill="${ok ? '#e2e8f0' : '#fca5a5'}" font-family="JetBrains Mono,monospace" font-size="9">${esc(e.label)}</text>
+      <text x="${e.lx}" y="${e.ly + 3.5}" text-anchor="middle" fill="${ok ? '#e2e8f0' : '#fca5a5'}" font-family="ui-monospace,Consolas,monospace" font-size="9">${esc(e.label)}</text>
     </g>`;
   }).join('');
 
@@ -287,7 +341,7 @@ function renderWhirLinkageSvg(linkageResult) {
 }
 
 function renderTestnet4StormSvg(headers) {
-  if (!headers || !headers.length) return '';
+  if (!headers || !headers.length) return '<p class="muted">No Testnet4 header snapshot available.</p>';
   const W = 780, H = 155, padL = 44, padR = 16, padT = 16, padB = 28;
   const bw = (W - padL - padR) / headers.length;
   const maxTx = Math.max(10, ...headers.map((h) => h.txCount || 1));
@@ -300,7 +354,7 @@ function renderTestnet4StormSvg(headers) {
     return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(8, bw - 6).toFixed(1)}" height="${bh.toFixed(1)}" rx="2" fill="${col}" fill-opacity="${isAsic ? 0.95 : 0.6}">
               <title>Block #${h.height} | ${isAsic ? 'ASIC (0x1901a4ac)' : 'Min-Diff (0x1d00ffff)'} | ${h.txCount} txs</title>
             </rect>
-            ${i % 4 === 0 || i === headers.length - 1 ? `<text x="${(x + bw / 2 - 3).toFixed(1)}" y="${H - 10}" text-anchor="middle" fill="#8b9bb4" font-family="JetBrains Mono,monospace" font-size="9">#${h.height}</text>` : ''}`;
+            ${i % 4 === 0 || i === headers.length - 1 ? `<text x="${(x + bw / 2 - 3).toFixed(1)}" y="${H - 10}" text-anchor="middle" fill="#9fb0c9" font-family="ui-monospace,Consolas,monospace" font-size="9">#${h.height}</text>` : ''}`;
   }).join('');
   return `
     <div class="chart-wrap">
@@ -335,43 +389,43 @@ function renderOverview() {
     <div class="page-header">
       <div>
         <h1>LayerExplorer — Unified Protocol &amp; ZK Proof Explorer</h1>
-        <p>Live cryptographic inspection across <strong>TradeLayer</strong> transactions &amp; clearing, <strong>Lightninger (SatsHedgeZero)</strong> LN-DLC trades &amp; Nova/WHIR proofs, and <strong>UTXO-Ref</strong> Bitcoin L1 BitVM3 Taproot disputes &amp; Lean 4 formal proofs.</p>
+        <p>Cryptographic inspection across <strong>TradeLayer</strong> (isolated Signet + local regtest), <strong>Lightninger / SatsHedgeZero</strong> (historical Testnet4 receipts + local regtest), and <strong>UTXO-Ref</strong> (local regtest BitVM3 Taproot + Lean 4).</p>
       </div>
       <div id="live-t4-tip-badge">
-        ${state.liveT4Tip ? `<span class="badge b-shz">Live Testnet4 Tip #${fmt(state.liveT4Tip.height, 0)}</span>` : `<span class="badge b-muted">Snapshot Tip #${fmt(tradelayer.testnet4Readiness.snapshot.tipHeight, 0)}</span>`}
+        ${state.liveT4Tip ? `<span class="badge b-shz">Live Testnet4 Tip #${fmt(state.liveT4Tip.height, 0)}</span>` : `<span class="badge b-muted">Pinned Testnet4 Snapshot #${fmt(tradelayer.testnet4Readiness.snapshot.tipHeight, 0)}</span>`}
       </div>
     </div>
 
     <div class="boundary-banner">
-      <div><strong>Architectural Honesty Boundary:</strong> Bitcoin L1 enforces vault spending conditions &amp; BitVM3 Taproot disprove leaves (7,144 gates on regtest); 6-proof pure-CPU WHIR verification is off-chain quorum-gated on isolated Signet; Lightninger clearing receipts run on public Testnet4 (valueless tBTC4) &amp; regtest.</div>
+      <div><strong>Architectural Honesty Boundary:</strong> Public Testnet4, isolated BIP-325 Signet, local Core 31.1 regtest, and offline verification corpora are strictly separated below. Bitcoin L1 enforces vault spends &amp; the 7,144-gate BitVM3 bond (regtest); 6-proof WHIR verification is off-chain quorum-gated.</div>
       <span class="badge b-warn">productionQualified: false</span>
     </div>
 
-    <section class="kpi-grid">
+    <section class="kpi-grid" aria-label="Ecosystem key metrics">
       <div class="kpi tl">
-        <span class="kpi-label">TradeLayer Oracle &amp; Signet</span>
+        <span class="kpi-label">TradeLayer Signet</span>
         <span class="kpi-val">${fmt(c.tradelayerSignetBlocksVerified, 0)} blks</span>
-        <span class="kpi-sub">1,000 random-walk oracle blks · ${c.tradelayerTxTypes} canonical tx types</span>
+        <span class="kpi-sub">1,000 oracle blks · ${c.tradelayerTxTypes} canonical tx types</span>
       </div>
       <div class="kpi shz">
         <span class="kpi-label">Lightninger (SHZ) HFT</span>
         <span class="kpi-val">${fmt(c.lightningerHftIntentsPerSec, 0)}/s</span>
-        <span class="kpi-sub">161 µs p50 · ${c.lightningerSettlements} atomic clearing txs (Testnet4 + Core)</span>
+        <span class="kpi-sub">161 µs p50 · ${c.lightningerSettlements} clearing receipts</span>
       </div>
       <div class="kpi zk">
-        <span class="kpi-label">Verified ZK Proof Suites</span>
+        <span class="kpi-label">ZK Proof Suites</span>
         <span class="kpi-val">${c.totalZkProofSuites} suites</span>
-        <span class="kpi-sub">${c.whirV3BridgesVerified}/12 WHIR V3 bridges · 0 MiB VRAM CPU verified</span>
+        <span class="kpi-sub">${c.whirV3BridgesVerified}/12 WHIR V3 bridges · 0 MiB VRAM</span>
       </div>
       <div class="kpi utxo">
-        <span class="kpi-label">UTXO-Ref BitVM3 Taproot</span>
+        <span class="kpi-label">UTXO-Ref BitVM3</span>
         <span class="kpi-val">${fmt(c.utxorefTaprootLeaves, 0)} leaves</span>
-        <span class="kpi-sub">NUMS P2TR · 4/4 Core 31.1 L1 timeout &amp; slash paths</span>
+        <span class="kpi-sub">NUMS P2TR · 4/4 regtest L1 paths</span>
       </div>
       <div class="kpi utxo">
-        <span class="kpi-label">Lean 4 Formal Proofs</span>
+        <span class="kpi-label">Lean 4 Proofs</span>
         <span class="kpi-val">${c.utxorefLeanTheorems} thms</span>
-        <span class="kpi-sub">${c.utxorefLeanModules} Lean 4 files · 0 sorry · strictly ${c.utxorefLeanAxioms} axioms</span>
+        <span class="kpi-sub">${c.utxorefLeanModules} files · 0 sorry · ${c.utxorefLeanAxioms} axioms</span>
       </div>
     </section>
 
@@ -403,7 +457,7 @@ function renderOverview() {
                   <td>${protoBadge(tx.protocol)}</td>
                   <td>
                     <div><strong><a href="#/tx/${esc(tx.txid)}">${esc(tx.kind)}</a></strong></div>
-                    <div class="muted">${copyHashHtml(tx.txid, `#/tx/${tx.txid}`, 10, 6)}</div>
+                    <div class="muted">${copyHashHtml(tx.txid, `#/tx/${tx.txid}`, 10, 6)} ${publicStatusBadge(tx.publicChainStatus)}</div>
                   </td>
                   <td>${networkBadge(tx.network)}</td>
                   <td class="num">${tx.blockHeight ? `#${fmt(tx.blockHeight, 0)}` : '—'}</td>
@@ -420,17 +474,17 @@ function renderOverview() {
         </div>
         <div class="card-body flush">
           <table>
-            <thead><tr><th>Protocol</th><th>Proof Suite &amp; System</th><th>Enforcement</th><th class="num">Status</th></tr></thead>
+            <thead><tr><th>Protocol</th><th>Proof Suite &amp; Verification Scope</th><th>Network</th><th class="num">Check</th></tr></thead>
             <tbody>
               ${proofs.proofs.slice(0, 8).map((p) => `
                 <tr>
                   <td>${protoBadge(p.protocol)}</td>
                   <td>
                     <div><strong><a href="#/proof/${esc(p.id)}">${esc(p.title)}</a></strong></div>
-                    <div class="muted mono">${esc(p.proofSystem)} · ${esc(p.network)}</div>
+                    <div class="muted mono">${esc(p.proofSystem)} · ${p.verifiedByClientNow ? 'Client JS re-verified' : 'Upstream receipt'}</div>
                   </td>
-                  <td>${p.l1ScriptEnforced ? '<span class="badge b-utxo">L1 Tapscript</span>' : '<span class="badge b-zk">Off-Chain Verified</span>'}</td>
-                  <td class="num"><span class="badge ${p.verifiedLive ? 'b-ok' : 'b-bad'}">${p.verifiedLive ? 'VERIFIED' : 'FAILED'}</span></td>
+                  <td>${networkBadge(p.network)}</td>
+                  <td class="num"><span class="badge ${p.verifiedByClientNow ? 'b-ok' : p.verifiedLive ? 'b-zk' : String(p.upstreamReceiptStatus || '').startsWith('PARTIAL') ? 'b-warn' : 'b-bad'}">${p.verifiedByClientNow ? 'CLIENT OK' : String(p.upstreamReceiptStatus || '').startsWith('PARTIAL') ? 'PARTIAL' : 'RECEIPT'}</span></td>
                 </tr>`).join('')}
             </tbody>
           </table>
@@ -439,40 +493,21 @@ function renderOverview() {
     </div>
 
     <section class="card">
-      <div class="card-head"><h2>Pinned Source Repositories &amp; Evidence Boundaries</h2></div>
+      <div class="card-head"><h2>Pinned Source Commits &amp; Canonical Network Separation</h2></div>
       <div class="card-body flush">
         <table>
-          <thead><tr><th>Source Track</th><th>Repository &amp; Branch</th><th>Pinned Commit</th><th>Custody / Network Boundary</th></tr></thead>
+          <thead><tr><th>Network Scope</th><th>Repository &amp; Pinned Commit</th><th>Verified Boundary</th></tr></thead>
           <tbody>
-            <tr>
-              <td>${protoBadge('tradelayer')}</td>
-              <td class="mono">TradeLayer-Rust · codex/espresso-whir-oracle-custody (PR #164)</td>
-              <td>${copyHashHtml(manifest.sourcePins.tradelayerRustBaseline.commit)}</td>
-              <td>Isolated BIP-325 Signet · 6-proof CPU WHIR + 3 Espresso signers (off-chain proof-gated)</td>
-            </tr>
-            <tr>
-              <td>${protoBadge('tradelayer')}</td>
-              <td class="mono">TradeLayer-Rust · feat/testnet4-whir-readiness (PR #165)</td>
-              <td>${copyHashHtml(manifest.sourcePins.tradelayerRustTestnet4.commit)}</td>
-              <td>Read-only public Testnet4 BIP94 audit + Core 31.1 P2A/CPFP rehearsal (NO-GO public broadcast)</td>
-            </tr>
-            <tr>
-              <td>${protoBadge('lightninger')}</td>
-              <td class="mono">SatsHedgeZero · main</td>
-              <td>${copyHashHtml(manifest.sourcePins.satsHedgeZero.commit)}</td>
-              <td>Live public Testnet4 (valueless tBTC4) + Core regtest Nova/WHIR clearing &amp; HFT engine</td>
-            </tr>
-            <tr>
-              <td>${protoBadge('utxoref')}</td>
-              <td class="mono">UTXO-Ref · feat/bitvm3-whir-l1-dispute (PR #17)</td>
-              <td>${copyHashHtml(manifest.sourcePins.utxoRef.commit)}</td>
-              <td>Bitcoin Core 31.1 regtest NUMS Taproot BitVM3 slashing (7,144 gates) + 282 Lean 4 theorems</td>
-            </tr>
+            ${(manifest.canonicalNetworks || []).map((n) => `
+              <tr>
+                <td>${networkBadge(n.id)}</td>
+                <td class="mono">${esc(n.id)}</td>
+                <td class="muted">${esc(n.note)}</td>
+              </tr>`).join('')}
           </tbody>
         </table>
       </div>
-    </section>
-  `;
+    </section>`;
 }
 
 function renderTradeLayer() {
@@ -492,7 +527,7 @@ function renderTradeLayer() {
         </div>
         <div class="card-body flush">
           <table>
-            <thead><tr><th>TxID</th><th>Kind</th><th>Network</th><th class="num">Height</th><th class="num">vSize</th><th class="num">Amount (sats)</th><th>Relay</th></tr></thead>
+            <thead><tr><th>TxID</th><th>Kind &amp; Source</th><th>Network</th><th class="num">Height</th><th class="num">vSize</th><th class="num">Amount (sats)</th><th>Relay</th></tr></thead>
             <tbody>
               ${tl.transactions.map((tx) => `
                 <tr>
@@ -558,7 +593,7 @@ function renderTradeLayer() {
       <section class="card">
         <div class="card-head">
           <h2>TradeLayer Canonical Transaction Types Catalog (${rows.length} / ${tl.txTypeCatalog.length})</h2>
-          <input id="tl-type-filter" type="search" value="${esc(state.txTypeQuery)}" placeholder="Filter tx types (e.g. send, contract, oracle, channel)…" style="padding:5px 10px;background:#070a10;border:1px solid #334155;border-radius:6px;width:280px;font-size:12px;">
+          <input id="tl-type-filter" class="filter-input" type="search" aria-label="Filter TradeLayer transaction types" value="${esc(state.txTypeQuery)}" placeholder="Filter tx types (send, contract, oracle, channel)…">
         </div>
         <div class="card-body flush">
           <table>
@@ -577,11 +612,11 @@ function renderTradeLayer() {
         </div>
       </section>`;
   } else {
-    const gaps = t4.chainFreshnessCompat?.circuit_and_protocol_gaps || t4.chainFreshnessCompat?.gaps || [];
-    const fees = t4.feeAndCpfpPlan?.fee_tiers || t4.feeAndCpfpPlan?.scenarios || [];
+    const gaps = t4.chainFreshnessCompat?.circuit_and_protocol_gaps || [];
+    const fees = t4.feeAndCpfpPlan?.fee_tiers || [];
     body = `
       <div class="boundary-banner">
-        <div><strong>Public Testnet4 Readiness Verdict:</strong> ${esc(t4.goNoGo?.verdict || 'NO-GO')} · Observed live public Testnet4 tip <code>#${fmt(t4.snapshot.tipHeight, 0)}</code> (read-only, <code>allow_public_broadcast = false</code>).</div>
+        <div><strong>Public Testnet4 Readiness Verdict:</strong> ${esc(t4.goNoGo?.verdict || 'NO-GO')} · Read-only public Testnet4 header snapshot <code>#168,015..#168,034</code> verified on canonical chain (<code>allow_public_broadcast = false</code>; P2A/CPFP rehearsal ran on local regtest).</div>
         <span class="badge b-bad">public_testnet4_broadcast_go: false</span>
       </div>
       <section class="card">
@@ -604,7 +639,7 @@ function renderTradeLayer() {
                   <tr>
                     <td class="mono"><strong>${esc(g.id)}</strong></td>
                     <td><span class="badge ${g.severity === 'CRITICAL' ? 'b-bad' : g.severity === 'HIGH' ? 'b-warn' : 'b-muted'}">${esc(g.severity)}</span></td>
-                    <td><strong>${esc(g.summary || g.title || g.component)}</strong><div class="muted mono" style="font-size:10.5px;margin-top:2px">${esc(g.component || '')}</div><div class="muted">${esc(g.detail || g.description || '')}</div></td>
+                    <td><strong>${esc(g.summary || g.component)}</strong><div class="muted mono" style="font-size:10.5px;margin-top:2px">${esc(g.component || '')}</div><div class="muted">${esc(g.detail || '')}</div></td>
                   </tr>`).join('')}
               </tbody>
             </table>
@@ -618,10 +653,10 @@ function renderTradeLayer() {
               <tbody>
                 ${fees.map((s) => `
                   <tr>
-                    <td class="mono"><strong>${esc(s.tier || s.label || s.name)}</strong><div class="muted" style="font-family:var(--font-sans)">${esc(s.source || '')}</div></td>
-                    <td class="num">${fmt(s.target_feerate_sat_vb ?? s.feerate_sat_vb, 1)}</td>
-                    <td class="num">${fmt(s.cpfp_child_rescue_fee_sats ?? s.cpfp_child_fee_sats ?? s.child_fee_sats, 0)} sats</td>
-                    <td class="num">${fmt(s.cpfp_package_total_fee_sats ?? s.total_package_fee_sats ?? s.package_fee_sats, 0)} sats</td>
+                    <td class="mono"><strong>${esc(s.tier)}</strong><div class="muted" style="font-family:var(--font-sans)">${esc(s.source || '')}</div></td>
+                    <td class="num">${fmt(s.target_feerate_sat_vb, 1)}</td>
+                    <td class="num">${fmt(s.cpfp_child_rescue_fee_sats, 0)} sats</td>
+                    <td class="num">${fmt(s.cpfp_package_total_fee_sats, 0)} sats</td>
                   </tr>`).join('')}
               </tbody>
             </table>
@@ -634,13 +669,13 @@ function renderTradeLayer() {
     <div class="page-header">
       <div>
         <h1>TradeLayer Protocol Explorer</h1>
-        <p>Zero-dependency Rust <code>EconomicState</code> clearing, 1,000-block random-walk oracle &amp; liquidations, 37 canonical tx routes, and public Testnet4 readiness.</p>
+        <p>Zero-dependency Rust <code>EconomicState</code> clearing on isolated BIP-325 Signet, 37 canonical tx routes, local regtest P2A/CPFP rescues, and read-only public Testnet4 readiness.</p>
       </div>
-      <div class="subtabs">
-        <button class="tab-btn ${tab === 'txs' ? 'active' : ''}" data-subtab="tradelayer:txs">Transactions (${tl.transactions.length})</button>
-        <button class="tab-btn ${tab === 'campaign' ? 'active' : ''}" data-subtab="tradelayer:campaign">1,000-Block Campaign</button>
-        <button class="tab-btn ${tab === 'types' ? 'active' : ''}" data-subtab="tradelayer:types">Tx Types (${tl.txTypeCatalog.length})</button>
-        <button class="tab-btn ${tab === 'testnet4' ? 'active' : ''}" data-subtab="tradelayer:testnet4">Testnet4 Readiness</button>
+      <div class="subtabs" role="tablist" aria-label="TradeLayer views">
+        <button role="tab" aria-selected="${tab === 'txs'}" class="tab-btn ${tab === 'txs' ? 'active' : ''}" data-subtab="tradelayer:txs">Transactions (${tl.transactions.length})</button>
+        <button role="tab" aria-selected="${tab === 'campaign'}" class="tab-btn ${tab === 'campaign' ? 'active' : ''}" data-subtab="tradelayer:campaign">1,000-Block Campaign</button>
+        <button role="tab" aria-selected="${tab === 'types'}" class="tab-btn ${tab === 'types' ? 'active' : ''}" data-subtab="tradelayer:types">Tx Types (${tl.txTypeCatalog.length})</button>
+        <button role="tab" aria-selected="${tab === 'testnet4'}" class="tab-btn ${tab === 'testnet4' ? 'active' : ''}" data-subtab="tradelayer:testnet4">Testnet4 Readiness</button>
       </div>
     </div>
     ${body}`;
@@ -656,24 +691,31 @@ function renderLightninger() {
   let body = '';
   if (tab === 'settlements') {
     body = `
+      <div class="boundary-banner warn-box">
+        <div><strong>Public Testnet4 Audit Disclosure:</strong> Historical SatsHedgeZero Testnet4 txids (<code>c9136b4e…</code>, <code>ca258b44…</code>, <code>7246cb0a…</code>) were recorded as mempool-accepted in upstream receipts, but currently return <strong>HTTP 404</strong> on <code>mempool.space/testnet4</code> (anchor block <code>#162,905</code> matches canonical Testnet4; anchor <code>#162,934</code> was reorged).</div>
+        <span class="badge b-warn">HISTORICAL RECEIPTS</span>
+      </div>
       <section class="card">
         <div class="card-head">
-          <h2>Lightninger / SatsHedgeZero On-Chain Atomic Clearing Settlements (${shz.settlements.length})</h2>
-          <span class="badge b-shz">Includes Live Public Bitcoin Testnet4 Txs</span>
+          <h2>Lightninger / SatsHedgeZero Clearing Settlements (${shz.settlements.length})</h2>
+          <span class="badge b-shz">Pinned SatsHedgeZero@c6e99c5a</span>
         </div>
         <div class="card-body flush">
           <table>
-            <thead><tr><th>Settlement TxID</th><th>Scenario</th><th>Network</th><th class="num">Height / vSize</th><th>ZK Proof</th><th>Live Verify</th></tr></thead>
+            <thead><tr><th>Settlement TxID</th><th>Scenario &amp; Public Chain Status</th><th>Network</th><th class="num">Height / vSize</th><th>Receipt</th><th>External</th></tr></thead>
             <tbody>
               ${shz.settlements.map((s) => `
                 <tr>
                   <td>${copyHashHtml(s.txid, `#/tx/${s.txid}`)}</td>
-                  <td><strong>${esc(s.kind)}</strong><div class="muted">${esc(s.summary)}</div></td>
-                  <td>${networkBadge(s.network)}</td>
-                  <td class="num">${s.blockHeight ? `#${fmt(s.blockHeight, 0)}` : '—'}<div class="muted">${s.vsize ? `${s.vsize} vB` : ''}</div></td>
-                  <td><span class="badge ${s.novaVerified ? 'b-ok' : 'b-warn'}">${s.novaVerified ? 'Nova Verified' : 'Anchored'}</span></td>
                   <td>
-                    ${s.explorerUri ? `<a class="btn btn-sm" href="${esc(s.explorerUri)}" target="_blank" rel="noopener">mempool.space ↗</a>` : '<span class="muted">regtest</span>'}
+                    <strong>${esc(s.kind)}</strong> ${publicStatusBadge(s.publicChainStatus)}
+                    <div class="muted">${esc(s.publicChainAuditNote || s.summary)}</div>
+                  </td>
+                  <td>${networkBadge(s.network)}</td>
+                  <td class="num">${s.blockHeight ? `#${fmt(s.blockHeight, 0)}` : '—'}<div class="muted">${s.vsize ? `${s.vsize} vB` : 'vsize n/r'}</div></td>
+                  <td><span class="badge ${s.novaVerified ? 'b-zk' : 'b-muted'}">${s.novaVerified ? 'Nova Receipt' : 'Anchor Receipt'}</span></td>
+                  <td>
+                    ${s.explorerUri ? `<a class="btn btn-sm" href="${esc(s.explorerUri)}" target="_blank" rel="noopener">mempool.space ↗</a>` : '<span class="muted">local regtest</span>'}
                   </td>
                 </tr>`).join('')}
             </tbody>
@@ -701,53 +743,52 @@ function renderLightninger() {
       </section>`;
   } else if (tab === 'plumbing') {
     body = `
+      <div class="boundary-banner warn-box">
+        <div><strong>Evidence-Derived Snapshot (Live Venue Not Connected):</strong> ${esc(vp.warningBanner)}</div>
+        <span class="badge b-warn">liveVenueConnected: false</span>
+      </div>
       <section class="card">
-        <div class="card-head"><h2>5-Stage Lightninger Fill Provenance Pipeline (100 ms Coalescing Engine)</h2></div>
+        <div class="card-head"><h2>5-Stage Lightninger Fill Provenance Architecture (Receipt-Backed Fields Only)</h2></div>
         <div class="card-body">
           <div class="pipeline">
-            <div class="pipe-node ok"><h4>1. Oracle Packet</h4>3-of-5 FROST group sig<br><span class="muted mono">${shortHash(vp.oraclePackets[2].digest, 10, 6)}</span><br><span class="badge b-ok">verified</span></div>
-            <span class="pipe-arrow">→</span>
-            <div class="pipe-node ok"><h4>2. Fill Binding</h4>BIP340 tagged hash<br><code>SatsHedgeZero/MatchTicket/v0</code><br><span class="badge b-ok">recomputed ✓</span></div>
-            <span class="pipe-arrow">→</span>
-            <div class="pipe-node ok"><h4>3. 100 ms Batch #${vp.coalescedBatches[0].seq}</h4>${fmt(vp.coalescedBatches[0].fillsCount, 0)} fills → ${vp.coalescedBatches[0].commitsCount} LN commits<br><span class="badge b-ok">committed</span></div>
-            <span class="pipe-arrow">→</span>
-            <div class="pipe-node zk"><h4>4. Nova / WHIR Proof</h4>Pallas/Vesta Nova SNARK + WHIR soundness gate<br><span class="badge b-zk">0 MiB VRAM</span></div>
-            <span class="pipe-arrow">→</span>
-            <div class="pipe-node utxo"><h4>5. Clearing Waterfall</h4>Layer: <strong>${vp.coalescedBatches[0].clearingWaterfall.layer}</strong><br>Identity: <code>0 (balanced)</code> · Haircut: <code>0</code></div>
+            <div class="pipe-node ok"><h4>1. FROST Oracle Quorum</h4>Signers [${(vp.frostQuorum.signers || []).join(', ')}] of 5<br>Mark: <strong>$${fmt(vp.frostQuorum.clearingMarkPriceUsd, 0)}</strong><br><span class="muted mono">${shortHash(vp.frostQuorum.groupPubkeyXHex, 10, 6)}</span></div>
+            <span class="pipe-arrow" aria-hidden="true">→</span>
+            <div class="pipe-node ok"><h4>2. Signed Intents</h4>${fmt(vp.hftCoalescerSummary.totalSignedIntents, 0)} signed intents<br><code>${fmt(vp.hftCoalescerSummary.sustainedIntentsPerSec, 1)}/s</code> sustained</div>
+            <span class="pipe-arrow" aria-hidden="true">→</span>
+            <div class="pipe-node ok"><h4>3. ${vp.hftCoalescerSummary.windowMs} ms Coalescer</h4>${fmt(vp.hftCoalescerSummary.totalMatchedFills, 0)} matched fills<br>→ ${vp.hftCoalescerSummary.totalCoalescedLnCommits} LN commits</div>
+            <span class="pipe-arrow" aria-hidden="true">→</span>
+            <div class="pipe-node zk"><h4>4. Nova / WHIR Proof</h4>Upstream Nova receipt + WHIR soundness gate<br><span class="badge b-zk">0 MiB VRAM</span></div>
+            <span class="pipe-arrow" aria-hidden="true">→</span>
+            <div class="pipe-node utxo"><h4>5. Atomic Clearing</h4>Testnet4 receipt (tx 404 today) + Core 31.1 regtest confirmed</div>
           </div>
         </div>
       </section>
       <div class="grid-2">
         <section class="card">
-          <div class="card-head"><h3>FROST Oracle Packets (3-of-5 Threshold)</h3></div>
-          <div class="card-body flush">
-            <table>
-              <thead><tr><th>Seq</th><th class="num">Median USD</th><th>Signers</th><th>Digest</th><th>Status</th></tr></thead>
-              <tbody>
-                ${vp.oraclePackets.map((p) => `
-                  <tr>
-                    <td class="mono">#${p.seq}</td>
-                    <td class="num"><strong>$${fmt(p.medianUsd, 0)}</strong></td>
-                    <td class="mono">[${p.signers.join(', ')}] of 5</td>
-                    <td>${copyHashHtml(p.digest, null, 8, 6)}</td>
-                    <td><span class="badge b-ok">${esc(p.status)}</span></td>
-                  </tr>`).join('')}
-              </tbody>
-            </table>
+          <div class="card-head"><h3>FROST Oracle Quorum (Pinned Receipt)</h3></div>
+          <div class="card-body">
+            <dl class="kv">
+              <dt>Threshold</dt><dd class="mono">${esc(vp.frostQuorum.threshold)}</dd>
+              <dt>Active Quorum Signers</dt><dd class="mono">[${(vp.frostQuorum.signers || []).join(', ')}]</dd>
+              <dt>Group Pubkey (x-only)</dt><dd>${copyHashHtml(vp.frostQuorum.groupPubkeyXHex, null, 18, 12)}</dd>
+              <dt>Clearing Mark Price</dt><dd class="mono">$${fmt(vp.frostQuorum.clearingMarkPriceUsd, 0)} USD</dd>
+              <dt>Anchor Height</dt><dd class="mono">#${fmt(vp.frostQuorum.anchorHeight, 0)} (public Testnet4)</dd>
+              <dt>Source Artifact</dt><dd class="mono muted">${esc(vp.frostQuorum.sourceArtifact)}</dd>
+            </dl>
           </div>
         </section>
         <section class="card">
-          <div class="card-head"><h3>Router Channel Allocations &amp; DLC Events</h3></div>
+          <div class="card-head"><h3>Funded DLC UTXOs (Receipt Snapshot)</h3></div>
           <div class="card-body flush">
             <table>
-              <thead><tr><th>Channel / Peer</th><th>Outpoint</th><th class="num">Cap (sats)</th><th>State</th></tr></thead>
+              <thead><tr><th>Label / Parties</th><th>Outpoint</th><th class="num">Amount (sats)</th><th>Status</th></tr></thead>
               <tbody>
-                ${vp.channels.map((ch) => `
+                ${(vp.channels || []).map((ch) => `
                   <tr>
                     <td><strong>${esc(ch.peer)}</strong><div class="muted mono">${esc(ch.channelId)}</div></td>
-                    <td>${ch.explorerUrl ? `<a class="mono" href="${esc(ch.explorerUrl)}" target="_blank" rel="noopener">${shortHash(ch.outpoint, 10, 6)} ↗</a>` : esc(shortHash(ch.outpoint))}</td>
-                    <td class="num">${fmt(ch.capSats, 0)}</td>
-                    <td><span class="badge b-shz">${esc(ch.state)}</span></td>
+                    <td>${copyHashHtml(ch.outpoint, null, 10, 6)}</td>
+                    <td class="num">${ch.capSats ? fmt(ch.capSats, 0) : '—'}</td>
+                    <td><span class="badge b-warn">${esc(ch.state)}</span></td>
                   </tr>`).join('')}
               </tbody>
             </table>
@@ -827,13 +868,13 @@ function renderLightninger() {
     <div class="page-header">
       <div>
         <h1>Lightninger (SatsHedgeZero) Trade &amp; Clearing Explorer</h1>
-        <p>Zero-fee LN-DLC inverse perp DEX: live public Bitcoin Testnet4 atomic clearing, Bob-offline MNR-03 settlement, 100 ms coalescing engine, and theorem-backed WHIR soundness gate.</p>
+        <p>Zero-fee LN-DLC inverse perp DEX: historical Testnet4 &amp; local regtest clearing receipts, evidence-derived venue provenance, 100 ms coalescer benchmarks, and WHIR soundness gate.</p>
       </div>
-      <div class="subtabs">
-        <button class="tab-btn ${tab === 'settlements' ? 'active' : ''}" data-subtab="lightninger:settlements">Trades &amp; Settlements</button>
-        <button class="tab-btn ${tab === 'plumbing' ? 'active' : ''}" data-subtab="lightninger:plumbing">Venue Plumbing</button>
-        <button class="tab-btn ${tab === 'hft' ? 'active' : ''}" data-subtab="lightninger:hft">HFT &amp; Coalescer</button>
-        <button class="tab-btn ${tab === 'whir' ? 'active' : ''}" data-subtab="lightninger:whir">WHIR Soundness Gate</button>
+      <div class="subtabs" role="tablist" aria-label="Lightninger views">
+        <button role="tab" aria-selected="${tab === 'settlements'}" class="tab-btn ${tab === 'settlements' ? 'active' : ''}" data-subtab="lightninger:settlements">Trades &amp; Settlements</button>
+        <button role="tab" aria-selected="${tab === 'plumbing'}" class="tab-btn ${tab === 'plumbing' ? 'active' : ''}" data-subtab="lightninger:plumbing">Venue Snapshot</button>
+        <button role="tab" aria-selected="${tab === 'hft'}" class="tab-btn ${tab === 'hft' ? 'active' : ''}" data-subtab="lightninger:hft">HFT &amp; Coalescer</button>
+        <button role="tab" aria-selected="${tab === 'whir'}" class="tab-btn ${tab === 'whir' ? 'active' : ''}" data-subtab="lightninger:whir">WHIR Soundness Gate</button>
       </div>
     </div>
     ${body}`;
@@ -852,10 +893,10 @@ function renderZkProofs() {
     <div class="page-header">
       <div>
         <h1>Unified ZK Proofs Explorer — TradeLayer, SatsHedgeZero &amp; UTXO-Ref</h1>
-        <p>Inspect and live-verify Spartan-WHIR 6-proof suites, Nova CompressedSNARKs, Bitcoin L1 BitVM3 Taproot dispute bonds, Cairo/Stwo Ark Miniscript claims, and Shinigami Virtual CETs.</p>
+        <p>Distinguishes proofs <strong>re-verified live in JS</strong> (6-proof WHIR V3 12-bridge linkage &amp; KoalaBear fold) from <strong>pinned upstream receipts</strong> (Nova, Ark, Shinigami, WHIR V1/V2).</p>
       </div>
-      <div class="subtabs">
-        ${['all', 'tradelayer', 'lightninger', 'utxoref'].map((k) => `<button class="tab-btn ${state.proofFilterProto === k ? 'active' : ''}" data-proof-proto="${k}">${k === 'all' ? 'All Protocols' : k === 'lightninger' ? 'Lightninger / SHZ' : k === 'utxoref' ? 'UTXO-Ref' : 'TradeLayer'}</button>`).join('')}
+      <div class="subtabs" role="tablist" aria-label="Filter proofs by protocol">
+        ${['all', 'tradelayer', 'lightninger', 'utxoref'].map((k) => `<button role="tab" aria-selected="${state.proofFilterProto === k}" class="tab-btn ${state.proofFilterProto === k ? 'active' : ''}" data-proof-proto="${k}">${k === 'all' ? 'All Protocols' : k === 'lightninger' ? 'Lightninger / SHZ' : k === 'utxoref' ? 'UTXO-Ref' : 'TradeLayer'}</button>`).join('')}
       </div>
     </div>
 
@@ -870,20 +911,20 @@ function renderZkProofs() {
       </div>
       <div class="card-body">
         <div id="whir-linkage-svg-wrap">${renderWhirLinkageSvg(primarySuite.linkageVerification)}</div>
-        <div id="whir-inline-result"></div>
+        <div id="whir-inline-result" role="status" aria-live="polite"></div>
       </div>
     </section>` : ''}
 
     <section class="card">
       <div class="card-head">
         <h2>Indexed ZK Proof Suites (${filtered.length} / ${proofs.length})</h2>
-        <div class="subtabs">
-          ${[['all', 'All Systems'], ['whir', 'Spartan-WHIR'], ['nova', 'Nova SNARK'], ['bitvm3', 'BitVM3 Taproot'], ['stwo', 'Cairo / Stwo']].map(([k, l]) => `<button class="tab-btn ${state.proofFilterSystem === k ? 'active' : ''}" data-proof-sys="${k}">${l}</button>`).join('')}
+        <div class="subtabs" role="tablist" aria-label="Filter proofs by system">
+          ${[['all', 'All Systems'], ['whir', 'Spartan-WHIR'], ['nova', 'Nova SNARK'], ['bitvm3', 'BitVM3 Taproot'], ['stwo', 'Cairo / Stwo']].map(([k, l]) => `<button role="tab" aria-selected="${state.proofFilterSystem === k}" class="tab-btn ${state.proofFilterSystem === k ? 'active' : ''}" data-proof-sys="${k}">${l}</button>`).join('')}
         </div>
       </div>
       <div class="card-body flush">
         <table>
-          <thead><tr><th>Protocol</th><th>Proof Suite</th><th>System &amp; Soundness</th><th>Enforcement</th><th class="num">Constraints / Leaves</th><th>Status</th></tr></thead>
+          <thead><tr><th>Protocol</th><th>Proof Suite</th><th>System &amp; Soundness</th><th>Network &amp; Enforcement</th><th class="num">Constraints / Leaves</th><th>Verification</th></tr></thead>
           <tbody>
             ${filtered.map((p) => `
               <tr>
@@ -893,9 +934,12 @@ function renderZkProofs() {
                   <div class="muted">${esc(p.summary || '')}</div>
                 </td>
                 <td class="mono">${esc(p.proofSystem)}<div class="muted">${esc(p.soundnessRegime)}</div></td>
-                <td>${p.l1ScriptEnforced ? '<span class="badge b-utxo">L1 Tapscript Enforced</span>' : '<span class="badge b-zk">Off-Chain Verified</span>'}<div class="muted mono">${esc(p.network)}</div></td>
+                <td>${networkBadge(p.network)}<div style="margin-top:4px">${p.l1ScriptEnforced ? '<span class="badge b-utxo">L1 Tapscript Enforced</span>' : '<span class="badge b-zk">Off-Chain Verified</span>'}</div></td>
                 <td class="num">${p.totalConstraints ? `${fmt(p.totalConstraints, 0)} cons` : '—'}${p.taprootLeaves ? `<div class="muted">${fmt(p.taprootLeaves, 0)} leaves</div>` : ''}</td>
-                <td><span class="badge ${p.verifiedLive ? 'b-ok' : 'b-bad'}">${p.verifiedLive ? 'PASS' : 'FAIL'}</span></td>
+                <td>
+                  <span class="badge ${p.verifiedByClientNow ? 'b-ok' : p.verifiedLive ? 'b-zk' : String(p.upstreamReceiptStatus || '').startsWith('PARTIAL') ? 'b-warn' : 'b-bad'}">${p.verifiedByClientNow ? 'CLIENT VERIFIED' : 'UPSTREAM RECEIPT'}</span>
+                  <div class="muted mono" style="font-size:10px;margin-top:3px">${esc(p.upstreamReceiptStatus || '')}</div>
+                </td>
               </tr>`).join('')}
           </tbody>
         </table>
@@ -918,14 +962,14 @@ function renderUtxoRef() {
       <div class="kpi-grid">
         <div class="kpi utxo"><span class="kpi-label">Unified BitVM3 Gates</span><span class="kpi-val">${fmt(counts.totalGates || 7144, 0)}</span><span class="kpi-sub">Circuit A (687) + KoalaBear B (6,456)</span></div>
         <div class="kpi utxo"><span class="kpi-label">NUMS Taproot Leaves</span><span class="kpi-val">${fmt(counts.totalTaprootLeaves || 36387, 0)}</span><span class="kpi-sub">keyPathSpendable = false · 0 DLCs</span></div>
-        <div class="kpi tl"><span class="kpi-label">Core 31.1 verifychain 4 0</span><span class="kpi-val">${vc.verifychainOk ? 'PASS' : 'CHECK'}</span><span class="kpi-sub">${fmt(vc.blocksChecked || 123, 0)} blocks · ${vc.verifychainMs || 496} ms</span></div>
-        <div class="kpi zk"><span class="kpi-label">KoalaBear Prime p</span><span class="kpi-val">2³¹−2²⁴+1</span><span class="kpi-sub">p = ${KOALABEAR_PRIME.toString()} (verified live)</span></div>
+        <div class="kpi tl"><span class="kpi-label">Core 31.1 verifychain 4 0</span><span class="kpi-val">${vc.verifychainOk ? 'PASS' : 'CHECK'}</span><span class="kpi-sub">${fmt(vc.blocksChecked || 123, 0)} regtest blocks · ${vc.verifychainMs || 496} ms</span></div>
+        <div class="kpi zk"><span class="kpi-label">KoalaBear Prime p</span><span class="kpi-val">2³¹−2²⁴+1</span><span class="kpi-sub">p = ${KOALABEAR_PRIME.toString()} (client-verified)</span></div>
       </div>
 
       <section class="card">
         <div class="card-head">
-          <h2>All 4 Live Bitcoin Core 31.1 Regtest L1 Execution Paths (Honest Settlement + 3 Slashing Proofs)</h2>
-          <span class="badge b-utxo">fullWhirL1ScriptVerified: false · productionQualified: false</span>
+          <h2>All 4 Local Bitcoin Core 31.1 Regtest L1 Execution Paths (Honest Settlement + 3 Slashing Proofs)</h2>
+          <span class="badge b-utxo">LOCAL REGTEST · fullWhirL1ScriptVerified: false</span>
         </div>
         <div class="card-body flush">
           <table>
@@ -971,7 +1015,7 @@ function renderUtxoRef() {
     body = `
       <div class="grid-2">
         <section class="card">
-          <div class="card-head"><h3>Ark ZK Miniscript 5-Role Corpus</h3><span class="badge b-ok">5/5 Verified</span></div>
+          <div class="card-head"><h3>Ark ZK Miniscript 5-Role Corpus</h3><span class="badge b-muted">OFFLINE CORPUS · 5/5 Receipt</span></div>
           <div class="card-body flush">
             <table>
               <thead><tr><th>Role</th><th>Claim ID</th><th>Taproot Leaves</th><th>Status</th></tr></thead>
@@ -981,14 +1025,14 @@ function renderUtxoRef() {
                     <td class="mono"><strong>${esc(r.role)}</strong></td>
                     <td>${copyHashHtml(r.claimId, null, 10, 6)}</td>
                     <td class="num">${r.taprootLeafCount ?? '—'}</td>
-                    <td><span class="badge ${r.verified ? 'b-ok' : 'b-bad'}">${r.verified ? 'VERIFIED' : 'FAIL'}</span></td>
+                    <td><span class="badge ${r.verified ? 'b-ok' : 'b-bad'}">${r.verified ? 'RECEIPT OK' : 'FAIL'}</span></td>
                   </tr>`).join('')}
               </tbody>
             </table>
           </div>
         </section>
         <section class="card">
-          <div class="card-head"><h3>Shinigami-Stwo Virtual CET Proofs</h3><span class="badge b-ok">0 Materialized CETs</span></div>
+          <div class="card-head"><h3>Shinigami-Stwo Virtual CET Proofs</h3><span class="badge b-muted">OFFLINE CORPUS · 0 Materialized CETs</span></div>
           <div class="card-body flush">
             <table>
               <thead><tr><th class="num">Outcomes</th><th class="num">Materialized CETs</th><th>Proof System</th><th>Binding Commitment</th><th>Status</th></tr></thead>
@@ -999,7 +1043,7 @@ function renderUtxoRef() {
                     <td class="num">${s.materializedCetCount}</td>
                     <td class="mono">${esc(s.proofSystem)}</td>
                     <td>${copyHashHtml(s.bindingCommitment, null, 10, 6)}</td>
-                    <td><span class="badge ${s.verified ? 'b-ok' : 'b-bad'}">${s.verified ? 'VERIFIED' : 'FAIL'}</span></td>
+                    <td><span class="badge ${s.verified ? 'b-ok' : 'b-bad'}">${s.verified ? 'RECEIPT OK' : 'FAIL'}</span></td>
                   </tr>`).join('')}
               </tbody>
             </table>
@@ -1019,7 +1063,7 @@ function renderUtxoRef() {
       <section class="card">
         <div class="card-head">
           <h2>Lean 4 Formal Verification Modules (${mods.length} / ${lean.moduleCount})</h2>
-          <input id="lean-filter" type="search" value="${esc(state.leanQuery)}" placeholder="Search Lean module or theorem name…" style="padding:5px 10px;background:#070a10;border:1px solid #334155;border-radius:6px;width:270px;font-size:12px;">
+          <input id="lean-filter" class="filter-input" type="search" aria-label="Filter Lean 4 modules or theorems" value="${esc(state.leanQuery)}" placeholder="Search Lean module or theorem name…">
         </div>
         <div class="card-body flush">
           <table>
@@ -1043,12 +1087,12 @@ function renderUtxoRef() {
     <div class="page-header">
       <div>
         <h1>UTXO-Ref, BitVM3 L1 Dispute &amp; Lean 4 Formalization</h1>
-        <p>Bitcoin L1 NUMS Taproot BitVM3 dispute bond (36,387 leaves, zero DLCs), Ark ZK Miniscript, Shinigami Virtual CETs, and ${lean.totalTheorems} kernel-checked Lean 4 theorems.</p>
+        <p>Local Bitcoin Core 31.1 regtest NUMS Taproot BitVM3 dispute bond (36,387 leaves, zero DLCs), offline Ark &amp; Shinigami corpora, and ${lean.totalTheorems} kernel-checked Lean 4 theorems.</p>
       </div>
-      <div class="subtabs">
-        <button class="tab-btn ${tab === 'bitvm3' ? 'active' : ''}" data-subtab="utxoref:bitvm3">BitVM3 L1 Dispute</button>
-        <button class="tab-btn ${tab === 'ark' ? 'active' : ''}" data-subtab="utxoref:ark">Ark &amp; Shinigami Proofs</button>
-        <button class="tab-btn ${tab === 'lean' ? 'active' : ''}" data-subtab="utxoref:lean">Lean 4 (${lean.totalTheorems} thms)</button>
+      <div class="subtabs" role="tablist" aria-label="UTXO-Ref views">
+        <button role="tab" aria-selected="${tab === 'bitvm3'}" class="tab-btn ${tab === 'bitvm3' ? 'active' : ''}" data-subtab="utxoref:bitvm3">BitVM3 L1 Dispute</button>
+        <button role="tab" aria-selected="${tab === 'ark'}" class="tab-btn ${tab === 'ark' ? 'active' : ''}" data-subtab="utxoref:ark">Ark &amp; Shinigami Proofs</button>
+        <button role="tab" aria-selected="${tab === 'lean'}" class="tab-btn ${tab === 'lean' ? 'active' : ''}" data-subtab="utxoref:lean">Lean 4 (${lean.totalTheorems} thms)</button>
       </div>
     </div>
     ${body}`;
@@ -1068,13 +1112,12 @@ function renderVerifyLab() {
     <div class="page-header">
       <div>
         <h1>Interactive Cryptographic Verifier Lab</h1>
-        <p>Run real, zero-dependency cryptographic verifiers directly against indexed TradeLayer, Lightninger, and UTXO-Ref fixtures — or tamper inputs to watch fail-closed rejection live.</p>
+        <p>Zero-dependency pure-JS verifiers — execute 100% locally even while offline against real indexed TradeLayer, Lightninger, and UTXO-Ref fixtures.</p>
       </div>
-      <span class="badge b-ok">Isomorphic Pure-JS Verifiers (${state.mode === 'live' ? 'Server + Client' : 'Client Web Mode'})</span>
+      <span class="badge b-ok">Offline-Capable (${state.mode === 'live' && state.online ? 'Server + Client' : 'Pure Client JS'})</span>
     </div>
 
     <div class="grid-2">
-      <!-- 1. WHIR V3 6-Proof Verifier -->
       <section class="card">
         <div class="card-head"><h3>1. 6-Proof WHIR V3 Cross-Proof &amp; 3-Signer Verifier</h3></div>
         <div class="card-body">
@@ -1083,30 +1126,28 @@ function renderVerifyLab() {
             <button class="btn btn-primary" id="lab-whir-valid">Verify Real a67ffa7f Bundle</button>
             <button class="btn btn-danger" id="lab-whir-tamper">Tamper 1 Bit in Bridge #4</button>
           </div>
-          <div id="lab-whir-out" class="verify-result">Click a button to execute live 6-proof WHIR V3 verification.</div>
+          <div id="lab-whir-out" class="verify-result" role="status" aria-live="polite">Click a button to execute live 6-proof WHIR V3 verification.</div>
         </div>
       </section>
 
-      <!-- 2. KoalaBear Fold Verifier -->
       <section class="card">
         <div class="card-head"><h3>2. KoalaBear (p = 2³¹ − 2²⁴ + 1) WHIR Fold Verifier</h3></div>
         <div class="card-body">
           <div class="field-row">
-            <div class="field-group"><label>a</label><input id="kb-a" value="${esc(kb.a)}"></div>
-            <div class="field-group"><label>b</label><input id="kb-b" value="${esc(kb.b)}"></div>
-            <div class="field-group"><label>alpha (α)</label><input id="kb-alpha" value="${esc(kb.alpha)}"></div>
-            <div class="field-group"><label>y (folded)</label><input id="kb-y" value="${esc(kb.y)}"></div>
-            <div class="field-group"><label>q (quotient)</label><input id="kb-q" value="${esc(kb.q)}"></div>
+            <div class="field-group"><label for="kb-a">a</label><input id="kb-a" value="${esc(kb.a)}"></div>
+            <div class="field-group"><label for="kb-b">b</label><input id="kb-b" value="${esc(kb.b)}"></div>
+            <div class="field-group"><label for="kb-alpha">alpha (α)</label><input id="kb-alpha" value="${esc(kb.alpha)}"></div>
+            <div class="field-group"><label for="kb-y">y (folded)</label><input id="kb-y" value="${esc(kb.y)}"></div>
+            <div class="field-group"><label for="kb-q">q (quotient)</label><input id="kb-q" value="${esc(kb.q)}"></div>
           </div>
           <div class="subtabs">
             <button class="btn btn-primary" id="lab-kb-verify">Verify y ≡ a + α·b (mod p)</button>
             <button class="btn btn-danger" id="lab-kb-tamper">Tamper y (+1)</button>
           </div>
-          <div id="lab-kb-out" class="verify-result">Loaded real a67ffa7f derived KoalaBear tuple (p = 2130706433).</div>
+          <div id="lab-kb-out" class="verify-result" role="status" aria-live="polite">Loaded real a67ffa7f derived KoalaBear tuple (p = 2130706433).</div>
         </div>
       </section>
 
-      <!-- 3. BIP94 Header PoW Verifier -->
       <section class="card">
         <div class="card-head"><h3>3. BIP94 Bitcoin Testnet4 / Signet 80-Byte Header PoW Verifier</h3></div>
         <div class="card-body">
@@ -1116,15 +1157,14 @@ function renderVerifyLab() {
             ${tipHdr?.headerHex ? `<button class="btn btn-sm" data-hdr-preset="${esc(tipHdr.headerHex)}">Live Storm #${tipHdr.height}</button>` : ''}
           </div>
           <div class="field-group">
-            <label>80-Byte Raw Block Header (160 hex chars)</label>
+            <label for="lab-hdr-hex">80-Byte Raw Block Header (160 hex chars)</label>
             <textarea id="lab-hdr-hex">${esc(t4GenesisHex)}</textarea>
           </div>
           <button class="btn btn-primary" id="lab-hdr-verify">Verify SHA256d &amp; Compact Target</button>
-          <div id="lab-hdr-out" class="verify-result">Ready to verify any 80-byte Bitcoin header.</div>
+          <div id="lab-hdr-out" class="verify-result" role="status" aria-live="polite">Ready to verify any 80-byte Bitcoin header offline.</div>
         </div>
       </section>
 
-      <!-- 4. TradeLayer Payload Decoder -->
       <section class="card">
         <div class="card-head"><h3>4. TradeLayer / Lightninger OP_RETURN &amp; P2A Payload Decoder</h3></div>
         <div class="card-body">
@@ -1135,11 +1175,11 @@ function renderVerifyLab() {
             <button class="btn btn-sm" data-pl-preset="6a1053485a49445830310001020304050607">SHZIDX01</button>
           </div>
           <div class="field-group">
-            <label>ScriptPubKey or Carrier Hex</label>
+            <label for="lab-pl-hex">ScriptPubKey or Carrier Hex</label>
             <textarea id="lab-pl-hex">6a20${esc(tl.thousandBlockCampaign.primaryLongLiquidation.tlecFinalSha256)}</textarea>
           </div>
           <button class="btn btn-primary" id="lab-pl-decode">Decode Script / Payload</button>
-          <div id="lab-pl-out" class="verify-result">Ready to decode TradeLayer, Lightninger, or Bitcoin P2A scripts.</div>
+          <div id="lab-pl-out" class="verify-result" role="status" aria-live="polite">Ready to decode TradeLayer, Lightninger, or Bitcoin P2A scripts offline.</div>
         </div>
       </section>
     </div>`;
@@ -1151,18 +1191,18 @@ function renderTxDetail(txid) {
     return `
       <div class="page-header"><h1>Transaction Lookup</h1><a class="btn" href="#/">← Overview</a></div>
       <section class="card"><div class="card-body">
-        <p>Transaction <code>${esc(txid)}</code> is not in the local indexed snapshot.</p>
-        ${/^[0-9a-f]{64}$/i.test(txid) ? `<button class="btn btn-primary" id="btn-live-t4-tx" data-txid="${esc(txid)}">Query Live Public Testnet4 (mempool.space)</button><div id="live-t4-tx-out"></div>` : ''}
+        <p>Transaction <code>${esc(txid)}</code> is not in the pinned local snapshot.</p>
+        ${/^[0-9a-f]{64}$/i.test(txid) ? `<button class="btn btn-primary" id="btn-live-t4-tx" data-txid="${esc(txid)}">Query Live Public Testnet4 (mempool.space)</button><div id="live-t4-tx-out" role="status" aria-live="polite"></div>` : ''}
       </div></section>`;
   }
 
   const linkedProofs = (tx.proofIds || []).map((id) => getProof(state.index, id)).filter(Boolean);
-  const isPublicT4 = String(tx.network || '').includes('testnet4') && !String(tx.network || '').includes('local');
+  const isPublicT4 = tx.network === 'public-bitcoin-testnet4';
 
   return `
     <div class="page-header">
       <div>
-        <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px">${protoBadge(tx.protocol)} ${networkBadge(tx.network)}</div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px">${protoBadge(tx.protocol)} ${networkBadge(tx.network)} ${publicStatusBadge(tx.publicChainStatus)}</div>
         <h1>${esc(tx.kind)}</h1>
       </div>
       <div class="subtabs">
@@ -1172,21 +1212,23 @@ function renderTxDetail(txid) {
       </div>
     </div>
 
-    <div id="live-t4-tx-out"></div>
+    ${tx.publicChainAuditNote ? `<div class="boundary-banner warn-box"><div><strong>Public Chain Cross-Check:</strong> ${esc(tx.publicChainAuditNote)}</div></div>` : ''}
+    <div id="live-t4-tx-out" role="status" aria-live="polite"></div>
 
     <section class="card">
-      <div class="card-head"><h2>Transaction Metadata</h2></div>
+      <div class="card-head"><h2>Transaction Metadata &amp; Provenance</h2></div>
       <div class="card-body">
         <dl class="kv">
           <dt>TxID</dt><dd>${copyHashHtml(tx.txid, null, 24, 16)}</dd>
           ${tx.wtxid ? `<dt>WTxID</dt><dd>${copyHashHtml(tx.wtxid, null, 24, 16)}</dd>` : ''}
           ${tx.fundingTxid ? `<dt>Funding TxID</dt><dd>${copyHashHtml(tx.fundingTxid, `#/tx/${tx.fundingTxid}`, 20, 12)}</dd>` : ''}
-          <dt>Network</dt><dd>${networkBadge(tx.network)}</dd>
+          <dt>Network Scope</dt><dd>${networkBadge(tx.network)}</dd>
           <dt>Block Height</dt><dd class="mono">${tx.blockHeight ? `#${fmt(tx.blockHeight, 0)}` : '—'}</dd>
           ${tx.blockHash ? `<dt>Block Hash</dt><dd>${copyHashHtml(tx.blockHash, null, 20, 12)}</dd>` : ''}
-          ${tx.vsize ? `<dt>Virtual Size / Fee</dt><dd class="mono">${fmt(tx.vsize, 0)} vB ${tx.feeSats ? `· ${fmt(tx.feeSats, 0)} sats` : ''}</dd>` : ''}
+          <dt>Virtual Size / Fee</dt><dd class="mono">${tx.vsize ? `${fmt(tx.vsize, 0)} vB` : 'Not recorded in receipt'}${tx.feeSats != null ? ` · ${fmt(tx.feeSats, 0)} sats` : ''}</dd>
           ${tx.witnessBytes ? `<dt>Witness Bytes / Leaf</dt><dd class="mono">${fmt(tx.witnessBytes, 0)} B · ${esc(tx.leafId || '—')}</dd>` : ''}
           <dt>Custody / Enforcement</dt><dd class="mono">${esc(tx.custodyModel || tx.miningMethod || '—')}</dd>
+          ${tx.sourceRef ? `<dt>Pinned Source</dt><dd class="mono">${esc(tx.sourceRef)} · ${esc(tx.sourceArtifact || '')}</dd>` : ''}
           <dt>Summary</dt><dd>${esc(tx.summary || '')}</dd>
         </dl>
         <details class="raw-json"><summary>Raw Indexed JSON</summary><pre>${esc(JSON.stringify(tx, null, 2))}</pre></details>
@@ -1198,14 +1240,14 @@ function renderTxDetail(txid) {
       <div class="card-head"><h3>Linked ZK Proofs (${linkedProofs.length})</h3></div>
       <div class="card-body flush">
         <table>
-          <thead><tr><th>Proof Suite</th><th>System</th><th>Enforcement</th><th>Status</th></tr></thead>
+          <thead><tr><th>Proof Suite</th><th>System</th><th>Verification</th><th>Enforcement</th></tr></thead>
           <tbody>
             ${linkedProofs.map((p) => `
               <tr>
                 <td><strong><a href="#/proof/${esc(p.id)}">${esc(p.title)}</a></strong></td>
                 <td class="mono">${esc(p.proofSystem)}</td>
+                <td><span class="badge ${p.verifiedByClientNow ? 'b-ok' : 'b-zk'}">${p.verifiedByClientNow ? 'CLIENT VERIFIED' : 'UPSTREAM RECEIPT'}</span></td>
                 <td>${p.l1ScriptEnforced ? '<span class="badge b-utxo">L1 Tapscript</span>' : '<span class="badge b-zk">Off-Chain Verified</span>'}</td>
-                <td><span class="badge ${p.verifiedLive ? 'b-ok' : 'b-bad'}">${p.verifiedLive ? 'PASS' : 'FAIL'}</span></td>
               </tr>`).join('')}
           </tbody>
         </table>
@@ -1216,12 +1258,12 @@ function renderTxDetail(txid) {
 function renderProofDetail(id) {
   const p = getProof(state.index, id);
   if (!p) {
-    return `<div class="page-header"><h1>Proof Not Found</h1><a class="btn" href="#/zk-proofs">← ZK Proofs</a></div>`;
+    return renderNotFound(`Proof '${id}' not found in pinned datasets.`);
   }
   return `
     <div class="page-header">
       <div>
-        <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px">${protoBadge(p.protocol)} ${networkBadge(p.network)} <span class="badge b-zk">${esc(p.proofSystem)}</span></div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px">${protoBadge(p.protocol)} ${networkBadge(p.network)} <span class="badge b-zk">${esc(p.proofSystem)}</span></div>
         <h1>${esc(p.title)}</h1>
       </div>
       <div class="subtabs">
@@ -1235,11 +1277,13 @@ function renderProofDetail(id) {
       <div class="card-body">
         <dl class="kv">
           <dt>Proof ID</dt><dd class="mono">${esc(p.id)}</dd>
+          <dt>Verification Scope</dt><dd><span class="badge ${p.verifiedByClientNow ? 'b-ok' : 'b-zk'}">${p.verifiedByClientNow ? 'Re-verified live in client JS' : 'Upstream receipt (not re-proved in browser)'}</span> · ${esc(p.upstreamReceiptStatus || '')}</dd>
           <dt>Enforcement Model</dt><dd class="mono">${esc(p.enforcementModel)}</dd>
-          <dt>L1 Script Enforced</dt><dd><span class="badge ${p.l1ScriptEnforced ? 'b-utxo' : 'b-warn'}">${p.l1ScriptEnforced ? 'true (scoped BitVM3 bond)' : 'false (off-chain proof-gated)'}</span></dd>
+          <dt>L1 Script Enforced</dt><dd><span class="badge ${p.l1ScriptEnforced ? 'b-utxo' : 'b-warn'}">${p.l1ScriptEnforced ? 'true (scoped 7,144-gate BitVM3 bond)' : 'false (off-chain proof-gated)'}</span></dd>
           <dt>Production Qualified</dt><dd><span class="badge b-warn">false</span></dd>
           <dt>Soundness Regime</dt><dd class="mono">${esc(p.soundnessRegime)}</dd>
-          ${p.txid ? `<dt>Bound L1 Transaction</dt><dd>${copyHashHtml(p.txid, `#/tx/${p.txid}`, 22, 12)}</dd>` : ''}
+          ${p.sourceArtifact ? `<dt>Pinned Source Artifact</dt><dd class="mono">${esc(p.sourceArtifact)}</dd>` : ''}
+          ${p.txid ? `<dt>Bound Transaction</dt><dd>${copyHashHtml(p.txid, `#/tx/${p.txid}`, 22, 12)}</dd>` : ''}
           ${p.totalConstraints ? `<dt>Total Constraints / Gates</dt><dd class="mono">${fmt(p.totalConstraints, 0)}</dd>` : ''}
           ${p.provingElapsedSecs ? `<dt>Pure-CPU Proving Time</dt><dd class="mono">${p.provingElapsedSecs} s (0 MiB GPU VRAM)</dd>` : ''}
         </dl>
@@ -1296,7 +1340,7 @@ function renderSearch(query) {
     <div class="page-header">
       <div>
         <h1>Search Results: <code>${esc(res.query || '(empty)')}</code></h1>
-        <p>Found <strong>${res.total}</strong> matches across TradeLayer, Lightninger (SatsHedgeZero), and UTXO-Ref.</p>
+        <p role="status" aria-live="polite">Found <strong>${res.total}</strong> matches across TradeLayer, Lightninger (SatsHedgeZero), and UTXO-Ref.</p>
       </div>
       <a class="btn" href="#/">← Overview</a>
     </div>
@@ -1318,18 +1362,38 @@ function renderSearch(query) {
     </section>`;
 }
 
+function renderNotFound(detail = 'The requested explorer route does not exist.') {
+  return `
+    <div class="page-header">
+      <div>
+        <h1>404 — Route Not Found</h1>
+        <p>${esc(detail)}</p>
+      </div>
+      <a class="btn btn-primary" href="#/">← Return to Overview</a>
+    </div>
+    <section class="card">
+      <div class="card-body">
+        <p class="muted">Valid sections: <a href="#/">Overview</a> · <a href="#/tradelayer">TradeLayer</a> · <a href="#/lightninger">Lightninger (SHZ)</a> · <a href="#/zk-proofs">ZK Proofs</a> · <a href="#/utxoref">UTXO-Ref &amp; BitVM3</a> · <a href="#/verify">Verify Lab</a></p>
+      </div>
+    </section>`;
+}
+
 // ============================================================================
 // INTERACTIVE EVENT HANDLERS (Verifiers, Live Testnet4 Lookup, Copy, Tabs)
 // ============================================================================
 
 async function runWhirVerify(tamper = false) {
-  if (state.mode === 'live') {
-    const r = await fetch('/api/verify/whir-v3', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ proofId: 'tl-whir-v3-1k-suite', tamperBridge: tamper })
-    });
-    return r.json();
+  if (state.mode === 'live' && state.online) {
+    try {
+      const r = await fetch('/api/verify/whir-v3', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ proofId: 'tl-whir-v3-1k-suite', tamperBridge: tamper })
+      });
+      if (r.ok && (r.headers.get('content-type') || '').includes('application/json')) {
+        return r.json();
+      }
+    } catch {}
   }
   const suite = getProof(state.index, 'tl-whir-v3-1k-suite');
   const rep = structuredClone(suite.verifiableBundle.report);
@@ -1343,7 +1407,6 @@ async function runWhirVerify(tamper = false) {
 }
 
 function wirePageInteractions() {
-  // Subtabs
   document.querySelectorAll('[data-subtab]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const [page, tab] = btn.dataset.subtab.split(':');
@@ -1352,21 +1415,13 @@ function wirePageInteractions() {
     });
   });
 
-  // Proof filters
   document.querySelectorAll('[data-proof-proto]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      state.proofFilterProto = btn.dataset.proofProto;
-      render();
-    });
+    btn.addEventListener('click', () => { state.proofFilterProto = btn.dataset.proofProto; render(); });
   });
   document.querySelectorAll('[data-proof-sys]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      state.proofFilterSystem = btn.dataset.proofSys;
-      render();
-    });
+    btn.addEventListener('click', () => { state.proofFilterSystem = btn.dataset.proofSys; render(); });
   });
 
-  // Table search inputs
   const tlFilter = $('#tl-type-filter');
   if (tlFilter) {
     tlFilter.addEventListener('input', (e) => {
@@ -1388,7 +1443,6 @@ function wirePageInteractions() {
     });
   }
 
-  // Inline WHIR linkage verifier on /zk-proofs
   const btnInlineVerify = $('#btn-inline-verify-whir');
   const btnInlineTamper = $('#btn-inline-tamper-whir');
   const handleInlineWhir = async (tamper) => {
@@ -1406,7 +1460,6 @@ function wirePageInteractions() {
   if (btnInlineVerify) btnInlineVerify.addEventListener('click', () => handleInlineWhir(false));
   if (btnInlineTamper) btnInlineTamper.addEventListener('click', () => handleInlineWhir(true));
 
-  // Verify Lab buttons
   const labWhirOk = $('#lab-whir-valid');
   const labWhirBad = $('#lab-whir-tamper');
   const runLabWhir = async (tamper) => {
@@ -1424,14 +1477,18 @@ function wirePageInteractions() {
   if (labWhirOk) labWhirOk.addEventListener('click', () => runLabWhir(false));
   if (labWhirBad) labWhirBad.addEventListener('click', () => runLabWhir(true));
 
-  // KoalaBear Lab
   const labKb = $('#lab-kb-verify');
   const labKbTamper = $('#lab-kb-tamper');
   const execKb = async () => {
     const payload = { a: $('#kb-a').value, b: $('#kb-b').value, alpha: $('#kb-alpha').value, y: $('#kb-y').value, q: $('#kb-q').value };
-    const res = state.mode === 'live'
-      ? await (await fetch('/api/verify/koalabear-fold', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })).json()
-      : verifyKoalaBearFold(payload);
+    let res;
+    if (state.mode === 'live' && state.online) {
+      try {
+        const r = await fetch('/api/verify/koalabear-fold', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+        if (r.ok) res = await r.json();
+      } catch {}
+    }
+    if (!res) res = verifyKoalaBearFold(payload);
     const out = $('#lab-kb-out');
     out.className = `verify-result ${res.ok ? 'pass' : 'fail'}`;
     out.textContent = JSON.stringify(res, null, 2);
@@ -1442,7 +1499,6 @@ function wirePageInteractions() {
     execKb();
   });
 
-  // Header PoW Lab
   document.querySelectorAll('[data-hdr-preset]').forEach((b) => {
     b.addEventListener('click', () => { $('#lab-hdr-hex').value = b.dataset.hdrPreset; });
   });
@@ -1450,16 +1506,20 @@ function wirePageInteractions() {
   if (labHdr) {
     labHdr.addEventListener('click', async () => {
       const hex = $('#lab-hdr-hex').value.trim();
-      const res = state.mode === 'live'
-        ? await (await fetch('/api/verify/header-pow', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ headerHex: hex }) })).json()
-        : verifyBitcoinHeaderPow(hex);
+      let res;
+      if (state.mode === 'live' && state.online) {
+        try {
+          const r = await fetch('/api/verify/header-pow', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ headerHex: hex }) });
+          if (r.ok) res = await r.json();
+        } catch {}
+      }
+      if (!res) res = verifyBitcoinHeaderPow(hex);
       const out = $('#lab-hdr-out');
       out.className = `verify-result ${res.ok ? 'pass' : 'fail'}`;
       out.textContent = JSON.stringify(res, null, 2);
     });
   }
 
-  // TradeLayer Payload Lab
   document.querySelectorAll('[data-pl-preset]').forEach((b) => {
     b.addEventListener('click', () => { $('#lab-pl-hex').value = b.dataset.plPreset; });
   });
@@ -1467,62 +1527,82 @@ function wirePageInteractions() {
   if (labPl) {
     labPl.addEventListener('click', async () => {
       const hex = $('#lab-pl-hex').value.trim();
-      const res = state.mode === 'live'
-        ? await (await fetch('/api/verify/tx-decode', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ hex }) })).json()
-        : decodeTradeLayerPayload(hex);
+      let res;
+      if (state.mode === 'live' && state.online) {
+        try {
+          const r = await fetch('/api/verify/tx-decode', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ hex }) });
+          if (r.ok) res = await r.json();
+        } catch {}
+      }
+      if (!res) res = decodeTradeLayerPayload(hex);
       const out = $('#lab-pl-out');
       out.className = `verify-result ${res.ok ? 'pass' : 'fail'}`;
       out.textContent = JSON.stringify(res, null, 2);
     });
   }
 
-  // Live public Testnet4 tx verification button on /tx/:txid
   const liveT4Btn = $('#btn-live-t4-tx');
   if (liveT4Btn) {
     liveT4Btn.addEventListener('click', async () => {
       const txid = liveT4Btn.dataset.txid;
       const out = $('#live-t4-tx-out');
+      if (!state.online) {
+        out.className = 'verify-result fail';
+        out.textContent = `OFFLINE: Cannot query public Bitcoin Testnet4 while browser is offline. Displaying pinned snapshot record above; local cryptographic verifiers remain available in Verify Lab.`;
+        return;
+      }
       out.className = 'verify-result';
       out.textContent = `Querying public Bitcoin Testnet4 for ${txid}…`;
       try {
         const res = state.mode === 'live'
-          ? await fetchJson(`/api/live/testnet4/tx/${txid}`)
+          ? await fetchJsonStrict(`/api/live/testnet4/tx/${txid}`)
           : await (async () => {
               const r = await fetch(`https://mempool.space/testnet4/api/tx/${txid}`);
-              if (!r.ok) throw new Error(`mempool.space HTTP ${r.status}`);
+              if (!r.ok) throw new Error(`mempool.space returned HTTP ${r.status}`);
               return r.json();
             })();
         out.className = 'verify-result pass';
         out.textContent = `LIVE PUBLIC TESTNET4 CONFIRMED:\n${JSON.stringify(res, null, 2)}`;
       } catch (err) {
         out.className = 'verify-result fail';
-        out.textContent = `Live Testnet4 query failed: ${err.message}`;
+        out.textContent = `LIVE TESTNET4 UNAVAILABLE OR NOT INDEXED (${err.message}).\nPinned local receipt remains visible above; historical Testnet4 mempool receipts may be evicted or reorged.`;
       }
     });
   }
 }
 
 // ============================================================================
-// ROUTER & GLOBAL LISTENERS
+// DUAL HASH + PATHNAME ROUTER & GLOBAL LISTENERS
 // ============================================================================
 
 function parseRoute() {
-  const hash = location.hash.replace(/^#\/?/, '');
-  const [pathPart, qs] = hash.split('?');
-  const parts = (pathPart || '').split('/').filter(Boolean).map(decodeURIComponent);
-  const params = new URLSearchParams(qs || '');
-  return { head: parts[0] || 'overview', arg: parts[1] || '', params };
+  let raw = '';
+  let qs = '';
+  if (location.hash && location.hash.length > 1) {
+    const cleanHash = location.hash.replace(/^#\/?/, '');
+    [raw, qs = ''] = cleanHash.split('?');
+  } else {
+    raw = location.pathname.replace(/^\/+/, '');
+    qs = location.search.replace(/^\?/, '');
+  }
+  const parts = (raw || '').split('/').filter(Boolean).map((p) => {
+    try { return decodeURIComponent(p); } catch { return p; }
+  });
+  return { head: parts[0] || 'overview', arg: parts[1] || '', params: new URLSearchParams(qs) };
 }
 
 function render() {
   if (!state.datasets) return;
   const { head, arg, params } = parseRoute();
   document.querySelectorAll('#main-nav .nav-link').forEach((a) => {
-    a.classList.toggle('active', a.dataset.route === head);
+    const active = a.dataset.route === head;
+    a.classList.toggle('active', active);
+    if (active) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
   });
 
   const root = $('#app-root');
-  if (head === 'overview') root.innerHTML = renderOverview();
+  if (head === 'overview' || head === 'index.html') root.innerHTML = renderOverview();
   else if (head === 'tradelayer') root.innerHTML = renderTradeLayer();
   else if (head === 'lightninger') root.innerHTML = renderLightninger();
   else if (head === 'zk-proofs') root.innerHTML = renderZkProofs();
@@ -1531,12 +1611,11 @@ function render() {
   else if (head === 'tx') root.innerHTML = renderTxDetail(arg);
   else if (head === 'proof') root.innerHTML = renderProofDetail(arg);
   else if (head === 'search') root.innerHTML = renderSearch(params.get('q') || arg);
-  else root.innerHTML = renderOverview();
+  else root.innerHTML = renderNotFound(`Unknown route '/${head}${arg ? `/${arg}` : ''}'.`);
 
   wirePageInteractions();
 }
 
-// Copy-to-clipboard delegation
 document.addEventListener('click', (e) => {
   const btn = e.target.closest('[data-copy]');
   if (!btn) return;
@@ -1546,7 +1625,6 @@ document.addEventListener('click', (e) => {
   }
 });
 
-// Universal search form & `/` shortcut
 $('#global-search-form').addEventListener('submit', (e) => {
   e.preventDefault();
   const q = $('#global-search-input').value.trim();
@@ -1558,11 +1636,33 @@ document.addEventListener('keydown', (e) => {
       !/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '')) {
     e.preventDefault();
     $('#global-search-input').focus();
+  } else if (e.key === 'Escape' && document.activeElement === $('#global-search-input')) {
+    $('#global-search-input').blur();
   }
 });
 
+window.addEventListener('online', () => { state.online = true; updateFreshnessBar(); });
+window.addEventListener('offline', () => { state.online = false; updateFreshnessBar(); });
 window.addEventListener('hashchange', render);
+window.addEventListener('popstate', render);
 
-bootstrap().then(render).catch((err) => {
-  $('#app-root').innerHTML = `<div class="card"><div class="card-body verify-result fail">Failed to initialize LayerExplorer: ${esc(err.message)}</div></div>`;
-});
+async function startApp() {
+  try {
+    await bootstrap();
+    render();
+  } catch (err) {
+    updateFreshnessBar();
+    $('#app-root').innerHTML = `
+      <section class="card">
+        <div class="card-head"><h2>Data Unavailable / Offline Error</h2></div>
+        <div class="card-body">
+          <div class="verify-result fail">Unable to load pinned LayerExplorer datasets (${esc(err.message)}). Verify network/host availability or reload once cached.</div>
+          <div style="margin-top:12px"><button class="btn btn-primary" id="btn-retry-boot">Retry Loading Snapshot</button></div>
+        </div>
+      </section>`;
+    const retry = $('#btn-retry-boot');
+    if (retry) retry.addEventListener('click', startApp);
+  }
+}
+
+startApp();

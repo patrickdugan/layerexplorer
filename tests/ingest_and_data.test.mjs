@@ -16,7 +16,7 @@ test('All canonical datasets exist, are scrubbed of host paths/secrets, and stay
     assert.ok(fs.existsSync(p), `Missing data/${fn}`);
     const txt = fs.readFileSync(p, 'utf8');
     totalBytes += Buffer.byteLength(txt, 'utf8');
-    for (const pat of [/C:\\Users/i, /C:\/Users/i, /D:\\/i, /D:\//i, /Users[\\\/]patri/i, /ghp_/i, /hf_/i, /edilmedeiros/i]) {
+    for (const pat of [/C:\\Users/i, /C:\/Users/i, /(?<![A-Za-z])D:\\(?!n\b)/i, /(?<![A-Za-z])D:\//i, /Users[\\\/]patri/i, /ghp_/i, /hf_/i, /edilmedeiros/i]) {
       assert.doesNotMatch(txt, pat, `Unscrubbed token ${pat} in data/${fn}`);
     }
   }

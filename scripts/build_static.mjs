@@ -1,23 +1,29 @@
 #!/usr/bin/env node
 /**
- * Builds the static Netlify-ready `dist/` bundle for layerexplorer.com.
- * Works 100% client-side with pure-JS verifiers + static JSON datasets,
- * and automatically upgrades to live API/SSE when served by `server/index.mjs`.
+ * Builds the deterministic static bundle (`dist/`) for layerexplorer.com
+ * (works identically on Netlify, Nginx static hosting, Cloudflare Pages, or S3).
+ *
+ * Emits `dist/release-checksums.json` containing sorted SHA-256 checksums of
+ * every built file for reproducible-build verification.
  */
 
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
-const DIST = path.join(ROOT, 'dist');
+const outArgIdx = process.argv.indexOf('--out');
+const DIST = outArgIdx !== -1 && process.argv[outArgIdx + 1]
+  ? path.resolve(process.argv[outArgIdx + 1])
+  : path.join(ROOT, 'dist');
 
 function copyRecursive(src, dst) {
   const st = fs.statSync(src);
   if (st.isDirectory()) {
     fs.mkdirSync(dst, { recursive: true });
-    for (const entry of fs.readdirSync(src)) {
+    for (const entry of fs.readdirSync(src).sort()) {
       copyRecursive(path.join(src, entry), path.join(dst, entry));
     }
   } else {
@@ -34,8 +40,36 @@ copyRecursive(path.join(ROOT, 'data'), path.join(DIST, 'data'));
 fs.mkdirSync(path.join(DIST, 'lib'), { recursive: true });
 fs.copyFileSync(path.join(ROOT, 'lib', 'verifiers.mjs'), path.join(DIST, 'lib', 'verifiers.mjs'));
 fs.copyFileSync(path.join(ROOT, 'lib', 'search.mjs'), path.join(DIST, 'lib', 'search.mjs'));
-
-// Create _redirects for Netlify SPA safety alongside netlify.toml
 fs.writeFileSync(path.join(DIST, '_redirects'), '/* /index.html 200\n', 'utf8');
 
-console.log(`Built static LayerExplorer bundle into ${path.relative(ROOT, DIST)}/`);
+// Compute deterministic sorted SHA-256 checksums (zero wall-clock timestamp inside!)
+const files = {};
+function hashTree(dir) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      hashTree(full);
+    } else {
+      const rel = path.relative(DIST, full).replace(/\\/g, '/');
+      const buf = fs.readFileSync(full);
+      files[rel] = {
+        bytes: buf.length,
+        sha256: crypto.createHash('sha256').update(buf).digest('hex')
+      };
+    }
+  }
+}
+hashTree(DIST);
+
+const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'manifest.json'), 'utf8'));
+const checksumDoc = {
+  schema: 'layerexplorer-static-release-checksums/v1',
+  version: manifest.version,
+  dataIngestedAtUtc: manifest.ingestedAtUtc,
+  fileCount: Object.keys(files).length,
+  totalBytes: Object.values(files).reduce((a, b) => a + b.bytes, 0),
+  files
+};
+fs.writeFileSync(path.join(DIST, 'release-checksums.json'), JSON.stringify(checksumDoc, null, 2) + '\n', 'utf8');
+
+console.log(`Built deterministic static LayerExplorer bundle into ${path.relative(ROOT, DIST)}/ (${checksumDoc.fileCount} files + release-checksums.json, ${checksumDoc.totalBytes.toLocaleString('en-US')} B)`);

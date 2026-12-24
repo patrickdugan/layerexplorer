@@ -79,7 +79,7 @@
     {
       "id": "7c0b5405cbc5e9457ad7ce7fd7938b625e68922a2c2d13f5d7c6f7e68c032d51",
       "label": "Trade 1 (Testnet4): Alice Long $1 vs Bob Short $1 @ $80,000",
-      "network": "bitcoin-testnet4",
+      "network": "public-bitcoin-testnet4",
       "instrument": "BTC-INVERSE-PERP",
       "longParty": "Alice",
       "shortParty": "Bob",
@@ -92,15 +92,16 @@
       "fundingTxid": "2fc1511cfeb53b4e5d014d013139d4e3d397d876954564c84b3f1ad6a4cf6312",
       "fundingVout": 0,
       "settlementTxid": "c9136b4e090d92e00ffb76416d2af207146abacc095c452443f77160cc3c4551",
-      "explorerUri": "c9136b4e090d92e00ffb76416d2af207146abacc095c452443f77160cc3c4551",
+      "explorerUri": "https://mempool.space/testnet4/tx/c9136b4e090d92e00ffb76416d2af207146abacc095c452443f77160cc3c4551",
       "anchorHeight": 162905,
       "settlementMode": "LN-DLC + Nova CompressedSNARK",
-      "proofId": "shz-testnet4-3party-nova"
+      "proofId": "shz-testnet4-3party-nova",
+      "sourceArtifact": "evidence/testnet4_live_3party_clearing_receipt.json"
     },
     {
       "id": "39fc09649353bc1473d4a5ed7e27399060dbb8c928935ec6636494f823d0125b",
       "label": "Trade 2 (Testnet4): Bob Long $1 vs Carol Short $1 @ $100,000 (Bob Flattens)",
-      "network": "bitcoin-testnet4",
+      "network": "public-bitcoin-testnet4",
       "instrument": "BTC-INVERSE-PERP",
       "longParty": "Bob",
       "shortParty": "Carol",
@@ -113,15 +114,16 @@
       "fundingTxid": "2fc1511cfeb53b4e5d014d013139d4e3d397d876954564c84b3f1ad6a4cf6312",
       "fundingVout": 1,
       "settlementTxid": "c9136b4e090d92e00ffb76416d2af207146abacc095c452443f77160cc3c4551",
-      "explorerUri": "c9136b4e090d92e00ffb76416d2af207146abacc095c452443f77160cc3c4551",
+      "explorerUri": "https://mempool.space/testnet4/tx/c9136b4e090d92e00ffb76416d2af207146abacc095c452443f77160cc3c4551",
       "anchorHeight": 162905,
       "settlementMode": "LN-DLC + Nova CompressedSNARK",
-      "proofId": "shz-testnet4-3party-nova"
+      "proofId": "shz-testnet4-3party-nova",
+      "sourceArtifact": "evidence/testnet4_live_3party_clearing_receipt.json"
     },
     {
       "id": "ef57400709e89c94adec64f4d9a4cb1c4fb26b1a383471d7396da41ec87cb9ef",
       "label": "Trade 3 (Testnet4): Carol Long $1 vs Alice Short $1 @ $125,000 (Alice Closes)",
-      "network": "bitcoin-testnet4",
+      "network": "public-bitcoin-testnet4",
       "instrument": "BTC-INVERSE-PERP",
       "longParty": "Carol",
       "shortParty": "Alice",
@@ -134,15 +136,16 @@
       "fundingTxid": "2fc1511cfeb53b4e5d014d013139d4e3d397d876954564c84b3f1ad6a4cf6312",
       "fundingVout": 2,
       "settlementTxid": "c9136b4e090d92e00ffb76416d2af207146abacc095c452443f77160cc3c4551",
-      "explorerUri": "c9136b4e090d92e00ffb76416d2af207146abacc095c452443f77160cc3c4551",
+      "explorerUri": "https://mempool.space/testnet4/tx/c9136b4e090d92e00ffb76416d2af207146abacc095c452443f77160cc3c4551",
       "anchorHeight": 162905,
       "settlementMode": "LN-DLC + Nova CompressedSNARK",
-      "proofId": "shz-testnet4-3party-nova"
+      "proofId": "shz-testnet4-3party-nova",
+      "sourceArtifact": "evidence/testnet4_live_3party_clearing_receipt.json"
     },
     {
       "id": "06c8e77b2f0c73d32f7b4b4ce357ec6afaaee2ab50aba3a42bd432bd7d3312a2",
       "label": "Trade 1: Alice Long $33k vs Bob 1x Short $33k @ $50,000",
-      "network": "bitcoin-regtest",
+      "network": "local-bitcoin-regtest",
       "instrument": "BTC-INVERSE-PERP",
       "longParty": "Alice",
       "shortParty": "Bob",
@@ -156,14 +159,15 @@
       "fundingVout": 1,
       "settlementTxid": "45617343f9f1b0782675b8a054c7d8a5b7b222e45b844a78554c75f9ed1bfeea",
       "explorerUri": null,
-      "anchorHeight": 162905,
+      "anchorHeight": 121,
       "settlementMode": "BitVM3 Nova Atomic Clearing (Core Regtest)",
-      "proofId": "shz-core33k-nova"
+      "proofId": "shz-core33k-nova",
+      "sourceArtifact": "evidence/clearing_33k_core_nova_receipt.json"
     },
     {
       "id": "636eab872e3b757f6a48cafb4b4f1e7b1eafe0538c2010367aa6243d7dfb1aa6",
       "label": "Trade 2: Bob Long $33k vs Carol 1x Short $33k @ $55,000 (Bob Flattens Delta)",
-      "network": "bitcoin-regtest",
+      "network": "local-bitcoin-regtest",
       "instrument": "BTC-INVERSE-PERP",
       "longParty": "Bob",
       "shortParty": "Carol",
@@ -177,14 +181,15 @@
       "fundingVout": 0,
       "settlementTxid": "45617343f9f1b0782675b8a054c7d8a5b7b222e45b844a78554c75f9ed1bfeea",
       "explorerUri": null,
-      "anchorHeight": 162905,
+      "anchorHeight": 121,
       "settlementMode": "BitVM3 Nova Atomic Clearing (Core Regtest)",
-      "proofId": "shz-core33k-nova"
+      "proofId": "shz-core33k-nova",
+      "sourceArtifact": "evidence/clearing_33k_core_nova_receipt.json"
     },
     {
       "id": "8f14d263e086cd4e28090333015bfaf6aef472b82ebae22ce9653d383d7838c5",
       "label": "Trade 3: Carol Long $33k vs Alice Short $33k @ $60,000 (Winner Alice Closes)",
-      "network": "bitcoin-regtest",
+      "network": "local-bitcoin-regtest",
       "instrument": "BTC-INVERSE-PERP",
       "longParty": "Carol",
       "shortParty": "Alice",
@@ -198,9 +203,10 @@
       "fundingVout": 0,
       "settlementTxid": "45617343f9f1b0782675b8a054c7d8a5b7b222e45b844a78554c75f9ed1bfeea",
       "explorerUri": null,
-      "anchorHeight": 162905,
+      "anchorHeight": 121,
       "settlementMode": "BitVM3 Nova Atomic Clearing (Core Regtest)",
-      "proofId": "shz-core33k-nova"
+      "proofId": "shz-core33k-nova",
+      "sourceArtifact": "evidence/clearing_33k_core_nova_receipt.json"
     }
   ],
   "settlements": [
@@ -209,15 +215,17 @@
       "wtxid": "e0b0d8e59502377cd303263670bc5bbff93a1c7ed5f16d3a2cc24a64ac40a6bf",
       "fundingTxid": "2fc1511cfeb53b4e5d014d013139d4e3d397d876954564c84b3f1ad6a4cf6312",
       "protocol": "lightninger",
-      "kind": "Live Testnet4 3-Party Nova Atomic Clearing",
-      "network": "bitcoin-testnet4",
+      "kind": "Historical Testnet4 3-Party Nova Atomic Clearing (Mempool-Accepted Receipt)",
+      "network": "public-bitcoin-testnet4",
       "blockHeight": 162905,
       "blockHash": "00000000003c7b7ed5977f97e3286329502d8a6d6d32f4b1ed073aa76fb32484",
       "vsize": 505,
       "feeSats": 1110,
       "mempoolAccepted": true,
-      "explorerUri": "c9136b4e090d92e00ffb76416d2af207146abacc095c452443f77160cc3c4551",
-      "fundingExplorerUri": "2fc1511cfeb53b4e5d014d013139d4e3d397d876954564c84b3f1ad6a4cf6312",
+      "publicChainStatus": "NOT_FOUND_ON_PUBLIC_MEMPOOL_404",
+      "publicChainAuditNote": "Anchor block #162,905 hash matches canonical public Testnet4, but txid currently returns HTTP 404 on mempool.space/testnet4 (mempool-accepted at capture; not confirmed or pruned on current chain).",
+      "explorerUri": "https://mempool.space/testnet4/tx/c9136b4e090d92e00ffb76416d2af207146abacc095c452443f77160cc3c4551",
+      "fundingExplorerUri": "https://mempool.space/testnet4/tx/2fc1511cfeb53b4e5d014d013139d4e3d397d876954564c84b3f1ad6a4cf6312",
       "novaVerified": true,
       "productionReady": false,
       "frostSigners": [
@@ -229,178 +237,133 @@
       "proofIds": [
         "shz-testnet4-3party-nova"
       ],
-      "summary": "Live Public Bitcoin Testnet4 3-Party, 3-Trade ($80k -> $100k -> $125k) Collated DLC Margin Clearing + BitVM3 Nova CompressedSNARK"
+      "summary": "Live Public Bitcoin Testnet4 3-Party, 3-Trade ($80k -> $100k -> $125k) Collated DLC Margin Clearing + BitVM3 Nova CompressedSNARK",
+      "sourceRef": "SatsHedgeZero@c6e99c5a7e",
+      "sourceArtifact": "evidence/testnet4_live_3party_clearing_receipt.json"
     },
     {
       "txid": "ca258b44b2700a493360512bc5d6f7f4640ed794edd90ed6d3560d61af8470c1",
       "wtxid": "3ffb76424476f676055bd9e549cf6759196528cfcd51e761ee7f37132db847cd",
       "fundingTxid": "2ac7713ebe39faee61f73d1cd5440a0ad3432c487da967709e820b391c51d7b3",
       "protocol": "lightninger",
-      "kind": "Live Testnet4 Bob-Offline Routed Clearing (MNR-03)",
-      "network": "bitcoin-testnet4",
+      "kind": "Historical Testnet4 Bob-Offline Routed Clearing (MNR-03 Receipt)",
+      "network": "public-bitcoin-testnet4",
       "blockHeight": 162934,
       "blockHash": "0000000040e64500d899a5deb0f0db7c0e55222d281781b698d5aad22ff7f7c2",
       "vsize": 599,
       "feeSats": 1250,
       "mempoolAccepted": true,
-      "explorerUri": "ca258b44b2700a493360512bc5d6f7f4640ed794edd90ed6d3560d61af8470c1",
-      "fundingExplorerUri": "2ac7713ebe39faee61f73d1cd5440a0ad3432c487da967709e820b391c51d7b3",
+      "publicChainStatus": "REORGED_ANCHOR_AND_TX_404",
+      "publicChainAuditNote": "Anchor block #162,934 (0000000040e64500...) was reorged on public Testnet4 (canonical #162,934 is 00000000a04a7482...), and txid returns HTTP 404 on mempool.space/testnet4.",
+      "explorerUri": "https://mempool.space/testnet4/tx/ca258b44b2700a493360512bc5d6f7f4640ed794edd90ed6d3560d61af8470c1",
+      "fundingExplorerUri": "https://mempool.space/testnet4/tx/2ac7713ebe39faee61f73d1cd5440a0ad3432c487da967709e820b391c51d7b3",
       "bobOnline": false,
       "novaVerified": true,
       "productionReady": false,
       "proofIds": [
         "shz-testnet4-bob-offline-nova"
       ],
-      "summary": "Live Public Bitcoin Testnet4 SHZ-MNR-03 3-Party Multilateral Atomic Clearing with Bob 100% Offline (0x83) + Native Pyth Pro + lnm-nova CompressedSNARK"
+      "summary": "Live Public Bitcoin Testnet4 SHZ-MNR-03 3-Party Multilateral Atomic Clearing with Bob 100% Offline (0x83) + Native Pyth Pro + lnm-nova CompressedSNARK",
+      "sourceRef": "SatsHedgeZero@c6e99c5a7e",
+      "sourceArtifact": "evidence/mnr03_testnet4_bob_offline_receipt.json"
     },
     {
       "txid": "7246cb0a22b276db8cfb1111c2626691000f3e5e2b0e049baba84d2affddc130",
       "protocol": "lightninger",
-      "kind": "Live Testnet4 SHZIDX01 Hourly Index Anchor",
-      "network": "bitcoin-testnet4",
+      "kind": "Historical Testnet4 SHZIDX01 Hourly Index Anchor Receipt",
+      "network": "public-bitcoin-testnet4",
       "blockHeight": 163097,
       "blockHash": null,
-      "vsize": 162,
-      "feeSats": 250,
+      "vsize": null,
+      "feeSats": null,
       "mempoolAccepted": true,
-      "explorerUri": "7246cb0a22b276db8cfb1111c2626691000f3e5e2b0e049baba84d2affddc130",
-      "novaVerified": true,
+      "publicChainStatus": "NOT_FOUND_ON_PUBLIC_MEMPOOL_404",
+      "publicChainAuditNote": "Recorded in SatsHedgeZero beta explorer receipt at tip #163,097; txid currently returns HTTP 404 on mempool.space/testnet4 (vsize/fee not recorded in upstream receipt).",
+      "explorerUri": "https://mempool.space/testnet4/tx/7246cb0a22b276db8cfb1111c2626691000f3e5e2b0e049baba84d2affddc130",
+      "novaVerified": false,
       "productionReady": false,
       "proofIds": [
         "shz-whir-soundness-gate"
       ],
-      "summary": "SHZIDX01 on-chain Testnet4 hourly index anchor with 5 dynamic N-party vault inputs"
+      "summary": "SHZIDX01 on-chain Testnet4 hourly index anchor with 5 dynamic N-party vault inputs (from shz_hft_explorer_beta_receipt.json)",
+      "sourceRef": "SatsHedgeZero@c6e99c5a7e",
+      "sourceArtifact": "evidence/shz_hft_explorer_beta_receipt.json"
     },
     {
       "txid": "45617343f9f1b0782675b8a054c7d8a5b7b222e45b844a78554c75f9ed1bfeea",
       "wtxid": "79834ba1022d51576ca77ac6a384ca95acdb6f51c2e61ef56547ddaf7a28e343",
       "protocol": "lightninger",
       "kind": "Core Regtest 3-Party 33k-Row Nova Clearing",
-      "network": "bitcoin-regtest",
-      "blockHeight": null,
-      "blockHash": null,
+      "network": "local-bitcoin-regtest",
+      "blockHeight": 121,
+      "blockHash": "51062e1335810415b8379e0e02c36980b884dc078f7f056853f169b7eb83a121",
       "vsize": 505,
-      "feeSats": 1000,
+      "feeSats": null,
       "mempoolAccepted": true,
+      "publicChainStatus": "LOCAL_REGTEST_ONLY",
+      "publicChainAuditNote": "Executed and confirmed on disposable local Bitcoin Core 31.1 regtest (block #121).",
       "explorerUri": null,
       "novaVerified": true,
       "productionReady": false,
       "proofIds": [
         "shz-core33k-nova"
       ],
-      "summary": "3-Party, 3-Trade ($50k -> $55k -> $60k) Collated DLC Margin Clearing via BitVM3 Nova & Bitcoin Core"
+      "summary": "3-Party, 3-Trade ($50k -> $55k -> $60k) Collated DLC Margin Clearing via BitVM3 Nova & Bitcoin Core",
+      "sourceRef": "SatsHedgeZero@c6e99c5a7e",
+      "sourceArtifact": "evidence/clearing_33k_core_nova_receipt.json"
     }
   ],
   "venuePlumbing": {
-    "oraclePackets": [
-      {
-        "seq": 1041,
-        "slotUs": 1732449600000000,
-        "status": "attested",
-        "medianUsd": 80000,
-        "digest": "693359b024e9e63b0181d978b66ba9a5cea0f347dbba8644189cfd914f9a664a",
-        "signers": [
-          1,
-          3,
-          5
-        ],
-        "threshold": "3-of-5 FROST group signature",
-        "frostPubkeyX": "7962d45b38e8bcf82fa8efa8432a01f20c9a53e24c7d3f11df197cb8e70926da",
-        "verified": true
-      },
-      {
-        "seq": 1042,
-        "slotUs": 1732453200000000,
-        "status": "attested",
-        "medianUsd": 100000,
-        "digest": "a01311557c57e2a38fba4a5f02dae2bc8f2712a7272c8cb9b1ebb39a0c0d47f0",
-        "signers": [
-          1,
-          2,
-          5
-        ],
-        "threshold": "3-of-5 FROST group signature",
-        "frostPubkeyX": "7962d45b38e8bcf82fa8efa8432a01f20c9a53e24c7d3f11df197cb8e70926da",
-        "verified": true
-      },
-      {
-        "seq": 1043,
-        "slotUs": 1732456800000000,
-        "status": "attested",
-        "medianUsd": 125000,
-        "digest": "d1ab87e89c0873c7c5284cdc17c529d501c0937c53e1f57e22ae1d040cb16206",
-        "signers": [
-          1,
-          3,
-          5
-        ],
-        "threshold": "3-of-5 FROST group signature",
-        "frostPubkeyX": "7962d45b38e8bcf82fa8efa8432a01f20c9a53e24c7d3f11df197cb8e70926da",
-        "verified": true
-      }
-    ],
-    "coalescedBatches": [
-      {
-        "seq": 60,
-        "phase": "committed",
-        "fillsCount": 1049,
-        "commitsCount": 60,
-        "windowMs": 100,
-        "participants": 3,
-        "digest": "e2f4804f834a7dfbb7a34ae228139b2cd23e369d00972ebccfc55aa3dc1d748e",
-        "ledgerState": "Committed",
-        "clearingWaterfall": {
-          "layer": "Margin",
-          "shortfallSats": 0,
-          "fundAbsorbedSats": 0,
-          "haircutSats": 0,
-          "identityCheck": 0
-        }
-      }
-    ],
+    "provenance": "derived-from-evidence-snapshot",
+    "liveVenueConnected": false,
+    "warningBanner": "Live Lightninger venue (shz-hftd) is not connected. Displaying fields extracted verbatim from pinned SatsHedgeZero evidence receipts; configure LIGHTNINGER_API_URL in live server mode for real-time packets and batches.",
+    "frostQuorum": {
+      "signers": [
+        1,
+        3,
+        5
+      ],
+      "threshold": "3-of-5 FROST group signature",
+      "groupPubkeyXHex": "7962d45b38e8bcf82fa8efa8432a01f20c9a53e24c7d3f11df197cb8e70926da",
+      "clearingMarkPriceUsd": 125000,
+      "anchorHeight": 162905,
+      "sourceArtifact": "evidence/testnet4_live_3party_clearing_receipt.json"
+    },
+    "hftCoalescerSummary": {
+      "totalSignedIntents": 7200,
+      "totalMatchedFills": 1049,
+      "totalCoalescedLnCommits": 60,
+      "windowMs": 100,
+      "sustainedIntentsPerSec": 28217.14,
+      "sourceArtifact": "evidence/shz_hft_benchmark_receipt.json"
+    },
     "channels": [
       {
-        "channelId": "ch-alice-t4",
-        "peer": "Alice",
-        "kind": "utxo",
+        "channelId": "DLC-1-TESTNET4-ALICE-LONG-BOB-SHORT-80K",
+        "peer": "DLC-1-TESTNET4-ALICE-LONG-BOB-SHORT-80K",
+        "kind": "utxo-receipt",
         "outpoint": "2fc1511cfeb53b4e5d014d013139d4e3d397d876954564c84b3f1ad6a4cf6312:0",
-        "capSats": 2095,
-        "state": "settled-testnet4",
-        "explorerUrl": "2fc1511cfeb53b4e5d014d013139d4e3d397d876954564c84b3f1ad6a4cf6312"
+        "capSats": null,
+        "state": "receipt-captured (Testnet4 tx 404 today)",
+        "explorerUrl": "https://mempool.space/testnet4/tx/2fc1511cfeb53b4e5d014d013139d4e3d397d876954564c84b3f1ad6a4cf6312"
       },
       {
-        "channelId": "ch-bob-offline-t4",
-        "peer": "Bob (Offline)",
-        "kind": "utxo",
-        "outpoint": "2ac7713ebe39faee61f73d1cd5440a0ad3432c487da967709e820b391c51d7b3:0",
-        "capSats": 4540,
-        "state": "routed-offline-settled",
-        "explorerUrl": "2ac7713ebe39faee61f73d1cd5440a0ad3432c487da967709e820b391c51d7b3"
-      },
-      {
-        "channelId": "ch-carol-lp-t4",
-        "peer": "Carol-LP",
-        "kind": "utxo",
+        "channelId": "DLC-2-TESTNET4-BOB-LONG-CAROL-SHORT-100K",
+        "peer": "DLC-2-TESTNET4-BOB-LONG-CAROL-SHORT-100K",
+        "kind": "utxo-receipt",
         "outpoint": "2fc1511cfeb53b4e5d014d013139d4e3d397d876954564c84b3f1ad6a4cf6312:1",
-        "capSats": 3555,
-        "state": "settled-testnet4",
-        "explorerUrl": "2fc1511cfeb53b4e5d014d013139d4e3d397d876954564c84b3f1ad6a4cf6312"
-      }
-    ],
-    "dlcEvents": [
-      {
-        "eventId": "shz-t4-epoch-162905",
-        "status": "attested",
-        "height": 162905,
-        "outcomeUsd": 125000,
-        "txid": "c9136b4e090d92e00ffb76416d2af207146abacc095c452443f77160cc3c4551"
+        "capSats": null,
+        "state": "receipt-captured (Testnet4 tx 404 today)",
+        "explorerUrl": "https://mempool.space/testnet4/tx/2fc1511cfeb53b4e5d014d013139d4e3d397d876954564c84b3f1ad6a4cf6312"
       },
       {
-        "eventId": "shz-t4-mnr03-162934",
-        "status": "attested",
-        "height": 162934,
-        "outcomeUsd": 100000,
-        "txid": "ca258b44b2700a493360512bc5d6f7f4640ed794edd90ed6d3560d61af8470c1"
+        "channelId": "DLC-3-TESTNET4-CAROL-LONG-ALICE-SHORT-125K",
+        "peer": "DLC-3-TESTNET4-CAROL-LONG-ALICE-SHORT-125K",
+        "kind": "utxo-receipt",
+        "outpoint": "2fc1511cfeb53b4e5d014d013139d4e3d397d876954564c84b3f1ad6a4cf6312:2",
+        "capSats": null,
+        "state": "receipt-captured (Testnet4 tx 404 today)",
+        "explorerUrl": "https://mempool.space/testnet4/tx/2fc1511cfeb53b4e5d014d013139d4e3d397d876954564c84b3f1ad6a4cf6312"
       }
     ]
   },
@@ -665,147 +628,168 @@
         "gatePassed": true,
         "soundnessRegime": "JohnsonBound",
         "interactiveBits": 100.3774695117726,
-        "romPowBits": 113.65765585503262
+        "romPowBits": 113.65765585503262,
+        "merkleClassicalBits": null
       },
       {
         "label": "espresso_30b_r2_f6_4_p24",
         "gatePassed": true,
         "soundnessRegime": "JohnsonBound",
         "interactiveBits": 92.95757024728695,
-        "romPowBits": 113.74095137925092
+        "romPowBits": 113.74095137925092,
+        "merkleClassicalBits": null
       },
       {
         "label": "espresso_30b_r3_f6_4_p24",
         "gatePassed": true,
         "soundnessRegime": "JohnsonBound",
         "interactiveBits": 93.05768067694211,
-        "romPowBits": 113.59605468550296
+        "romPowBits": 113.59605468550296,
+        "merkleClassicalBits": null
       },
       {
         "label": "espresso_30b_r2_f6_4_p24_unique",
         "gatePassed": true,
         "soundnessRegime": "JohnsonBound",
         "interactiveBits": 92.26393752114767,
-        "romPowBits": 116.25776115010108
+        "romPowBits": 116.25776115010108,
+        "merkleClassicalBits": null
       },
       {
         "label": "espresso_30b_r3_f6_4_p24_unique",
         "gatePassed": true,
         "soundnessRegime": "JohnsonBound",
         "interactiveBits": 92.37820928013622,
-        "romPowBits": 116.364952587161
+        "romPowBits": 116.364952587161,
+        "merkleClassicalBits": null
       },
       {
         "label": "lnmjnl01_anchor_r1_f6_4_p16",
         "gatePassed": true,
         "soundnessRegime": "JohnsonBound",
         "interactiveBits": 100.62058919664102,
-        "romPowBits": 113.91634463985923
+        "romPowBits": 113.91634463985923,
+        "merkleClassicalBits": null
       },
       {
         "label": "lnmjnl01_anchor_r2_f6_4_p24",
         "gatePassed": true,
         "soundnessRegime": "JohnsonBound",
         "interactiveBits": 93.1141648410901,
-        "romPowBits": 114.07630756252584
+        "romPowBits": 114.07630756252584,
+        "merkleClassicalBits": null
       },
       {
         "label": "lnmjnl01_shard_k1_r1_f6_4_p16",
         "gatePassed": true,
         "soundnessRegime": "JohnsonBound",
         "interactiveBits": 100.57706348614778,
-        "romPowBits": 113.79959829258439
+        "romPowBits": 113.79959829258439,
+        "merkleClassicalBits": null
       },
       {
         "label": "lnmjnl01_shard_k1_r2_f6_4_p24",
         "gatePassed": true,
         "soundnessRegime": "JohnsonBound",
         "interactiveBits": 93.07315721228655,
-        "romPowBits": 113.98034057784554
+        "romPowBits": 113.98034057784554,
+        "merkleClassicalBits": null
       },
       {
         "label": "v5v3_m64_r2_f6_4_p24",
         "gatePassed": true,
         "soundnessRegime": "JohnsonBound",
         "interactiveBits": 93.11389757946775,
-        "romPowBits": 114.0619501491616
+        "romPowBits": 114.0619501491616,
+        "merkleClassicalBits": null
       },
       {
         "label": "v5v3_m128_r2_f6_4_p24",
         "gatePassed": true,
         "soundnessRegime": "JohnsonBound",
         "interactiveBits": 92.9575878710079,
-        "romPowBits": 113.74150629358374
+        "romPowBits": 113.74150629358374,
+        "merkleClassicalBits": null
       },
       {
         "label": "v5v3_m256_r1_f6_4_p16",
         "gatePassed": true,
         "soundnessRegime": "JohnsonBound",
         "interactiveBits": 100.3774695117726,
-        "romPowBits": 113.65765585503262
+        "romPowBits": 113.65765585503262,
+        "merkleClassicalBits": null
       },
       {
         "label": "v5v3_m256_r2_f6_4_p24",
         "gatePassed": true,
         "soundnessRegime": "JohnsonBound",
         "interactiveBits": 92.95757024728695,
-        "romPowBits": 113.74095137925092
+        "romPowBits": 113.74095137925092,
+        "merkleClassicalBits": null
       },
       {
         "label": "v5v3_m256_r3_f6_4_p24",
         "gatePassed": true,
         "soundnessRegime": "JohnsonBound",
         "interactiveBits": 93.05768067694211,
-        "romPowBits": 113.59605468550296
+        "romPowBits": 113.59605468550296,
+        "merkleClassicalBits": null
       },
       {
         "label": "v5v3_m256_r2_f6_4_p24_unique",
         "gatePassed": true,
         "soundnessRegime": "JohnsonBound",
         "interactiveBits": 92.26393752114767,
-        "romPowBits": 116.25776115010108
+        "romPowBits": 116.25776115010108,
+        "merkleClassicalBits": null
       },
       {
         "label": "v5v3_m256_r3_f6_4_p24_unique",
         "gatePassed": true,
         "soundnessRegime": "JohnsonBound",
         "interactiveBits": 92.37820928013622,
-        "romPowBits": 116.364952587161
+        "romPowBits": 116.364952587161,
+        "merkleClassicalBits": null
       },
       {
         "label": "v5v3_m512_r1_f6_4_p16",
         "gatePassed": true,
         "soundnessRegime": "JohnsonBound",
         "interactiveBits": 100.35586770080391,
-        "romPowBits": 113.59876144562242
+        "romPowBits": 113.59876144562242,
+        "merkleClassicalBits": null
       },
       {
         "label": "v5v3_m512_r2_f6_4_p24",
         "gatePassed": true,
         "soundnessRegime": "JohnsonBound",
         "interactiveBits": 92.95136463733375,
-        "romPowBits": 113.78664263047655
+        "romPowBits": 113.78664263047655,
+        "merkleClassicalBits": null
       },
       {
         "label": "v6_bip340_m64_r1_f6_4_p16",
         "gatePassed": true,
         "soundnessRegime": "JohnsonBound",
         "interactiveBits": 100.36182611820772,
-        "romPowBits": 113.59976726590591
+        "romPowBits": 113.59976726590591,
+        "merkleClassicalBits": null
       },
       {
         "label": "v6_bip340_m64_r2_f6_4_p24",
         "gatePassed": true,
         "soundnessRegime": "JohnsonBound",
         "interactiveBits": 92.9513997337004,
-        "romPowBits": 113.7877884054299
+        "romPowBits": 113.7877884054299,
+        "merkleClassicalBits": null
       },
       {
         "label": "v5_lnm_bridge_m128_r2_f6_4_p24",
         "gatePassed": true,
         "soundnessRegime": "JohnsonBound",
         "interactiveBits": 92.95758787100758,
-        "romPowBits": 113.7415056954985
+        "romPowBits": 113.7415056954985,
+        "merkleClassicalBits": null
       }
     ],
     "negativeControls": [

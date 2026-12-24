@@ -8,7 +8,7 @@
       "protocol": "tradelayer",
       "kind": "WHIR V3 Clearing Settlement Withdrawal",
       "txTypeCode": 36,
-      "network": "isolated-signet",
+      "network": "isolated-bip325-signet",
       "blockHeight": 1356,
       "blockHash": "000002b92b81ef61f9df5bfe9a43492b29ee21145aacad344e657754e451c6d4",
       "vsize": 1363,
@@ -40,18 +40,19 @@
           "sats": 402500
         }
       ],
-      "sourceRef": "TradeLayer-Rust@a67ffa7f24"
+      "sourceRef": "TradeLayer-Rust@a67ffa7f24",
+      "sourceArtifact": "fixtures/testnet_1000block_whir_liquidation_report.json"
     },
     {
       "txid": "27758742b0993a8d8bd5b30305db4d70b163a0820b3a7be39da2d207cc4b58be",
       "protocol": "tradelayer",
       "kind": "1,000-Block Milestone Anchor (oracle_start)",
       "txTypeCode": null,
-      "network": "isolated-signet",
+      "network": "isolated-bip325-signet",
       "blockHeight": 111,
       "blockHash": "00000017a34b45e94ac4a5eace4c8bb920788aa01c3a00cb3391699ab5d5dfcf",
-      "vsize": 141,
-      "feeSats": 282,
+      "vsize": null,
+      "feeSats": null,
       "amountSats": 0,
       "standardRelay": true,
       "mempoolAccepted": true,
@@ -62,19 +63,20 @@
       ],
       "commitmentSha256": "59978cc479b4bb480210909896a82a9d59f22859fd46be8409ffabf67f4bd7e8",
       "oracleStep": 1,
-      "summary": "OP_RETURN commitment at oracle block #1/1000 -> Signet PoW block #111",
-      "sourceRef": "TradeLayer-Rust@a67ffa7f24"
+      "summary": "OP_RETURN commitment at oracle block #1/1000 -> isolated Signet PoW block #111",
+      "sourceRef": "TradeLayer-Rust@a67ffa7f24",
+      "sourceArtifact": "fixtures/testnet_1000block_whir_liquidation_report.json"
     },
     {
       "txid": "9012951e0bb29cc35c2f9c52e128db8dbed70a02c527b7d930fa43e6da2fb13a",
       "protocol": "tradelayer",
       "kind": "1,000-Block Milestone Anchor (cohort_10_complete)",
       "txTypeCode": null,
-      "network": "isolated-signet",
+      "network": "isolated-bip325-signet",
       "blockHeight": 135,
       "blockHash": "0000012f70497ddbd8fcc4c82771df9432a8554f8b0f2c97de98ec992f774054",
-      "vsize": 141,
-      "feeSats": 282,
+      "vsize": null,
+      "feeSats": null,
       "amountSats": 0,
       "standardRelay": true,
       "mempoolAccepted": true,
@@ -85,19 +87,20 @@
       ],
       "commitmentSha256": "f2081a2402b721190d7da58ec053ffa1ea0312394efe12a1f2a8dcd31dfbacf7",
       "oracleStep": 25,
-      "summary": "OP_RETURN commitment at oracle block #25/1000 -> Signet PoW block #135",
-      "sourceRef": "TradeLayer-Rust@a67ffa7f24"
+      "summary": "OP_RETURN commitment at oracle block #25/1000 -> isolated Signet PoW block #135",
+      "sourceRef": "TradeLayer-Rust@a67ffa7f24",
+      "sourceArtifact": "fixtures/testnet_1000block_whir_liquidation_report.json"
     },
     {
       "txid": "1d4a5b09b2f10437fb88237c7b45127942608571414f22439135874327096859",
       "protocol": "tradelayer",
       "kind": "1,000-Block Milestone Anchor (liquidation_event)",
       "txTypeCode": null,
-      "network": "isolated-signet",
+      "network": "isolated-bip325-signet",
       "blockHeight": 600,
       "blockHash": "000002d60dadc42139adfe2602856351694eef1c19c77653c6f4bbe8e52b64ee",
-      "vsize": 141,
-      "feeSats": 282,
+      "vsize": null,
+      "feeSats": null,
       "amountSats": 0,
       "standardRelay": true,
       "mempoolAccepted": true,
@@ -108,19 +111,20 @@
       ],
       "commitmentSha256": "80c5439f28f025d6a08d0fa097bbed8c66a6776e354e288c1d2eb7588be5d00b",
       "oracleStep": 490,
-      "summary": "OP_RETURN commitment at oracle block #490/1000 -> Signet PoW block #600",
-      "sourceRef": "TradeLayer-Rust@a67ffa7f24"
+      "summary": "OP_RETURN commitment at oracle block #490/1000 -> isolated Signet PoW block #600",
+      "sourceRef": "TradeLayer-Rust@a67ffa7f24",
+      "sourceArtifact": "fixtures/testnet_1000block_whir_liquidation_report.json"
     },
     {
       "txid": "5c377e116f3817280a62ba607158ac35e502ce052bbb9ec7fb56938b1e3fa6bd",
       "protocol": "tradelayer",
       "kind": "1,000-Block Milestone Anchor (midpoint_tlec_500)",
       "txTypeCode": null,
-      "network": "isolated-signet",
+      "network": "isolated-bip325-signet",
       "blockHeight": 610,
       "blockHash": "00000356b2b652cafa57fc994e87afe3df6fe8f4bdd470138ec5d83a54244b5c",
-      "vsize": 141,
-      "feeSats": 282,
+      "vsize": null,
+      "feeSats": null,
       "amountSats": 0,
       "standardRelay": true,
       "mempoolAccepted": true,
@@ -131,19 +135,20 @@
       ],
       "commitmentSha256": "fd5175500ba497913bf688fedf99d31819633c5947981d04b03a145716b71053",
       "oracleStep": 500,
-      "summary": "OP_RETURN commitment at oracle block #500/1000 -> Signet PoW block #610",
-      "sourceRef": "TradeLayer-Rust@a67ffa7f24"
+      "summary": "OP_RETURN commitment at oracle block #500/1000 -> isolated Signet PoW block #610",
+      "sourceRef": "TradeLayer-Rust@a67ffa7f24",
+      "sourceArtifact": "fixtures/testnet_1000block_whir_liquidation_report.json"
     },
     {
       "txid": "7ca3a00e141551fb8ab3e380942c4fd10ef7b2b59a9734811d90e408d70b1b4b",
       "protocol": "tradelayer",
       "kind": "1,000-Block Milestone Anchor (cohort_100_complete)",
       "txTypeCode": null,
-      "network": "isolated-signet",
+      "network": "isolated-bip325-signet",
       "blockHeight": 1010,
       "blockHash": "000000934c31055ec36acb9e22d68e15bbc2fe304321a3e4c6a65a7f00ecae3d",
-      "vsize": 141,
-      "feeSats": 282,
+      "vsize": null,
+      "feeSats": null,
       "amountSats": 0,
       "standardRelay": true,
       "mempoolAccepted": true,
@@ -154,19 +159,20 @@
       ],
       "commitmentSha256": "13d9eefc2b8b02cc88d0694968253354ff530957dd73a52633601712d83edf8c",
       "oracleStep": 900,
-      "summary": "OP_RETURN commitment at oracle block #900/1000 -> Signet PoW block #1010",
-      "sourceRef": "TradeLayer-Rust@a67ffa7f24"
+      "summary": "OP_RETURN commitment at oracle block #900/1000 -> isolated Signet PoW block #1010",
+      "sourceRef": "TradeLayer-Rust@a67ffa7f24",
+      "sourceArtifact": "fixtures/testnet_1000block_whir_liquidation_report.json"
     },
     {
       "txid": "21e6721fa8965e2b519d91d0a88922f46a69269ef0ad9e9581d1b91674b9180d",
       "protocol": "tradelayer",
       "kind": "1,000-Block Milestone Anchor (oracle_end_1000)",
       "txTypeCode": null,
-      "network": "isolated-signet",
+      "network": "isolated-bip325-signet",
       "blockHeight": 1110,
       "blockHash": "0000011fd737a5962ec1e2985964363075c894cafa054fc1deae7b08760fb7d0",
-      "vsize": 141,
-      "feeSats": 282,
+      "vsize": null,
+      "feeSats": null,
       "amountSats": 0,
       "standardRelay": true,
       "mempoolAccepted": true,
@@ -177,8 +183,9 @@
       ],
       "commitmentSha256": "f701016fce8e3d09762eb99c5db85f4957a6c04f7d2f4ec29efdb040a0ce1947",
       "oracleStep": 1000,
-      "summary": "OP_RETURN commitment at oracle block #1000/1000 -> Signet PoW block #1110",
-      "sourceRef": "TradeLayer-Rust@a67ffa7f24"
+      "summary": "OP_RETURN commitment at oracle block #1000/1000 -> isolated Signet PoW block #1110",
+      "sourceRef": "TradeLayer-Rust@a67ffa7f24",
+      "sourceArtifact": "fixtures/testnet_1000block_whir_liquidation_report.json"
     },
     {
       "txid": "df195b35cd97b387978b282b76eb1a9faac1f49df58fc1bee52eae6d13e26e26",
@@ -186,7 +193,7 @@
       "protocol": "tradelayer",
       "kind": "WHIR V3 Multi-Depositor Clearing Sweep",
       "txTypeCode": 36,
-      "network": "isolated-signet",
+      "network": "isolated-bip325-signet",
       "blockHeight": 121,
       "blockHash": "0000001bc71d09afa925434b43c8d5edc83932256322f2b94be5db2ab74d8a60",
       "vsize": 1363,
@@ -200,8 +207,9 @@
       "proofIds": [
         "tl-whir-v3-clearing-suite"
       ],
-      "summary": "3-depositor perp clearing PnL sweep (Alice +195k, Carol +95k, Bob -310k, fee sink 20k) via standard mempool",
-      "sourceRef": "TradeLayer-Rust@a67ffa7f24"
+      "summary": "3-depositor perp clearing PnL sweep (Alice +195k, Carol +95k, Bob -310k, fee sink 20k) via standard mempool on isolated Signet",
+      "sourceRef": "TradeLayer-Rust@a67ffa7f24",
+      "sourceArtifact": "fixtures/testnet_clearing_v3_report.json"
     },
     {
       "txid": "ce32c30e952c8dc5651ae039dd14b8c009af188ef8a83ef7ac89e9f6bfd45835",
@@ -209,7 +217,7 @@
       "protocol": "tradelayer",
       "kind": "WHIR V2 General Block Partial Redemption",
       "txTypeCode": 2,
-      "network": "isolated-signet",
+      "network": "isolated-bip325-signet",
       "blockHeight": 121,
       "blockHash": "0000002934760db99a0648a357c39c8a9c8268ba5a6608c49986d81bac5d3d05",
       "vsize": 1364,
@@ -223,8 +231,9 @@
       "proofIds": [
         "tl-whir-v2-general-suite"
       ],
-      "summary": "4-tx Signet checkpoint ([coinbase, BTC spend, tlS2 300k, tlR2 400k]) with 590k residual supply backed by 597,499 sat PQSB vault",
-      "sourceRef": "TradeLayer-Rust@a67ffa7f24"
+      "summary": "4-tx isolated Signet checkpoint ([coinbase, BTC spend, tlS2 300k, tlR2 400k]) with 590k residual supply backed by 597,499 sat PQSB vault",
+      "sourceRef": "TradeLayer-Rust@a67ffa7f24",
+      "sourceArtifact": "fixtures/private_signet_general_v2_report.json"
     },
     {
       "txid": "e93cf133928e0e374e38d9109dcfd0794e7704f04e5b4cb9ecba60c9ee252932",
@@ -232,7 +241,7 @@
       "protocol": "tradelayer",
       "kind": "WHIR V1 Singleton Vault Redemption",
       "txTypeCode": 2,
-      "network": "isolated-signet",
+      "network": "isolated-bip325-signet",
       "blockHeight": 119,
       "blockHash": "00000357471cfc95336e0b60278d8712d67153be255ed2f6b62b0aa713903fc1",
       "vsize": 1364,
@@ -246,15 +255,16 @@
       "proofIds": [
         "tl-whir-v1-redemption"
       ],
-      "summary": "Full 990,000 sat singleton deposit redemption (1,391,429-constraint tl/private-signet-redemption/v1)",
-      "sourceRef": "TradeLayer-Rust@a67ffa7f24"
+      "summary": "Full 990,000 sat singleton deposit redemption (1,391,429-constraint tl/private-signet-redemption/v1) on isolated Signet",
+      "sourceRef": "TradeLayer-Rust@a67ffa7f24",
+      "sourceArtifact": "fixtures/private_signet_whir_redemption.json"
     },
     {
       "txid": "6a3351ed3f7a60123f1c3cc29032ddbf0c5e3954c6467c34459926d2aca8b9ed",
       "protocol": "tradelayer",
-      "kind": "4-Output PQSB+P2A Withdrawal (CPFP Parent)",
+      "kind": "4-Output PQSB+P2A Withdrawal (CPFP Parent — Local Regtest Rehearsal)",
       "txTypeCode": 36,
-      "network": "local-testnet4-policy-rehearsal",
+      "network": "local-bitcoin-regtest",
       "blockHeight": 118,
       "blockHash": "063d1411e70f04f3f6d7b9ee8ca855564ff6afc5b7cca13885c96d6e6f9d3487",
       "vsize": 1376,
@@ -267,16 +277,17 @@
       "proofIds": [
         "tl-whir-v3-1k-suite"
       ],
-      "summary": "Standalone rejected under 10 sat/vB spike; rescued via 151 vB zero-key P2A CPFP child (4c28014190b6...) and mined atomically at 12.0707 sat/vB",
+      "summary": "Local Core 31.1 regtest rehearsal under 10 sat/vB spike; rescued via 151 vB zero-key P2A CPFP child (4c28014190b6...) at 12.0707 sat/vB",
       "relatedChildTxid": "4c28014190b617759464ff9bcf254287a414de66858961fccf2c2e1b29e941e7",
-      "sourceRef": "TradeLayer-Rust@fc87c6b465"
+      "sourceRef": "TradeLayer-Rust@fc87c6b465",
+      "sourceArtifact": "fixtures/testnet4_readiness_report.json"
     },
     {
       "txid": "4c28014190b617759464ff9bcf254287a414de66858961fccf2c2e1b29e941e7",
       "protocol": "tradelayer",
-      "kind": "Keyless P2A CPFP Fee-Bump Child (0-witness)",
+      "kind": "Keyless P2A CPFP Fee-Bump Child (0-witness — Local Regtest Rehearsal)",
       "txTypeCode": null,
-      "network": "local-testnet4-policy-rehearsal",
+      "network": "local-bitcoin-regtest",
       "blockHeight": 118,
       "blockHash": "063d1411e70f04f3f6d7b9ee8ca855564ff6afc5b7cca13885c96d6e6f9d3487",
       "vsize": 151,
@@ -289,9 +300,10 @@
       "proofIds": [
         "tl-whir-v3-1k-suite"
       ],
-      "summary": "Zero-key CPFP rescue child spending 240-sat P2A (51024e73), lifting combined 1527 vB package to 12.0707 sat/vB",
+      "summary": "Local Core 31.1 regtest zero-key CPFP rescue child spending 240-sat P2A (51024e73), lifting combined 1527 vB package to 12.0707 sat/vB",
       "relatedParentTxid": "6a3351ed3f7a60123f1c3cc29032ddbf0c5e3954c6467c34459926d2aca8b9ed",
-      "sourceRef": "TradeLayer-Rust@fc87c6b465"
+      "sourceRef": "TradeLayer-Rust@fc87c6b465",
+      "sourceArtifact": "fixtures/testnet4_readiness_report.json"
     }
   ],
   "txTypeCatalog": [
@@ -2170,6 +2182,8 @@
       ]
     },
     "snapshot": {
+      "network": "public-bitcoin-testnet4",
+      "fetchedAtUnix": 1798081215,
       "genesis": {
         "height": 0,
         "block_hash": "00000000da84f2bafbbc53dee25a72ae507ff4914b867c565be350b0da8bf043",
@@ -2177,6 +2191,37 @@
       },
       "tipHeight": 168034,
       "tipHash": "0000000000588de3cdaa6d11f57a0bff904415412cc03e682ac0d65393a59185",
+      "mempool": {
+        "count": 42,
+        "vsize": 9720,
+        "total_fee": 67745,
+        "fee_histogram": [
+          [
+            1,
+            9720
+          ]
+        ]
+      },
+      "recommendedFees": {
+        "fastestFee": 1,
+        "halfHourFee": 1,
+        "hourFee": 1,
+        "economyFee": 1,
+        "minimumFee": 1
+      },
+      "retargetBoundary": {
+        "epoch_index": 83,
+        "prev_block": {
+          "height": 167327,
+          "block_hash": "0000000052415bb2f739310c5774651a95fa85fbf49d6a919146cbbca4a68e54",
+          "header_hex": "000000205df1b044cce701c8a0003fd5ecf0db43ca05160be32170280360c50200000000f8bd4b50490075775904a96a6527ae63e968ddc5900a7d202f7d399482656d78e77b276bffff001d9ff74f00"
+        },
+        "retarget_block": {
+          "height": 167328,
+          "block_hash": "000000000000000005f9431a2a3be029279ea62cb6bb184953fbaf66d27a7e3c",
+          "header_hex": "00408b23548ea6a4bccb4691916a9df4fb85fa951a6574570c3139f7b25b4152000000003199cec5674cac2662ab324098a9db756acb722edddce2e052c42d937545d64f8f79276baca40119564b31d9"
+        }
+      },
       "headers": [
         {
           "height": 168015,
@@ -3263,7 +3308,7 @@
   },
   "defensiveAudit": {
     "schema": "tl-espresso-whir-defensive-regtest-audit-v1",
-    "network": "regtest",
+    "network": "local-bitcoin-regtest",
     "controls": {
       "oracle_1of3_insufficient": {
         "refusals": {

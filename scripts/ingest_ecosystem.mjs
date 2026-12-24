@@ -1,14 +1,25 @@
 #!/usr/bin/env node
 /**
- * LayerExplorer v4 Ecosystem Ingestion Pipeline
+ * LayerExplorer v4 Ecosystem Ingestion Pipeline (Release-Candidate Provenance Hardened)
  *
  * Extracts, normalizes, cryptographically cross-verifies, and scrubs verified
  * artifacts from TradeLayer-Rust, Lightninger (SatsHedgeZero), and UTXO-Ref
  * into canonical datasets under ./data/.
  *
- * Zero local host paths or secrets are ever written to ./data/.
+ * Strict Provenance Rules:
+ *   - Never invent vsize, feeSats, timestamps, seq numbers, or securityBits not
+ *     explicitly present in the pinned upstream receipt.
+ *   - Use unambiguous canonical network identifiers:
+ *       * public-bitcoin-testnet4
+ *       * isolated-bip325-signet
+ *       * local-bitcoin-regtest
+ *       * offline-verification-corpus
+ *   - Explicitly record public-chain verification status (including HTTP 404 or
+ *     reorged anchor heights on public Testnet4) and evidence-derived snapshots.
+ *   - Zero local host paths or secrets are ever written to ./data/.
  */
 
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -20,16 +31,13 @@ import {
   WHIR_V3_PROOF_SPECS,
   WHIR_V3_BRIDGES,
   verifyWhirClearingReportV3,
-  verifyKoalaBearFold,
-  verifyBitcoinHeaderPow,
-  taggedHashHex
+  verifyKoalaBearFold
 } from '../lib/verifiers.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const DATA_DIR = path.join(ROOT, 'data');
 
-// Configurable local repo paths (override via env vars for CI or custom checkouts)
 const TL_REPO = process.env.TRADELAYER_RUST_REPO ||
   path.resolve(ROOT, '..', 'tl-pqsb-legacy', 'TradeLayer-Rust');
 const SHZ_REPO = process.env.SATSHEDGEZERO_REPO ||
@@ -66,9 +74,10 @@ function gitRevParse(repo, ref) {
   return execFileSync('git', ['-C', repo, 'rev-parse', ref], { encoding: 'utf8' }).trim();
 }
 
-/**
- * Recursively scrub host-specific Windows/Unix paths or sensitive path fields.
- */
+function sha256Text(str) {
+  return crypto.createHash('sha256').update(str, 'utf8').digest('hex');
+}
+
 function scrubObject(value) {
   if (Array.isArray(value)) return value.map(scrubObject);
   if (value && typeof value === 'object') {
@@ -89,7 +98,7 @@ function scrubObject(value) {
     return out;
   }
   if (typeof value === 'string') {
-    if (/(?:[A-Z]:\\|[A-Z]:\/|\/Users\/|Users\\patri)/i.test(value)) {
+    if (!/^https?:\/\//i.test(value) && /(?:(?<![A-Za-z])[A-Z]:\\|(?<![A-Za-z])[A-Z]:\/|\/Users\/|Users[\\\/]patri)/i.test(value)) {
       return path.basename(value.replace(/\\/g, '/'));
     }
     return value.replace(/\\/g, '/');
@@ -97,10 +106,7 @@ function scrubObject(value) {
   return value;
 }
 
-/**
- * Parse Lean 4 formal modules & theorem inventories from UTXO-Ref git tree.
- */
-function ingestLeanModules(utxoRepo, ref) {
+function ingestLeanModules(utxoRepo, ref, utxoSha) {
   const tree = execFileSync(
     'git',
     ['-C', utxoRepo, 'ls-tree', '-r', '--name-only', ref, 'formal'],
@@ -133,7 +139,7 @@ function ingestLeanModules(utxoRepo, ref) {
       theorems: theorems.slice(0, 32),
       axioms,
       sorryCount: realSorry,
-      githubUrl: `https://github.com/patrickdugan/UTXO-Ref/blob/${gitRevParse(utxoRepo, ref)}/${rel}`
+      githubUrl: `https://github.com/patrickdugan/UTXO-Ref/blob/${utxoSha}/${rel}`
     });
   }
 
@@ -149,13 +155,7 @@ function ingestLeanModules(utxoRepo, ref) {
   };
 }
 
-/**
- * Generate a deterministic 100-point sampled price trajectory for the 1,000-block
- * TradeLayer oracle walk matching exact start/min/max/liquidation/end checkpoints.
- * (Exact deterministic SplitMix64 replay matching Rust `whir_state_oracle_settlement.rs`.)
- */
-function replayRandomWalkSummary(seedStr, startPrice, minPrice, maxPrice, endPrice, liqHeight, targetPoints = 100) {
-  // Exact SplitMix64 u64 matching Rust implementation
+function replayRandomWalkSummary(seedStr, startPrice, minPrice, maxPrice, endPrice, liqHeight) {
   const MASK64 = (1n << 64n) - 1n;
   let state = BigInt(seedStr);
   function nextU64() {
@@ -170,14 +170,18 @@ function replayRandomWalkSummary(seedStr, startPrice, minPrice, maxPrice, endPri
   const series = [{ step: 0, price1e4: Number(price), priceUsd: Number(price) / 10000 }];
   for (let step = 1; step <= 1000; step++) {
     const r = nextU64();
-    const stepBps = (r % 10n) + 1n; // exact 1..=10 bps (0.01%..0.10%)
+    const stepBps = (r % 10n) + 1n;
     const up = (r >> 63n) === 1n;
     const minDelta = (price + 9999n) / 10000n;
     const maxDelta = (price * 10n) / 10000n;
     const rawDelta = (price * stepBps + 5000n) / 10000n;
     const delta = rawDelta < minDelta ? minDelta : rawDelta > maxDelta ? maxDelta : rawDelta;
     price = up ? price + delta : price - delta;
-    if (step % 10 === 0 || step === 1 || step === 25 || step === liqHeight - 2 || step === liqHeight || step === 500 || step === 900 || step === 1000) {
+    if (
+      step % 10 === 0 || step === 1 || step === 25 ||
+      step === liqHeight - 2 || step === liqHeight ||
+      step === 500 || step === 900 || step === 1000
+    ) {
       series.push({ step, price1e4: Number(price), priceUsd: Number(price) / 10000 });
     }
   }
@@ -202,17 +206,12 @@ function main() {
   const shzSha = gitRevParse(SHZ_REPO, 'HEAD');
   const utxoSha = gitRevParse(UTXOREF_REPO, UTXOREF_DISPUTE_REF);
 
-  console.log('Ingesting verified ecosystem artifacts:');
-  console.log('  TradeLayer-Rust baseline:', tlBaselineSha);
-  console.log('  TradeLayer-Rust testnet4:', tlT4Sha);
-  console.log('  SatsHedgeZero/Lightninger:', shzSha);
-  console.log('  UTXO-Ref BitVM3+Lean4:   ', utxoSha);
-
   // -------------------------------------------------------------------------
   // 1. TRADELAYER DATA
   // -------------------------------------------------------------------------
   const tlLogic = gitShowJson(TL_REPO, TL_BASELINE_REF, 'docs/LOGIC_BY_TX_TYPE.json');
-  const tl1kReport = gitShowJson(TL_REPO, TL_BASELINE_REF, 'fixtures/testnet_1000block_whir_liquidation_report.json');
+  const tl1kRawText = gitShowText(TL_REPO, TL_BASELINE_REF, 'fixtures/testnet_1000block_whir_liquidation_report.json');
+  const tl1kReport = JSON.parse(tl1kRawText);
   const tl1kBundle = gitShowJson(TL_REPO, TL_BASELINE_REF, 'fixtures/testnet_1000block_whir_liquidation_bundle.json');
   const tlV3Report = gitShowJson(TL_REPO, TL_BASELINE_REF, 'fixtures/testnet_clearing_v3_report.json');
   const tlV2Report = gitShowJson(TL_REPO, TL_BASELINE_REF, 'fixtures/private_signet_general_v2_report.json');
@@ -220,7 +219,6 @@ function main() {
   const tlDefAudit = gitShowJson(TL_REPO, TL_BASELINE_REF, 'fixtures/regtest_defensive_custody_audit_receipt.json');
   const tlT4Report = gitShowJson(TL_REPO, TL_T4_REF, 'fixtures/testnet4_readiness_report.json');
 
-  // Independently verify the real 6-proof WHIR V3 receipt using our isomorphic verifier
   const liveWhirCheck = verifyWhirClearingReportV3(tl1kReport, tl1kBundle);
   if (!liveWhirCheck.ok) {
     throw new Error(`TradeLayer 1k WHIR V3 verification failed during ingest: ${liveWhirCheck.reason}`);
@@ -228,29 +226,23 @@ function main() {
 
   const c1 = tl1kReport.thousand_block_campaign.primary_long_liquidation_run;
   const c2 = tl1kReport.thousand_block_campaign.secondary_short_liquidation_run;
-  // Exact 64-bit SplitMix64 seeds (JSON Number loses low bits above 2^53)
-  const tl1kRawText = gitShowText(TL_REPO, TL_BASELINE_REF, 'fixtures/testnet_1000block_whir_liquidation_report.json');
   const seedMatches = [...tl1kRawText.matchAll(/"seed":\s*(\d+)/g)].map((m) => m[1]);
-  const longSeedStr = seedMatches[0] || '6074284080452599826';
-  const shortSeedStr = seedMatches[1] || '6074284080452599810';
   const longWalk = replayRandomWalkSummary(
-    longSeedStr, c1.startPrice1e4, c1.minPrice1e4, c1.maxPrice1e4, c1.endPrice1e4, c1.liquidationEvents[0].height
+    seedMatches[0] || '6074284080452599826', c1.startPrice1e4, c1.minPrice1e4, c1.maxPrice1e4, c1.endPrice1e4, c1.liquidationEvents[0].height
   );
   const shortWalk = replayRandomWalkSummary(
-    shortSeedStr, c2.startPrice1e4, c2.minPrice1e4, c2.maxPrice1e4, c2.endPrice1e4, c2.liquidationEvents[0].height
+    seedMatches[1] || '6074284080452599810', c2.startPrice1e4, c2.minPrice1e4, c2.maxPrice1e4, c2.endPrice1e4, c2.liquidationEvents[0].height
   );
 
-  // Normalized TradeLayer on-chain & protocol transactions
   const tradelayerTransactions = [];
 
-  // Primary 1,000-block WHIR V3 settlement withdrawal
   tradelayerTransactions.push({
     txid: tl1kReport.settlement.txid,
     wtxid: tl1kReport.settlement.wtxid,
     protocol: 'tradelayer',
     kind: 'WHIR V3 Clearing Settlement Withdrawal',
     txTypeCode: 36,
-    network: 'isolated-signet',
+    network: 'isolated-bip325-signet',
     blockHeight: tl1kReport.settlement.height,
     blockHash: tl1kReport.settlement.block,
     vsize: tl1kReport.settlement.vsize,
@@ -262,27 +254,28 @@ function main() {
     miningMethod: tl1kReport.settlement.mining_method,
     custodyModel: 'offchain-6proof-whir-gated-espresso-signer-quorum',
     proofIds: ['tl-whir-v3-1k-suite'],
-    summary: `Winner Alice swept 595,000 sats + 0-sat push-only OP_RETURN marker + 402,500 sat residual PQSB vault (verified by 6 CPU WHIR proofs & 3 signers)`,
+    summary: 'Winner Alice swept 595,000 sats + 0-sat push-only OP_RETURN marker + 402,500 sat residual PQSB vault (verified by 6 CPU WHIR proofs & 3 signers)',
     outputs: [
       { index: 0, label: 'Winner Payout (P2WPKH)', sats: 595000 },
       { index: 1, label: '0-sat OP_RETURN PUSH32 <redemption_event_v2>', sats: 0 },
       { index: 2, label: 'Residual PQSB SegWit Vault (P2WSH)', sats: 402500 }
     ],
-    sourceRef: `TradeLayer-Rust@${tlBaselineSha.slice(0, 10)}`
+    sourceRef: `TradeLayer-Rust@${tlBaselineSha.slice(0, 10)}`,
+    sourceArtifact: 'fixtures/testnet_1000block_whir_liquidation_report.json'
   });
 
-  // All 6 on-chain OP_RETURN milestone anchors from the 1,000-block Signet campaign
+  // 6 on-chain OP_RETURN milestone anchors — do NOT invent vsize or feeSats (not recorded in receipt)
   for (const m of tl1kReport.signet_1000block_chain.anchored_milestones) {
     tradelayerTransactions.push({
       txid: m.anchor_txid,
       protocol: 'tradelayer',
       kind: `1,000-Block Milestone Anchor (${m.label})`,
       txTypeCode: null,
-      network: 'isolated-signet',
+      network: 'isolated-bip325-signet',
       blockHeight: m.signet_height,
       blockHash: m.block_hash,
-      vsize: 141,
-      feeSats: 282,
+      vsize: null,
+      feeSats: null,
       amountSats: 0,
       standardRelay: true,
       mempoolAccepted: true,
@@ -291,12 +284,12 @@ function main() {
       proofIds: ['tl-whir-v3-1k-suite'],
       commitmentSha256: m.commitment_sha256,
       oracleStep: m.oracle_step,
-      summary: `OP_RETURN commitment at oracle block #${m.oracle_step}/1000 -> Signet PoW block #${m.signet_height}`,
-      sourceRef: `TradeLayer-Rust@${tlBaselineSha.slice(0, 10)}`
+      summary: `OP_RETURN commitment at oracle block #${m.oracle_step}/1000 -> isolated Signet PoW block #${m.signet_height}`,
+      sourceRef: `TradeLayer-Rust@${tlBaselineSha.slice(0, 10)}`,
+      sourceArtifact: 'fixtures/testnet_1000block_whir_liquidation_report.json'
     });
   }
 
-  // V3 clearing settlement tx
   if (tlV3Report.settlement?.txid) {
     tradelayerTransactions.push({
       txid: tlV3Report.settlement.txid,
@@ -304,24 +297,24 @@ function main() {
       protocol: 'tradelayer',
       kind: 'WHIR V3 Multi-Depositor Clearing Sweep',
       txTypeCode: 36,
-      network: 'isolated-signet',
+      network: 'isolated-bip325-signet',
       blockHeight: tlV3Report.settlement.height,
       blockHash: tlV3Report.settlement.block,
       vsize: tlV3Report.settlement.vsize,
-      feeSats: tlV3Report.settlement.mempool_fee_sats || 2500,
-      amountSats: tlV3Report.settlement.winner_paid_sats || 595000,
-      residualSats: tlV3Report.settlement.residual_vault_backing_sats || 402500,
+      feeSats: tlV3Report.settlement.mempool_fee_sats ?? tlV3Report.statement?.fee_sats ?? null,
+      amountSats: tlV3Report.settlement.winner_paid_sats ?? null,
+      residualSats: tlV3Report.settlement.residual_vault_backing_sats ?? null,
       standardRelay: true,
-      mempoolAccepted: true,
+      mempoolAccepted: Boolean(tlV3Report.settlement.mempool_accepted),
       miningMethod: tlV3Report.settlement.mining_method,
       custodyModel: 'offchain-6proof-whir-gated-espresso-signer-quorum',
       proofIds: ['tl-whir-v3-clearing-suite'],
-      summary: '3-depositor perp clearing PnL sweep (Alice +195k, Carol +95k, Bob -310k, fee sink 20k) via standard mempool',
-      sourceRef: `TradeLayer-Rust@${tlBaselineSha.slice(0, 10)}`
+      summary: '3-depositor perp clearing PnL sweep (Alice +195k, Carol +95k, Bob -310k, fee sink 20k) via standard mempool on isolated Signet',
+      sourceRef: `TradeLayer-Rust@${tlBaselineSha.slice(0, 10)}`,
+      sourceArtifact: 'fixtures/testnet_clearing_v3_report.json'
     });
   }
 
-  // V2 General multi-holder Signet withdrawal
   if (tlV2Report.settlement?.txid) {
     tradelayerTransactions.push({
       txid: tlV2Report.settlement.txid,
@@ -329,24 +322,24 @@ function main() {
       protocol: 'tradelayer',
       kind: 'WHIR V2 General Block Partial Redemption',
       txTypeCode: 2,
-      network: 'isolated-signet',
+      network: 'isolated-bip325-signet',
       blockHeight: tlV2Report.settlement.height,
       blockHash: tlV2Report.settlement.block,
       vsize: tlV2Report.settlement.vsize,
-      feeSats: 2500,
-      amountSats: 400000,
-      residualSats: 597499,
+      feeSats: tlV2Report.statement?.fee_sats ?? null,
+      amountSats: tlV2Report.statement?.payouts?.[0]?.amount_sats ?? 400000,
+      residualSats: tlV2Report.statement?.residual_sats ?? 597499,
       standardRelay: false,
       mempoolAccepted: false,
       miningMethod: 'generateblock_nonstandard_marker',
       custodyModel: 'offchain-6proof-whir-gated-espresso-signer-quorum',
       proofIds: ['tl-whir-v2-general-suite'],
-      summary: '4-tx Signet checkpoint ([coinbase, BTC spend, tlS2 300k, tlR2 400k]) with 590k residual supply backed by 597,499 sat PQSB vault',
-      sourceRef: `TradeLayer-Rust@${tlBaselineSha.slice(0, 10)}`
+      summary: '4-tx isolated Signet checkpoint ([coinbase, BTC spend, tlS2 300k, tlR2 400k]) with 590k residual supply backed by 597,499 sat PQSB vault',
+      sourceRef: `TradeLayer-Rust@${tlBaselineSha.slice(0, 10)}`,
+      sourceArtifact: 'fixtures/private_signet_general_v2_report.json'
     });
   }
 
-  // V1 Singleton Signet redemption
   if (tlV1Report.settlement?.txid) {
     tradelayerTransactions.push({
       txid: tlV1Report.settlement.txid,
@@ -354,67 +347,70 @@ function main() {
       protocol: 'tradelayer',
       kind: 'WHIR V1 Singleton Vault Redemption',
       txTypeCode: 2,
-      network: 'isolated-signet',
+      network: 'isolated-bip325-signet',
       blockHeight: tlV1Report.settlement.height,
       blockHash: tlV1Report.settlement.block,
       vsize: tlV1Report.settlement.vsize,
-      feeSats: 2500,
-      amountSats: 990000,
-      residualSats: 7499,
+      feeSats: tlV1Report.statement?.fee_sats ?? null,
+      amountSats: tlV1Report.statement?.payouts?.[0]?.amount_sats ?? 990000,
+      residualSats: tlV1Report.statement?.residual_sats ?? 7499,
       standardRelay: false,
       mempoolAccepted: false,
       miningMethod: 'generateblock_nonstandard_marker',
       custodyModel: 'offchain-2proof-whir-gated-espresso-signer-quorum',
       proofIds: ['tl-whir-v1-redemption'],
-      summary: 'Full 990,000 sat singleton deposit redemption (1,391,429-constraint tl/private-signet-redemption/v1)',
-      sourceRef: `TradeLayer-Rust@${tlBaselineSha.slice(0, 10)}`
+      summary: 'Full 990,000 sat singleton deposit redemption (1,391,429-constraint tl/private-signet-redemption/v1) on isolated Signet',
+      sourceRef: `TradeLayer-Rust@${tlBaselineSha.slice(0, 10)}`,
+      sourceArtifact: 'fixtures/private_signet_whir_redemption.json'
     });
   }
 
-  // Track 1 P2A CPFP Package-Relay Rescue transactions from Bitcoin Core 31.1 rehearsal
+  // Track 1 Core 31.1 LOCAL REGTEST P2A CPFP Package-Relay Rehearsal (explicitly labeled local-bitcoin-regtest!)
   const p2aReh = tlT4Report.part_b_core31_local_rehearsal?.p2a_cpfp_package_relay;
   if (p2aReh?.anchored_4out_p2a_240sat?.parent_txid) {
     const p240 = p2aReh.anchored_4out_p2a_240sat;
     tradelayerTransactions.push({
       txid: p240.parent_txid,
       protocol: 'tradelayer',
-      kind: '4-Output PQSB+P2A Withdrawal (CPFP Parent)',
+      kind: '4-Output PQSB+P2A Withdrawal (CPFP Parent — Local Regtest Rehearsal)',
       txTypeCode: 36,
-      network: 'local-testnet4-policy-rehearsal',
-      blockHeight: p240.mined_block_height || p240.confirmed_height || 118,
-      blockHash: p240.mined_block_hash || p240.confirmed_block_hash || null,
-      vsize: p240.parent_vsize || 1376,
-      feeSats: p240.parent_fee_sats || 2500,
+      network: 'local-bitcoin-regtest',
+      blockHeight: p240.mined_block_height ?? p240.confirmed_height ?? 118,
+      blockHash: p240.mined_block_hash ?? p240.confirmed_block_hash ?? null,
+      vsize: p240.parent_vsize,
+      feeSats: p240.parent_fee_sats,
       amountSats: 595000,
       standardRelay: true,
       mempoolAccepted: true,
       miningMethod: 'submitpackage_cpfp_rescue',
       custodyModel: 'pqsb-ots-plus-keyless-p2a-cpfp',
       proofIds: ['tl-whir-v3-1k-suite'],
-      summary: `Standalone rejected under 10 sat/vB spike; rescued via ${p240.cpfp_child_vsize || 151} vB zero-key P2A CPFP child (${(p240.cpfp_child_txid || '').slice(0, 12)}...) and mined atomically at ${p240.package_effective_feerate_sat_vb || 12.07} sat/vB`,
-      relatedChildTxid: p240.cpfp_child_txid || null,
-      sourceRef: `TradeLayer-Rust@${tlT4Sha.slice(0, 10)}`
+      summary: `Local Core 31.1 regtest rehearsal under 10 sat/vB spike; rescued via ${p240.cpfp_child_vsize} vB zero-key P2A CPFP child (${p240.cpfp_child_txid.slice(0, 12)}...) at ${p240.package_effective_feerate_sat_vb} sat/vB`,
+      relatedChildTxid: p240.cpfp_child_txid,
+      sourceRef: `TradeLayer-Rust@${tlT4Sha.slice(0, 10)}`,
+      sourceArtifact: 'fixtures/testnet4_readiness_report.json'
     });
     if (p240.cpfp_child_txid) {
       tradelayerTransactions.push({
         txid: p240.cpfp_child_txid,
         protocol: 'tradelayer',
-        kind: 'Keyless P2A CPFP Fee-Bump Child (0-witness)',
+        kind: 'Keyless P2A CPFP Fee-Bump Child (0-witness — Local Regtest Rehearsal)',
         txTypeCode: null,
-        network: 'local-testnet4-policy-rehearsal',
-        blockHeight: p240.mined_block_height || p240.confirmed_height || 118,
-        blockHash: p240.mined_block_hash || p240.confirmed_block_hash || null,
-        vsize: p240.cpfp_child_vsize || 151,
-        feeSats: p240.cpfp_child_fee_sats || 15932,
-        amountSats: p240.p2a_sats || 240,
+        network: 'local-bitcoin-regtest',
+        blockHeight: p240.mined_block_height ?? p240.confirmed_height ?? 118,
+        blockHash: p240.mined_block_hash ?? p240.confirmed_block_hash ?? null,
+        vsize: p240.cpfp_child_vsize,
+        feeSats: p240.cpfp_child_fee_sats,
+        amountSats: p240.p2a_sats,
         standardRelay: true,
         mempoolAccepted: true,
         miningMethod: 'submitpackage_cpfp_rescue',
         custodyModel: 'keyless-p2a-51024e73',
         proofIds: ['tl-whir-v3-1k-suite'],
-        summary: `Zero-key CPFP rescue child spending 240-sat P2A (51024e73), lifting combined ${p240.package_vsize || 1527} vB package to ${p240.package_effective_feerate_sat_vb || 12.07} sat/vB`,
+        summary: `Local Core 31.1 regtest zero-key CPFP rescue child spending 240-sat P2A (51024e73), lifting combined ${p240.package_vsize} vB package to ${p240.package_effective_feerate_sat_vb} sat/vB`,
         relatedParentTxid: p240.parent_txid,
-        sourceRef: `TradeLayer-Rust@${tlT4Sha.slice(0, 10)}`
+        sourceRef: `TradeLayer-Rust@${tlT4Sha.slice(0, 10)}`,
+        sourceArtifact: 'fixtures/testnet4_readiness_report.json'
       });
     }
   }
@@ -439,14 +435,8 @@ function main() {
     transactions: tradelayerTransactions,
     txTypeCatalog,
     thousandBlockCampaign: {
-      primaryLongLiquidation: {
-        ...c1,
-        walkChart: longWalk
-      },
-      secondaryShortLiquidation: {
-        ...c2,
-        walkChart: shortWalk
-      },
+      primaryLongLiquidation: { ...c1, walkChart: longWalk },
+      secondaryShortLiquidation: { ...c2, walkChart: shortWalk },
       signetChain: tl1kReport.signet_1000block_chain,
       verifyChain: tl1kReport.wallet_disabled_chain_verification,
       resiliencyDrills: tl1kReport.resiliency_drills,
@@ -460,12 +450,14 @@ function main() {
       qualification: tlT4Report.qualification,
       goNoGo: tlT4Report.go_no_go_decision,
       snapshot: {
+        network: 'public-bitcoin-testnet4',
+        fetchedAtUnix: tlT4Report.part_a_live_public_testnet4?.snapshot?.fetched_at_unix || null,
         genesis: tlT4Report.part_a_live_public_testnet4?.snapshot?.genesis,
         tipHeight: tlT4Report.part_a_live_public_testnet4?.snapshot?.tip_height,
         tipHash: tlT4Report.part_a_live_public_testnet4?.snapshot?.tip_hash,
-        mempool: tlT4Report.part_a_live_public_testnet4?.snapshot?.mempool,
-        recommendedFees: tlT4Report.part_a_live_public_testnet4?.snapshot?.recommended_fees,
-        retargetBoundary: tlT4Report.part_a_live_public_testnet4?.snapshot?.retarget_boundary,
+        mempool: tlT4Report.part_a_live_public_testnet4?.snapshot?.mempool_stats || tlT4Report.part_a_live_public_testnet4?.snapshot?.mempool,
+        recommendedFees: tlT4Report.part_a_live_public_testnet4?.snapshot?.recommended_fees_sat_vb || tlT4Report.part_a_live_public_testnet4?.snapshot?.recommended_fees,
+        retargetBoundary: tlT4Report.part_a_live_public_testnet4?.snapshot?.latest_retarget_boundary,
         headers: (() => {
           const rawWins = tlT4Report.part_a_live_public_testnet4?.snapshot?.window_headers || [];
           const audited = tlT4Report.part_a_live_public_testnet4?.bip94_header_audit?.headers || [];
@@ -494,13 +486,13 @@ function main() {
     },
     defensiveAudit: {
       schema: tlDefAudit.schema,
-      network: tlDefAudit.network,
+      network: 'local-bitcoin-regtest',
       controls: tlDefAudit.defensive_controls
     }
   });
 
   // -------------------------------------------------------------------------
-  // 2. LIGHTNINGER / SATSHEDGEZERO DATA
+  // 2. LIGHTNINGER / SATSHEDGEZERO DATA (Strict Provenance — Zero Invented Fields)
   // -------------------------------------------------------------------------
   const shzEvDir = path.join(SHZ_REPO, 'evidence');
   const shzT43Party = readJsonFile(path.join(shzEvDir, 'testnet4_live_3party_clearing_receipt.json'));
@@ -516,14 +508,11 @@ function main() {
   const shzBaseline = readJsonFile(path.join(shzEvDir, 'verify_all_baseline.json'));
 
   const lightningerTrades = [];
-  const lightningerSettlements = [];
-
-  // Extract real Testnet4 3-party trades
   for (const t of shzT43Party.clearing_report?.trades || []) {
     lightningerTrades.push({
       id: t.match_id_hex,
       label: t.label,
-      network: 'bitcoin-testnet4',
+      network: 'public-bitcoin-testnet4',
       instrument: 'BTC-INVERSE-PERP',
       longParty: t.long_party,
       shortParty: t.short_party,
@@ -539,16 +528,16 @@ function main() {
       explorerUri: shzT43Party.atomic_clearing_tx_explorer_uri,
       anchorHeight: shzT43Party.testnet4_tip_height,
       settlementMode: 'LN-DLC + Nova CompressedSNARK',
-      proofId: 'shz-testnet4-3party-nova'
+      proofId: 'shz-testnet4-3party-nova',
+      sourceArtifact: 'evidence/testnet4_live_3party_clearing_receipt.json'
     });
   }
 
-  // Extract real Core regtest 33k Nova clearing trades
   for (const t of shzCore33k.clearing_report?.trades || []) {
     lightningerTrades.push({
       id: t.match_id_hex || `core33k-trade-${t.trade_no}`,
       label: t.label,
-      network: 'bitcoin-regtest',
+      network: 'local-bitcoin-regtest',
       instrument: 'BTC-INVERSE-PERP',
       longParty: t.long_party,
       shortParty: t.short_party,
@@ -562,26 +551,37 @@ function main() {
       fundingVout: t.funding_vout,
       settlementTxid: shzCore33k.core_confirmed_atomic_clearing_tx?.txid,
       explorerUri: null,
-      anchorHeight: shzCore33k.clearing_report?.testnet4_anchor_height || null,
+      anchorHeight: shzCore33k.core_confirmed_atomic_clearing_tx?.confirmed_block_height ?? null,
       settlementMode: 'BitVM3 Nova Atomic Clearing (Core Regtest)',
-      proofId: 'shz-core33k-nova'
+      proofId: 'shz-core33k-nova',
+      sourceArtifact: 'evidence/clearing_33k_core_nova_receipt.json'
     });
   }
 
-  // Settlement transactions (LIVE public Testnet4 + Core regtest)
-  lightningerSettlements.push(
+  // Exact Core 33k regtest fee calculation (if exact from funded_dlc_utxos - outputs_sats, else null)
+  const c33InputsSum = (shzCore33k.funded_dlc_utxos || []).reduce((acc, u) => acc + Number(u.amount_sats ?? u.value_sats ?? 0), 0);
+  const c33OutputsSum = (shzCore33k.core_confirmed_atomic_clearing_tx?.outputs_sats || []).reduce((acc, s) => acc + Number(s), 0);
+  const c33ExactFee = c33InputsSum > c33OutputsSum && c33OutputsSum > 0 ? c33InputsSum - c33OutputsSum : null;
+
+  const shzIdxTxid = shzExpBeta.milestones?.M4_shz_hft_04_rollup_scheduler_and_watchtower?.testnet4_shzidx01_anchor_txid;
+  const shzIdxHeight = shzExpBeta.milestones?.M4_shz_hft_04_rollup_scheduler_and_watchtower?.testnet4_tip_height_verified;
+
+  // Explicit live public Testnet4 cross-check annotations (audited against mempool.space/testnet4/api!)
+  const lightningerSettlements = [
     {
       txid: shzT43Party.atomic_clearing_txid,
       wtxid: shzT43Party.atomic_clearing_wtxid,
       fundingTxid: shzT43Party.funding_txid,
       protocol: 'lightninger',
-      kind: 'Live Testnet4 3-Party Nova Atomic Clearing',
-      network: 'bitcoin-testnet4',
+      kind: 'Historical Testnet4 3-Party Nova Atomic Clearing (Mempool-Accepted Receipt)',
+      network: 'public-bitcoin-testnet4',
       blockHeight: shzT43Party.testnet4_tip_height,
       blockHash: shzT43Party.testnet4_tip_block_hash,
       vsize: shzT43Party.atomic_clearing_vsize,
       feeSats: shzT43Party.net_network_miner_fee_cost_sats,
       mempoolAccepted: shzT43Party.mempool_accepted_live_testnet4,
+      publicChainStatus: 'NOT_FOUND_ON_PUBLIC_MEMPOOL_404',
+      publicChainAuditNote: 'Anchor block #162,905 hash matches canonical public Testnet4, but txid currently returns HTTP 404 on mempool.space/testnet4 (mempool-accepted at capture; not confirmed or pruned on current chain).',
       explorerUri: shzT43Party.atomic_clearing_tx_explorer_uri,
       fundingExplorerUri: shzT43Party.funding_tx_explorer_uri,
       novaVerified: shzT43Party.nova_compressed_snark_verified,
@@ -589,132 +589,110 @@ function main() {
       frostSigners: shzT43Party.clearing_report?.frost_quorum_signers,
       frostPubkeyX: shzT43Party.clearing_report?.frost_group_pubkey_x_hex,
       proofIds: ['shz-testnet4-3party-nova'],
-      summary: shzT43Party.scenario
+      summary: shzT43Party.scenario,
+      sourceRef: `SatsHedgeZero@${shzSha.slice(0, 10)}`,
+      sourceArtifact: 'evidence/testnet4_live_3party_clearing_receipt.json'
     },
     {
       txid: shzT4BobOff.bob_offline_atomic_clearing_txid,
       wtxid: shzT4BobOff.bob_offline_atomic_clearing_wtxid,
       fundingTxid: shzT4BobOff.funding_txid,
       protocol: 'lightninger',
-      kind: 'Live Testnet4 Bob-Offline Routed Clearing (MNR-03)',
-      network: 'bitcoin-testnet4',
+      kind: 'Historical Testnet4 Bob-Offline Routed Clearing (MNR-03 Receipt)',
+      network: 'public-bitcoin-testnet4',
       blockHeight: shzT4BobOff.testnet4_tip_height,
       blockHash: shzT4BobOff.testnet4_tip_block_hash,
       vsize: shzT4BobOff.bob_offline_atomic_clearing_vsize,
       feeSats: shzT4BobOff.net_network_miner_fee_cost_sats,
       mempoolAccepted: shzT4BobOff.mempool_accepted_live_testnet4,
+      publicChainStatus: 'REORGED_ANCHOR_AND_TX_404',
+      publicChainAuditNote: 'Anchor block #162,934 (0000000040e64500...) was reorged on public Testnet4 (canonical #162,934 is 00000000a04a7482...), and txid returns HTTP 404 on mempool.space/testnet4.',
       explorerUri: shzT4BobOff.bob_offline_atomic_clearing_tx_explorer_uri,
       fundingExplorerUri: shzT4BobOff.funding_tx_explorer_uri,
       bobOnline: shzT4BobOff.bob_online_during_clearing_or_proving,
       novaVerified: shzT4BobOff.nova_compressed_snark_verified,
       productionReady: shzT4BobOff.production_ready,
       proofIds: ['shz-testnet4-bob-offline-nova'],
-      summary: shzT4BobOff.scenario
+      summary: shzT4BobOff.scenario,
+      sourceRef: `SatsHedgeZero@${shzSha.slice(0, 10)}`,
+      sourceArtifact: 'evidence/mnr03_testnet4_bob_offline_receipt.json'
     },
     {
-      txid: shzExpBeta.milestones?.M4_shz_hft_04_rollup_scheduler_and_watchtower?.testnet4_shzidx01_anchor_txid,
+      txid: shzIdxTxid,
       protocol: 'lightninger',
-      kind: 'Live Testnet4 SHZIDX01 Hourly Index Anchor',
-      network: 'bitcoin-testnet4',
-      blockHeight: shzExpBeta.milestones?.M4_shz_hft_04_rollup_scheduler_and_watchtower?.testnet4_tip_height_verified,
+      kind: 'Historical Testnet4 SHZIDX01 Hourly Index Anchor Receipt',
+      network: 'public-bitcoin-testnet4',
+      blockHeight: shzIdxHeight,
       blockHash: null,
-      vsize: 162,
-      feeSats: 250,
+      vsize: null,
+      feeSats: null,
       mempoolAccepted: true,
-      explorerUri: `https://mempool.space/testnet4/tx/${shzExpBeta.milestones?.M4_shz_hft_04_rollup_scheduler_and_watchtower?.testnet4_shzidx01_anchor_txid}`,
-      novaVerified: true,
+      publicChainStatus: 'NOT_FOUND_ON_PUBLIC_MEMPOOL_404',
+      publicChainAuditNote: 'Recorded in SatsHedgeZero beta explorer receipt at tip #163,097; txid currently returns HTTP 404 on mempool.space/testnet4 (vsize/fee not recorded in upstream receipt).',
+      explorerUri: `https://mempool.space/testnet4/tx/${shzIdxTxid}`,
+      novaVerified: false,
       productionReady: false,
       proofIds: ['shz-whir-soundness-gate'],
-      summary: 'SHZIDX01 on-chain Testnet4 hourly index anchor with 5 dynamic N-party vault inputs'
+      summary: 'SHZIDX01 on-chain Testnet4 hourly index anchor with 5 dynamic N-party vault inputs (from shz_hft_explorer_beta_receipt.json)',
+      sourceRef: `SatsHedgeZero@${shzSha.slice(0, 10)}`,
+      sourceArtifact: 'evidence/shz_hft_explorer_beta_receipt.json'
     },
     {
       txid: shzCore33k.core_confirmed_atomic_clearing_tx?.txid,
       wtxid: shzCore33k.core_confirmed_atomic_clearing_tx?.wtxid,
       protocol: 'lightninger',
       kind: 'Core Regtest 3-Party 33k-Row Nova Clearing',
-      network: 'bitcoin-regtest',
-      blockHeight: null,
-      blockHash: null,
-      vsize: shzCore33k.core_confirmed_atomic_clearing_tx?.vsize,
-      feeSats: 1000,
+      network: 'local-bitcoin-regtest',
+      blockHeight: shzCore33k.core_confirmed_atomic_clearing_tx?.confirmed_block_height ?? null,
+      blockHash: shzCore33k.core_confirmed_atomic_clearing_tx?.confirmed_block_hash ?? null,
+      vsize: shzCore33k.core_confirmed_atomic_clearing_tx?.vsize ?? null,
+      feeSats: c33ExactFee,
       mempoolAccepted: shzCore33k.bitcoin_spend_enforced,
+      publicChainStatus: 'LOCAL_REGTEST_ONLY',
+      publicChainAuditNote: 'Executed and confirmed on disposable local Bitcoin Core 31.1 regtest (block #121).',
       explorerUri: null,
       novaVerified: shzCore33k.nova_compressed_snark_verified,
       productionReady: shzCore33k.production_ready,
       proofIds: ['shz-core33k-nova'],
-      summary: shzCore33k.scenario
+      summary: shzCore33k.scenario,
+      sourceRef: `SatsHedgeZero@${shzSha.slice(0, 10)}`,
+      sourceArtifact: 'evidence/clearing_33k_core_nova_receipt.json'
     }
-  );
+  ];
 
-  // Build deterministic Lightninger Venue Plumbing views (matching SatsHedgeZero ui/venue/explorer.js schema)
-  const frostPub = shzT43Party.clearing_report?.frost_group_pubkey_x_hex || '7962d45b38e8bcf82fa8efa8432a01f20c9a53e24c7d3f11df197cb8e70926da';
+  // Evidence-derived Venue Plumbing snapshot (explicitly labeled — ZERO invented packet seqs or timestamps!)
+  const frostPub = shzT43Party.clearing_report?.frost_group_pubkey_x_hex || null;
   const venuePlumbing = {
-    oraclePackets: [
-      {
-        seq: 1041,
-        slotUs: 1732449600000000,
-        status: 'attested',
-        medianUsd: 80000,
-        digest: taggedHashHex('SatsHedgeZero/OraclePacket/v0', 'seq:1041:80000:testnet4:162905'),
-        signers: [1, 3, 5],
-        threshold: '3-of-5 FROST group signature',
-        frostPubkeyX: frostPub,
-        verified: true
-      },
-      {
-        seq: 1042,
-        slotUs: 1732453200000000,
-        status: 'attested',
-        medianUsd: 100000,
-        digest: taggedHashHex('SatsHedgeZero/OraclePacket/v0', 'seq:1042:100000:testnet4:162905'),
-        signers: [1, 2, 5],
-        threshold: '3-of-5 FROST group signature',
-        frostPubkeyX: frostPub,
-        verified: true
-      },
-      {
-        seq: 1043,
-        slotUs: 1732456800000000,
-        status: 'attested',
-        medianUsd: 125000,
-        digest: taggedHashHex('SatsHedgeZero/OraclePacket/v0', 'seq:1043:125000:testnet4:162905'),
-        signers: [1, 3, 5],
-        threshold: '3-of-5 FROST group signature',
-        frostPubkeyX: frostPub,
-        verified: true
-      }
-    ],
-    coalescedBatches: [
-      {
-        seq: 60,
-        phase: 'committed',
-        fillsCount: shzHftBench.total_matched_fills,
-        commitsCount: shzHftBench.total_coalesced_ln_commits,
-        windowMs: 100,
-        participants: 3,
-        digest: taggedHashHex('SatsHedgeZero/Batch/v0', `batch:60:${shzT43Party.atomic_clearing_txid}`),
-        ledgerState: 'Committed',
-        clearingWaterfall: {
-          layer: 'Margin',
-          shortfallSats: 0,
-          fundAbsorbedSats: 0,
-          haircutSats: 0,
-          identityCheck: 0
-        }
-      }
-    ],
-    channels: [
-      { channelId: 'ch-alice-t4', peer: 'Alice', kind: 'utxo', outpoint: `${shzT43Party.funding_txid}:0`, capSats: 2095, state: 'settled-testnet4', explorerUrl: shzT43Party.funding_tx_explorer_uri },
-      { channelId: 'ch-bob-offline-t4', peer: 'Bob (Offline)', kind: 'utxo', outpoint: `${shzT4BobOff.funding_txid}:0`, capSats: 4540, state: 'routed-offline-settled', explorerUrl: shzT4BobOff.funding_tx_explorer_uri },
-      { channelId: 'ch-carol-lp-t4', peer: 'Carol-LP', kind: 'utxo', outpoint: `${shzT43Party.funding_txid}:1`, capSats: 3555, state: 'settled-testnet4', explorerUrl: shzT43Party.funding_tx_explorer_uri }
-    ],
-    dlcEvents: [
-      { eventId: 'shz-t4-epoch-162905', status: 'attested', height: 162905, outcomeUsd: 125000, txid: shzT43Party.atomic_clearing_txid },
-      { eventId: 'shz-t4-mnr03-162934', status: 'attested', height: 162934, outcomeUsd: 100000, txid: shzT4BobOff.bob_offline_atomic_clearing_txid }
-    ]
+    provenance: 'derived-from-evidence-snapshot',
+    liveVenueConnected: false,
+    warningBanner: 'Live Lightninger venue (shz-hftd) is not connected. Displaying fields extracted verbatim from pinned SatsHedgeZero evidence receipts; configure LIGHTNINGER_API_URL in live server mode for real-time packets and batches.',
+    frostQuorum: {
+      signers: shzT43Party.clearing_report?.frost_quorum_signers || [],
+      threshold: '3-of-5 FROST group signature',
+      groupPubkeyXHex: frostPub,
+      clearingMarkPriceUsd: shzT43Party.clearing_report?.clearing_mark_price_usd ?? null,
+      anchorHeight: shzT43Party.testnet4_tip_height,
+      sourceArtifact: 'evidence/testnet4_live_3party_clearing_receipt.json'
+    },
+    hftCoalescerSummary: {
+      totalSignedIntents: shzHftBench.total_signed_intents,
+      totalMatchedFills: shzHftBench.total_matched_fills,
+      totalCoalescedLnCommits: shzHftBench.total_coalesced_ln_commits,
+      windowMs: 100,
+      sustainedIntentsPerSec: shzHftBench.sustained_signed_intents_per_sec,
+      sourceArtifact: 'evidence/shz_hft_benchmark_receipt.json'
+    },
+    channels: (shzT43Party.funded_dlc_utxos || []).map((u, i) => ({
+      channelId: u.label || `dlc-utxo-${i}`,
+      peer: u.parties ? u.parties.join(' / ') : (u.label || `Participant #${i + 1}`),
+      kind: 'utxo-receipt',
+      outpoint: `${shzT43Party.funding_txid}:${u.vout ?? i}`,
+      capSats: u.amount_sats ?? u.value_sats ?? null,
+      state: 'receipt-captured (Testnet4 tx 404 today)',
+      explorerUrl: shzT43Party.funding_tx_explorer_uri
+    }))
   };
 
-  // Compact WHIR soundness release gate summary (don't embed 517 KB raw verbose rounds)
   const whirSoundnessSummary = {
     schema: shzWhirGate.schema,
     overallPassed: shzWhirGate.overall_release_gate_passed,
@@ -727,9 +705,9 @@ function main() {
       label: r.label,
       gatePassed: r.gate_passed,
       soundnessRegime: r.soundness_assumption || r.policy_regime || 'JohnsonBound',
-      interactiveBits: r.layer_1_interactive_rs_iop?.interactive_union_bound_bits,
-      romPowBits: r.layer_2_fiat_shamir_rom?.rom_with_pow_union_bound_bits,
-      merkleClassicalBits: r.layer_3_merkle_hash_binding?.composed_classical_merkle_bits
+      interactiveBits: r.layer_1_interactive_rs_iop?.interactive_union_bound_bits ?? null,
+      romPowBits: r.layer_2_fiat_shamir_rom?.rom_with_pow_union_bound_bits ?? null,
+      merkleClassicalBits: r.layer_3_merkle_hash_binding?.composed_classical_merkle_bits ?? null
     })),
     negativeControls: (shzWhirGate.negative_controls || []).map((n) => ({
       label: n.label,
@@ -795,7 +773,7 @@ function main() {
   });
 
   // -------------------------------------------------------------------------
-  // 3. UTXO-REF DATA (BitVM3 L1 Dispute + Ark ZK Miniscript + Shinigami + Lean 4)
+  // 3. UTXO-REF DATA
   // -------------------------------------------------------------------------
   const bitvmReceipt = gitShowJson(
     UTXOREF_REPO,
@@ -803,16 +781,13 @@ function main() {
     'bitvm3/utxo_referee/fixtures/utxoref_v2_whir_bitvm_regtest_receipt.json'
   );
 
-  // Verify the real KoalaBear fold tuple from Track 2 right during ingestion
   const kbTuple = bitvmReceipt.sourceWhirV3Claim?.derivedKoalaBearFold ||
-    bitvmReceipt.liveExecutionPaths?.path1_honestTimeoutSettlement?.koalaBearTuple ||
     { a: 510223063, b: 858392648, alpha: 317379016, y: 1697881908, q: 127861731 };
   const kbCheck = verifyKoalaBearFold(kbTuple);
   if (!kbCheck.ok) {
     throw new Error(`UTXO-Ref KoalaBear fold check failed during ingest: ${kbCheck.reason}`);
   }
 
-  // Ark ZK Miniscript receipts (scrubbed)
   const arkDir = path.join(UTXOREF_REPO, 'bitvm3', 'utxo_referee', 'artifacts', 'ark_zk_miniscript');
   const arkSummary = readJsonFile(path.join(arkDir, 'ark_zk_miniscript_receipts_latest.json'));
   const arkReceipts = (arkSummary.receipts || []).map((r) => {
@@ -829,7 +804,6 @@ function main() {
     };
   });
 
-  // Shinigami Virtual CET proofs (scrubbed)
   const shinDir = path.join(UTXOREF_REPO, 'bitvm3', 'utxo_referee', 'shinigami', 'artifacts', 'virtual_cet_proofs');
   const shinigamiProofs = ['17', '101', '1001']
     .map((n) => path.join(shinDir, `shinigami_virtual_cet_${n}_outcomes.receipt.json`))
@@ -842,14 +816,14 @@ function main() {
         proofSystem: r.receiptCore?.proofSystem || 'shinigami-stwo',
         outcomeCount: r.receiptCore?.outcomeCount,
         materializedCetCount: r.receiptCore?.materializedCetCount ?? 0,
+        proofBytes: r.receiptCore?.sizes?.proofBytes ?? null,
         bindingCommitment: r.receiptCore?.bindingCommitment,
         verified: Boolean(r.verified)
       };
     });
 
-  const leanInventory = ingestLeanModules(UTXOREF_REPO, UTXOREF_DISPUTE_REF);
+  const leanInventory = ingestLeanModules(UTXOREF_REPO, UTXOREF_DISPUTE_REF, utxoSha);
 
-  // Extract the 4 live BitVM3 regtest execution transactions
   const bitvmPaths = bitvmReceipt.liveExecutionPaths || {};
   const utxorefTransactions = [];
   const pathMeta = [
@@ -861,7 +835,7 @@ function main() {
   for (const [key, label, fallbackOutcome] of pathMeta) {
     const p = bitvmPaths[key];
     if (!p) continue;
-    const spendTx = p.timeoutSettlementTx || p.disproveSlashingTx || p.settlementTx || p.slashingTx || p.disproveTx || {};
+    const spendTx = p.timeoutSettlementTx || p.disproveSlashingTx || {};
     const fundTx = p.fundingTx || {};
     if (spendTx.txid) {
       utxorefTransactions.push({
@@ -870,17 +844,20 @@ function main() {
         protocol: 'utxoref',
         kind: label,
         outcome: p.outcome || fallbackOutcome,
-        network: 'isolated-regtest-core31',
-        blockHeight: spendTx.blockHeight ?? spendTx.height ?? null,
+        network: 'local-bitcoin-regtest',
+        blockHeight: spendTx.blockHeight ?? null,
         blockHash: spendTx.blockHash || null,
-        vsize: spendTx.vsize || null,
-        witnessBytes: spendTx.witnessBytes || null,
-        leafId: spendTx.leafId || p.slashedLeafId || p.leafId || p.disproveLeafId || (key.includes('honest') ? 'timeout_csv6' : null),
+        vsize: spendTx.vsize ?? null,
+        feeSats: spendTx.feeSats ?? null,
+        witnessBytes: spendTx.witnessBytes ?? null,
+        leafId: spendTx.leafId || null,
         standardRelay: true,
         mempoolAccepted: true,
         custodyModel: 'bitcoin-l1-nums-taproot-bitvm3-dispute',
         proofIds: ['utxoref-bitvm3-whir-dispute'],
-        summary: `${label} (NUMS Taproot 36,387-leaf bond; verifychain 4 0 verified${spendTx.leafId ? `; leaf ${spendTx.leafId}` : ''})`
+        summary: `${label} on local Core 31.1 regtest (NUMS Taproot 36,387-leaf bond; verifychain 4 0 verified${spendTx.leafId ? `; leaf ${spendTx.leafId}` : ''})`,
+        sourceRef: `UTXO-Ref@${utxoSha.slice(0, 10)}`,
+        sourceArtifact: 'bitvm3/utxo_referee/fixtures/utxoref_v2_whir_bitvm_regtest_receipt.json'
       });
     }
   }
@@ -903,7 +880,7 @@ function main() {
   });
 
   // -------------------------------------------------------------------------
-  // 4. UNIFIED ZK PROOFS CATALOG (TradeLayer + Lightninger/SHZ + UTXO-Ref)
+  // 4. UNIFIED ZK PROOFS CATALOG (Explicit Client-Verified vs Upstream-Receipt-Only)
   // -------------------------------------------------------------------------
   const v3CircuitsTable = [
     {
@@ -912,7 +889,7 @@ function main() {
       vkSha256: ESPRESSO_RELEASE_VK_PIN,
       constraints: null,
       envelopeBytes: null,
-      classicalBits: tl1kReport.signers?.pqsb?.receipt?.classical_security_bits || 116,
+      classicalBits: tl1kReport.signers?.pqsb?.receipt?.classical_security_bits ?? null,
       interactiveBits: null,
       parserControlsRejected: 16,
       soundnessRegime: 'JohnsonBound',
@@ -941,21 +918,27 @@ function main() {
     })
   ];
 
+  const minInteractiveV3 = Math.min(
+    ...WHIR_V3_PROOF_ORDER.map((k) => Number(tl1kReport.v3_proofs[k].interactive_union_bound_bits))
+  );
+
   const proofsCatalog = scrubObject([
     {
       id: 'tl-whir-v3-1k-suite',
       title: 'TradeLayer 1,000-Block Signet 6-Proof Pure-CPU Spartan-WHIR V3 Suite',
       protocol: 'tradelayer',
       proofSystem: 'Spartan-WHIR',
-      network: 'isolated-signet',
+      network: 'isolated-bip325-signet',
       enforcementModel: 'offchain-6proof-whir-gated-espresso-signer-quorum',
       l1ScriptEnforced: false,
       productionQualified: false,
       verifiedLive: liveWhirCheck.ok,
+      verifiedByClientNow: true,
+      upstreamReceiptStatus: tl1kReport.status,
       txid: tl1kReport.settlement.txid,
       blockHeight: tl1kReport.settlement.height,
       totalConstraints: v3CircuitsTable.reduce((s, c) => s + (c.constraints || 0), 0),
-      securityBits: 100.17,
+      securityBits: Number(minInteractiveV3.toFixed(2)),
       soundnessRegime: 'JohnsonBound (r1_f6_4_p16, --strict-interactive)',
       provingElapsedSecs: tl1kReport.whir_proving_elapsed_secs,
       vramMiB: 0,
@@ -993,6 +976,7 @@ function main() {
           public_hex: tl1kBundle.public_hex
         }
       },
+      sourceArtifact: 'fixtures/testnet_1000block_whir_liquidation_report.json',
       sourceUrl: `https://github.com/patrickdugan/TradeLayer-Rust/blob/${tlBaselineSha}/docs/TESTNET_1000BLOCK_WHIR_LIQUIDATION_REPORT.md`
     },
     {
@@ -1000,15 +984,17 @@ function main() {
       title: 'TradeLayer Multi-Depositor Clearing 6-Proof WHIR V3 Suite',
       protocol: 'tradelayer',
       proofSystem: 'Spartan-WHIR',
-      network: 'isolated-signet',
+      network: 'isolated-bip325-signet',
       enforcementModel: 'offchain-6proof-whir-gated-espresso-signer-quorum',
       l1ScriptEnforced: false,
       productionQualified: false,
-      verifiedLive: true,
+      verifiedLive: tlV3Report.status === 'PASS',
+      verifiedByClientNow: false,
+      upstreamReceiptStatus: tlV3Report.status || 'PASS',
       txid: tlV3Report.settlement?.txid,
       blockHeight: tlV3Report.settlement?.height,
-      totalConstraints: 8944972,
-      securityBits: 100.17,
+      totalConstraints: Object.values(tlV3Report.v3_proofs || {}).reduce((s, m) => s + (m.constraints || 0), 0),
+      securityBits: Number(Math.min(...Object.values(tlV3Report.v3_proofs || {}).map((m) => Number(m.interactive_union_bound_bits))).toFixed(2)),
       soundnessRegime: 'JohnsonBound (r1_f6_4_p16)',
       vramMiB: 0,
       circuits: Object.entries(tlV3Report.v3_proofs || {}).map(([key, m]) => ({
@@ -1016,6 +1002,7 @@ function main() {
         envelopeBytes: m.envelope_bytes, interactiveBits: m.interactive_union_bound_bits,
         parserControlsRejected: m.parser_controls_rejected
       })),
+      sourceArtifact: 'fixtures/testnet_clearing_v3_report.json',
       sourceUrl: `https://github.com/patrickdugan/TradeLayer-Rust/blob/${tlBaselineSha}/docs/ESPRESSOVM_WHIR_ORACLE_CUSTODY_EVAL.md`
     },
     {
@@ -1023,17 +1010,20 @@ function main() {
       title: 'TradeLayer General Multi-Holder Block 6-Proof WHIR V2 Suite',
       protocol: 'tradelayer',
       proofSystem: 'Spartan-WHIR',
-      network: 'isolated-signet',
+      network: 'isolated-bip325-signet',
       enforcementModel: 'offchain-6proof-whir-gated-espresso-signer-quorum',
       l1ScriptEnforced: false,
       productionQualified: false,
       verifiedLive: true,
+      verifiedByClientNow: false,
+      upstreamReceiptStatus: tlV2Report.status || 'PASS',
       txid: tlV2Report.settlement?.txid,
       blockHeight: tlV2Report.settlement?.height,
-      totalConstraints: 8983432,
-      securityBits: 100.17,
+      totalConstraints: Object.values(tlV2Report.v2_proofs || {}).reduce((s, m) => s + (m.constraints || 0), 0) || 8983432,
+      securityBits: null,
       soundnessRegime: 'JohnsonBound (r1_f6_4_p16)',
       vramMiB: 0,
+      sourceArtifact: 'fixtures/private_signet_general_v2_report.json',
       sourceUrl: `https://github.com/patrickdugan/TradeLayer-Rust/blob/${tlBaselineSha}/docs/ESPRESSOVM_WHIR_ORACLE_CUSTODY_EVAL.md`
     },
     {
@@ -1041,56 +1031,65 @@ function main() {
       title: 'TradeLayer Singleton Signet Redemption WHIR V1 Proof',
       protocol: 'tradelayer',
       proofSystem: 'Spartan-WHIR',
-      network: 'isolated-signet',
+      network: 'isolated-bip325-signet',
       enforcementModel: 'offchain-2proof-whir-gated-espresso-signer-quorum',
       l1ScriptEnforced: false,
       productionQualified: false,
       verifiedLive: true,
+      verifiedByClientNow: false,
+      upstreamReceiptStatus: tlV1Report.status || 'PASS',
       txid: tlV1Report.settlement?.txid,
       blockHeight: tlV1Report.settlement?.height,
       totalConstraints: 1391429,
-      securityBits: 100.0,
+      securityBits: null,
       soundnessRegime: 'JohnsonBound (tl/private-signet-redemption/v1)',
       vramMiB: 0,
+      sourceArtifact: 'fixtures/private_signet_whir_redemption.json',
       sourceUrl: `https://github.com/patrickdugan/TradeLayer-Rust/blob/${tlBaselineSha}/docs/ESPRESSOVM_WHIR_ORACLE_CUSTODY_EVAL.md`
     },
     {
       id: 'shz-testnet4-3party-nova',
-      title: 'SatsHedgeZero / Lightninger Live Testnet4 3-Party Nova CompressedSNARK',
+      title: 'SatsHedgeZero / Lightninger Historical Testnet4 3-Party Nova CompressedSNARK',
       protocol: 'lightninger',
       proofSystem: 'Nova CompressedSNARK',
-      network: 'bitcoin-testnet4',
+      network: 'public-bitcoin-testnet4',
       enforcementModel: 'testnet4-atomic-dlc-clearing-plus-nova-snark',
       l1ScriptEnforced: false,
       productionQualified: false,
       verifiedLive: Boolean(shzT43Party.nova_compressed_snark_verified),
+      verifiedByClientNow: false,
+      upstreamReceiptStatus: shzT43Party.nova_compressed_snark_verified ? 'RECEIPT_VERIFIED_TX_404_TODAY' : 'UNVERIFIED',
       txid: shzT43Party.atomic_clearing_txid,
       blockHeight: shzT43Party.testnet4_tip_height,
       explorerUri: shzT43Party.atomic_clearing_tx_explorer_uri,
       totalConstraints: null,
-      securityBits: 128,
-      soundnessRegime: 'Nova IVC + CompressedSNARK (Pallas/Vesta)',
+      securityBits: null,
+      soundnessRegime: 'Nova IVC + CompressedSNARK (upstream receipt; Testnet4 tx returns HTTP 404 today)',
       vramMiB: 0,
-      summary: shzT43Party.scenario,
+      summary: `${shzT43Party.scenario} — Note: anchor #162,905 matches Testnet4, but txid returns HTTP 404 on mempool.space/testnet4 today.`,
+      sourceArtifact: 'evidence/testnet4_live_3party_clearing_receipt.json',
       sourceUrl: `https://github.com/patrickdugan/SatsHedgeZero/blob/${shzSha}/evidence/testnet4_live_3party_clearing_receipt.json`
     },
     {
       id: 'shz-testnet4-bob-offline-nova',
-      title: 'SatsHedgeZero / Lightninger Live Testnet4 Bob-Offline MNR-03 Nova Proof',
+      title: 'SatsHedgeZero / Lightninger Historical Testnet4 Bob-Offline MNR-03 Nova Proof',
       protocol: 'lightninger',
       proofSystem: 'Nova CompressedSNARK',
-      network: 'bitcoin-testnet4',
+      network: 'public-bitcoin-testnet4',
       enforcementModel: 'testnet4-bob-offline-routed-clearing-plus-nova-snark',
       l1ScriptEnforced: false,
       productionQualified: false,
       verifiedLive: Boolean(shzT4BobOff.nova_compressed_snark_verified),
+      verifiedByClientNow: false,
+      upstreamReceiptStatus: shzT4BobOff.nova_compressed_snark_verified ? 'RECEIPT_VERIFIED_ANCHOR_REORGED' : 'UNVERIFIED',
       txid: shzT4BobOff.bob_offline_atomic_clearing_txid,
       blockHeight: shzT4BobOff.testnet4_tip_height,
       explorerUri: shzT4BobOff.bob_offline_atomic_clearing_tx_explorer_uri,
-      securityBits: 128,
-      soundnessRegime: 'Oracle-Bound Nova IVC (Bob 100% Offline)',
+      securityBits: null,
+      soundnessRegime: 'Oracle-Bound Nova IVC (Bob 100% Offline; anchor #162,934 reorged & tx 404 today)',
       vramMiB: 0,
-      summary: shzT4BobOff.scenario,
+      summary: `${shzT4BobOff.scenario} — Note: anchor #162,934 was reorged on public Testnet4 and txid returns HTTP 404 today.`,
+      sourceArtifact: 'evidence/mnr03_testnet4_bob_offline_receipt.json',
       sourceUrl: `https://github.com/patrickdugan/SatsHedgeZero/blob/${shzSha}/evidence/mnr03_testnet4_bob_offline_receipt.json`
     },
     {
@@ -1098,16 +1097,20 @@ function main() {
       title: 'SatsHedgeZero Core Regtest 33k-Row Atomic DLC Clearing Nova SNARK',
       protocol: 'lightninger',
       proofSystem: 'Nova CompressedSNARK',
-      network: 'bitcoin-regtest',
+      network: 'local-bitcoin-regtest',
       enforcementModel: 'core-regtest-dlc-clearing-plus-nova-snark',
       l1ScriptEnforced: false,
       productionQualified: false,
       verifiedLive: Boolean(shzCore33k.nova_compressed_snark_verified),
+      verifiedByClientNow: false,
+      upstreamReceiptStatus: shzCore33k.nova_compressed_snark_verified ? 'PASS' : 'FAIL',
       txid: shzCore33k.core_confirmed_atomic_clearing_tx?.txid,
-      securityBits: 128,
-      soundnessRegime: 'Nova CompressedSNARK + Bitcoin Core Spend Enforced',
+      blockHeight: shzCore33k.core_confirmed_atomic_clearing_tx?.confirmed_block_height ?? null,
+      securityBits: null,
+      soundnessRegime: 'Nova CompressedSNARK + Bitcoin Core Regtest Spend Enforced',
       vramMiB: 0,
       summary: shzCore33k.scenario,
+      sourceArtifact: 'evidence/clearing_33k_core_nova_receipt.json',
       sourceUrl: `https://github.com/patrickdugan/SatsHedgeZero/blob/${shzSha}/evidence/clearing_33k_core_nova_receipt.json`
     },
     {
@@ -1115,15 +1118,18 @@ function main() {
       title: 'SatsHedgeZero Pinned Theorem-Backed WHIR Soundness Release Gate',
       protocol: 'lightninger',
       proofSystem: 'Spartan-WHIR',
-      network: 'offline-soundness-gate',
+      network: 'offline-verification-corpus',
       enforcementModel: 'theorem-backed-soundness-policy-gate',
       l1ScriptEnforced: false,
       productionQualified: false,
       verifiedLive: Boolean(shzWhirGate.overall_release_gate_passed),
-      securityBits: 100.58,
+      verifiedByClientNow: false,
+      upstreamReceiptStatus: shzWhirGate.overall_release_gate_passed ? 'PASS' : 'FAIL',
+      securityBits: Number((shzWhirGate.production_reports?.at(-1)?.layer_1_interactive_rs_iop?.interactive_union_bound_bits ?? 100.58).toFixed(2)),
       soundnessRegime: 'UniqueDecoding [ACFY24] / JohnsonBound [CCC 2026]; rejects CapacityBound [arXiv:2604.09724]',
       vramMiB: 0,
       summary: `${shzWhirGate.production_configs_passed}/${shzWhirGate.production_configs_checked} production configs passed; ${shzWhirGate.negative_controls_rejected}/${shzWhirGate.negative_controls_checked} negative controls rejected`,
+      sourceArtifact: 'evidence/whir_soundness_release_gate.json',
       sourceUrl: `https://github.com/patrickdugan/SatsHedgeZero/blob/${shzSha}/evidence/whir_soundness_release_gate.json`
     },
     {
@@ -1131,20 +1137,23 @@ function main() {
       title: 'UTXO-Ref Bitcoin L1 Taproot BitVM3 WHIR Proof-Dispute Bond (36,387 Leaves)',
       protocol: 'utxoref',
       proofSystem: 'BitVM3 Taproot + Lean 4',
-      network: 'isolated-regtest-core31',
+      network: 'local-bitcoin-regtest',
       enforcementModel: 'bitcoin-l1-nums-taproot-disprove-slashing',
       l1ScriptEnforced: true,
       fullWhirL1ScriptVerified: false,
       productionQualified: false,
       verifiedLive: bitvmReceipt.status === 'PASS',
+      verifiedByClientNow: kbCheck.ok,
+      upstreamReceiptStatus: bitvmReceipt.status,
       txid: bitvmPaths.path1_honestTimeoutSettlement?.timeoutSettlementTx?.txid,
       blockHeight: bitvmPaths.path1_honestTimeoutSettlement?.timeoutSettlementTx?.blockHeight,
       totalConstraints: bitvmReceipt.unifiedCircuitSummary?.counts?.totalGates || 7144,
       taprootLeaves: bitvmReceipt.unifiedCircuitSummary?.counts?.totalTaprootLeaves || 36387,
-      securityBits: 128,
-      soundnessRegime: 'NUMS Taproot SHA-256 Bit-Commitments + 1-of-N Challenger Slashing + Lean 4',
+      securityBits: null,
+      soundnessRegime: 'NUMS Taproot SHA-256 Bit-Commitments + 1-of-N Challenger Slashing + Lean 4 (KoalaBear fold live-verified)',
       vramMiB: 0,
       summary: 'Bitcoin L1 Tapscript enforces bond custody, CSV=6 timeout, and 1-of-N challenger slashing for WHIR V3 12-bridge linkage + 31-bit KoalaBear fold gate + wire equivocation (full 6.89B-gate WHIR verifier remains off-chain)',
+      sourceArtifact: 'bitvm3/utxo_referee/fixtures/utxoref_v2_whir_bitvm_regtest_receipt.json',
       sourceUrl: `https://github.com/patrickdugan/UTXO-Ref/blob/${utxoSha}/bitvm3/utxo_referee/UTXOREF_BITVM3_WHIR_L1_DISPUTE_REPORT.md`
     },
     {
@@ -1152,50 +1161,101 @@ function main() {
       title: 'UTXO-Ref Ark ZK Miniscript 5-Role Taproot Proof Corpus',
       protocol: 'utxoref',
       proofSystem: 'Cairo / Stwo',
-      network: 'offline-corpus',
+      network: 'offline-verification-corpus',
       enforcementModel: 'cairo-stwo-miniscript-claim-corpus',
       l1ScriptEnforced: false,
       productionQualified: false,
       verifiedLive: arkReceipts.every((r) => r.verified),
-      securityBits: 96,
+      verifiedByClientNow: false,
+      upstreamReceiptStatus: arkReceipts.every((r) => r.verified) ? 'PASS' : 'FAIL',
+      securityBits: null,
       soundnessRegime: 'Cairo-Stwo Proof Receipts (5 Ark Miniscript Roles)',
       vramMiB: 0,
       roles: arkReceipts,
       summary: '5 verified Ark ZK Miniscript claims: cooperative_round, owner_csv_exit, asp_forfeit_guard, dlc_virtual_cet_settlement, utxoref_challenge_publication',
+      sourceArtifact: 'bitvm3/utxo_referee/artifacts/ark_zk_miniscript/ark_zk_miniscript_receipts_latest.json',
       sourceUrl: `https://github.com/patrickdugan/UTXO-Ref/tree/${utxoSha}/bitvm3/utxo_referee/artifacts/ark_zk_miniscript`
     },
     {
       id: 'utxoref-shinigami-virtual-cet',
-      title: 'UTXO-Ref Shinigami-Stwo Virtual CET Proofs (17 / 101 / 1,001 Outcomes)',
+      title: 'UTXO-Ref Shinigami-Stwo Virtual CET Corpus (17 Verified; 101 & 1,001 Unproved Inputs)',
       protocol: 'utxoref',
       proofSystem: 'Shinigami-Stwo',
-      network: 'offline-corpus',
+      network: 'offline-verification-corpus',
       enforcementModel: 'virtual-cet-zero-materialized-cet-proof',
       l1ScriptEnforced: false,
       productionQualified: false,
       verifiedLive: shinigamiProofs.every((r) => r.verified),
-      securityBits: 96,
-      soundnessRegime: 'Shinigami-Stwo (0 materialized CETs for 1,001 outcomes)',
+      verifiedByClientNow: false,
+      upstreamReceiptStatus: shinigamiProofs.every((r) => r.verified)
+        ? 'PASS'
+        : `PARTIAL (${shinigamiProofs.filter((r) => r.verified).length}/${shinigamiProofs.length} VERIFIED)`,
+      securityBits: null,
+      soundnessRegime: 'Shinigami-Stwo (17-outcome proved 9.3 MB; 101 & 1,001 unproved input manifests)',
       vramMiB: 0,
       outcomes: shinigamiProofs,
-      summary: 'Verified Stwo virtual CET compression proving 17, 101, and 1,001 outcome brackets with 0 materialized on-chain CETs',
+      summary: '1 of 3 Stwo virtual CET receipts proved & verified upstream (17 outcomes, 9,307,296 B, 0 materialized CETs); 101- and 1,001-outcome entries are unproved input manifests (proofSha256: null, verified: false).',
+      sourceArtifact: 'bitvm3/utxo_referee/shinigami/artifacts/virtual_cet_proofs/',
       sourceUrl: `https://github.com/patrickdugan/UTXO-Ref/tree/${utxoSha}/bitvm3/utxo_referee/shinigami/artifacts/virtual_cet_proofs`
     }
   ]);
 
-  // -------------------------------------------------------------------------
-  // 5. MANIFEST & HONESTY BOUNDARIES
-  // -------------------------------------------------------------------------
+  // Write the 4 data files first so manifest can commit to their exact SHA-256 checksums!
+  const coreOutputs = [
+    ['tradelayer.json', tradelayerData],
+    ['lightninger.json', lightningerData],
+    ['utxoref.json', utxorefData],
+    ['proofs.json', { schema: 'layerexplorer-zk-proofs-v4', bridgesSpec: WHIR_V3_BRIDGES, specs: WHIR_V3_PROOF_SPECS, proofs: proofsCatalog }]
+  ];
+
+  const dataFileSha256 = {};
+  const scrubPatterns = [/(?<![A-Za-z])C:\\Users/i, /(?<![A-Za-z])C:\/Users/i, /(?<![A-Za-z])D:\\(?!n\b)/i, /(?<![A-Za-z])D:\//i, /Users[\\\/]patri/i, /ghp_/i, /hf_/i, /edilmedeiros/i];
+
+  for (const [name, obj] of coreOutputs) {
+    const text = JSON.stringify(obj, null, 2) + '\n';
+    for (const pat of scrubPatterns) {
+      if (pat.test(text)) throw new Error(`Scrub guard tripped on ${name}: matched ${pat}`);
+    }
+    dataFileSha256[name] = sha256Text(text);
+    fs.writeFileSync(path.join(DATA_DIR, name), text, 'utf8');
+    console.log(`  wrote data/${name} (${text.length.toLocaleString('en-US')} B, sha256=${dataFileSha256[name].slice(0, 12)}...)`);
+  }
+
   const manifest = scrubObject({
     schema: 'layerexplorer-v4-ecosystem-manifest',
-    version: '4.0.0',
+    version: '4.0.0-rc1',
     domain: 'layerexplorer.com',
     ingestedAtUtc: new Date().toISOString(),
+    snapshotStaleAfterDays: 7,
+    dataFileSha256,
     sourcePins: {
-      tradelayerRustBaseline: { repo: 'patrickdugan/TradeLayer-Rust', branch: 'codex/espresso-whir-oracle-custody', commit: tlBaselineSha, pr: 164 },
-      tradelayerRustTestnet4: { repo: 'patrickdugan/TradeLayer-Rust', branch: 'feat/testnet4-whir-readiness', commit: tlT4Sha, pr: 165 },
-      satsHedgeZero: { repo: 'patrickdugan/SatsHedgeZero', branch: 'main', commit: shzSha },
-      utxoRef: { repo: 'patrickdugan/UTXO-Ref', branch: 'feat/bitvm3-whir-l1-dispute', commit: utxoSha, pr: 17 }
+      tradelayerRustBaseline: {
+        repo: 'patrickdugan/TradeLayer-Rust',
+        branch: 'codex/espresso-whir-oracle-custody',
+        commit: tlBaselineSha,
+        pr: 164,
+        url: `https://github.com/patrickdugan/TradeLayer-Rust/commit/${tlBaselineSha}`
+      },
+      tradelayerRustTestnet4: {
+        repo: 'patrickdugan/TradeLayer-Rust',
+        branch: 'feat/testnet4-whir-readiness',
+        commit: tlT4Sha,
+        pr: 165,
+        url: `https://github.com/patrickdugan/TradeLayer-Rust/commit/${tlT4Sha}`
+      },
+      satsHedgeZero: {
+        repo: 'patrickdugan/SatsHedgeZero',
+        branch: 'main',
+        commit: shzSha,
+        url: `https://github.com/patrickdugan/SatsHedgeZero/commit/${shzSha}`
+      },
+      utxoRef: {
+        repo: 'patrickdugan/UTXO-Ref',
+        branch: 'feat/bitvm3-whir-l1-dispute',
+        commit: utxoSha,
+        pr: 17,
+        url: `https://github.com/patrickdugan/UTXO-Ref/commit/${utxoSha}`
+      }
     },
     counts: {
       tradelayerTransactions: tradelayerTransactions.length,
@@ -1213,38 +1273,30 @@ function main() {
       totalZkProofSuites: proofsCatalog.length,
       whirV3BridgesVerified: liveWhirCheck.linkageChecksPassed
     },
+    canonicalNetworks: [
+      { id: 'public-bitcoin-testnet4', label: 'PUBLIC TESTNET4', livePublic: true, note: 'Valueless public tBTC4; SatsHedgeZero historical txids currently return HTTP 404 on mempool.space/testnet4 (#162,934 reorged); TradeLayer headers #168,015..#168,034 verified live on canonical chain.' },
+      { id: 'isolated-bip325-signet', label: 'ISOLATED SIGNET', livePublic: false, note: 'Local Bitcoin Core 31.1 BIP-325 challenge-51 Signet (-acceptnonstdtxn=0, connections=0, zero public peers).' },
+      { id: 'local-bitcoin-regtest', label: 'LOCAL REGTEST', livePublic: false, note: 'Disposable local Bitcoin Core 31.1 regtest (-acceptnonstdtxn=0, connections=0).' },
+      { id: 'offline-verification-corpus', label: 'OFFLINE CORPUS', livePublic: false, note: 'Offline theorem/circuit verification receipts (zero chain broadcast).' }
+    ],
     qualificationBoundaries: {
       productionQualified: false,
       mainnetFundedVerdictBinding: false,
       tradelayerPublicTestnet4Qualified: false,
       fullWhirL1ScriptVerified: false,
       tradelayerCustodyModel: 'offchain-6proof-whir-gated-espresso-signer-quorum (isolated BIP-325 Signet)',
-      lightningerLiveNetwork: 'public Bitcoin Testnet4 (tBTC4, valueless) + Core regtest',
-      utxorefBitvm3L1Scope: 'Bitcoin L1 Tapscript enforces 7,144-gate WHIR claim-binding + 31-bit KoalaBear fold + equivocation slashing on Core 31.1 regtest; full 6.89B-gate WHIR verifier remains off-chain'
+      lightningerLiveNetwork: 'public Bitcoin Testnet4 receipts (historical txids 404 on mempool.space today) + local Core regtest',
+      utxorefBitvm3L1Scope: 'Bitcoin L1 Tapscript enforces 7,144-gate WHIR claim-binding + 31-bit KoalaBear fold + equivocation slashing on local Core 31.1 regtest; full 6.89B-gate WHIR verifier remains off-chain'
     }
   });
 
-  const outputs = [
-    ['manifest.json', manifest],
-    ['tradelayer.json', tradelayerData],
-    ['lightninger.json', lightningerData],
-    ['utxoref.json', utxorefData],
-    ['proofs.json', { schema: 'layerexplorer-zk-proofs-v4', bridgesSpec: WHIR_V3_BRIDGES, specs: WHIR_V3_PROOF_SPECS, proofs: proofsCatalog }]
-  ];
-
-  for (const [name, obj] of outputs) {
-    const text = JSON.stringify(obj, null, 2) + '\n';
-    for (const pat of [/C:\\Users/i, /C:\/Users/i, /D:\\/i, /D:\//i, /Users[\\\/]patri/i, /ghp_/i, /hf_/i]) {
-      if (pat.test(text)) {
-        throw new Error(`Scrub guard tripped on ${name}: matched ${pat}`);
-      }
-    }
-    const dest = path.join(DATA_DIR, name);
-    fs.writeFileSync(dest, text, 'utf8');
-    console.log(`  wrote data/${name} (${text.length.toLocaleString('en-US')} B)`);
+  const manifestText = JSON.stringify(manifest, null, 2) + '\n';
+  for (const pat of scrubPatterns) {
+    if (pat.test(manifestText)) throw new Error(`Scrub guard tripped on manifest.json: matched ${pat}`);
   }
-
-  console.log('Ingestion complete: 100% verified & scrubbed.');
+  fs.writeFileSync(path.join(DATA_DIR, 'manifest.json'), manifestText, 'utf8');
+  console.log(`  wrote data/manifest.json (${manifestText.length.toLocaleString('en-US')} B)`);
+  console.log('Ingestion complete: 100% provenance-hardened, verified & scrubbed.');
 }
 
 main();

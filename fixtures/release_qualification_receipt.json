@@ -1,0 +1,204 @@
+{
+  "schema": "layerexplorer-release-qualification-receipt/v1",
+  "goalId": "LAYEREXPLORER-V4-02",
+  "version": "4.0.0-rc1",
+  "repository": "patrickdugan/layerexplorer",
+  "prNumber": 1,
+  "branch": "v4/unified-zk-explorer",
+  "startingBaselineCommit": "f888c3b1e2e16e23c3fdfed3edf91686be58b4f3",
+  "dataIngestedAtUtc": "2026-12-24T07:03:13.394Z",
+  "qualificationBoundaries": {
+    "productionQualified": false,
+    "mainnetFundedVerdictBinding": false,
+    "tradelayerPublicTestnet4Qualified": false,
+    "fullWhirL1ScriptVerified": false,
+    "deploymentExecuted": false,
+    "dnsModified": false,
+    "prMerged": false,
+    "realFundsMoved": false,
+    "networkTransactionsBroadcast": false
+  },
+  "baselineCleanCheckoutReplay": {
+    "commit": "f888c3b1e2e16e23c3fdfed3edf91686be58b4f3",
+    "npmRunCheckPassed": true,
+    "testsPassed": 9,
+    "testsTotal": 9,
+    "verifyDistPassed": true,
+    "staticBuildReproducible": true
+  },
+  "rcVerificationResults": {
+    "npmTest": { "passed": 13, "failed": 0, "total": 13 },
+    "strictUpstreamProvenanceAudit": {
+      "ok": true,
+      "passedChecks": 84,
+      "totalChecks": 84,
+      "upstreamCrossChecked": {
+        "tradelayer": true,
+        "lightninger": true,
+        "utxoref": true
+      }
+    },
+    "deterministicStaticBuild": {
+      "ok": true,
+      "fileCount": 13,
+      "totalBytes": 476107,
+      "releaseChecksumsJsonSha256": "c638962e164d0f0603a0b7975ee9bb6ebe4d0591e123a1001458dd18c8109dba",
+      "byteIdenticalAcrossCleanRuns": true,
+      "verifyDistPassed": true,
+      "externalRuntimeDependencies": 0,
+      "externalFontOrCdnRequests": 0
+    }
+  },
+  "pinnedUpstreamSources": {
+    "tradelayerRustBaseline": {
+      "repo": "patrickdugan/TradeLayer-Rust",
+      "branch": "codex/espresso-whir-oracle-custody",
+      "commit": "a67ffa7f2471af1631f0b55a19550f7553ce49d2",
+      "pr": 164
+    },
+    "tradelayerRustTestnet4": {
+      "repo": "patrickdugan/TradeLayer-Rust",
+      "branch": "feat/testnet4-whir-readiness",
+      "commit": "fc87c6b465f9019a37ffcb4caa810a4c9cb46a50",
+      "pr": 165
+    },
+    "satsHedgeZero": {
+      "repo": "patrickdugan/SatsHedgeZero",
+      "branch": "main",
+      "commit": "c6e99c5a7e58848400b8e930a44ae4b9fc8ebf92"
+    },
+    "utxoRef": {
+      "repo": "patrickdugan/UTXO-Ref",
+      "branch": "feat/bitvm3-whir-l1-dispute",
+      "commit": "58d995a037359933f808d0cfb74c16ff14936862",
+      "pr": 17
+    }
+  },
+  "provenanceDefectsFoundAndRemediated": [
+    {
+      "id": "P1",
+      "protocol": "tradelayer",
+      "finding": "Six Signet OP_RETURN milestone anchors had invented vsize=141 and feeSats=282 absent from testnet_1000block_whir_liquidation_report.json.",
+      "remediation": "Set vsize and feeSats to null where unrecorded upstream; UI displays 'vsize n/r'."
+    },
+    {
+      "id": "P2",
+      "protocol": "lightninger",
+      "finding": "SHZIDX01 anchor receipt had invented vsize=162/feeSats=250; Core 33k regtest clearing had invented feeSats=1000 and omitted confirmed blockHeight=121 / blockHash.",
+      "remediation": "Aligned verbatim to upstream receipts (null where unrecorded; blockHeight=121 and blockHash=51062e13... populated from clearing_33k_core_nova_receipt.json)."
+    },
+    {
+      "id": "P3",
+      "protocol": "lightninger",
+      "finding": "venuePlumbing contained synthesized oraclePackets (seq 1041..1043) and slotUs timestamps absent from upstream receipts.",
+      "remediation": "Removed synthetic rows, replaced with verbatim FROST quorum, HFT coalescer, and funded DLC UTXO fields, and stamped provenance='derived-from-evidence-snapshot', liveVenueConnected=false."
+    },
+    {
+      "id": "P4",
+      "protocol": "lightninger",
+      "finding": "Live read-only audit against mempool.space/testnet4 revealed all 5 historical SatsHedgeZero Testnet4 txids currently return HTTP 404, and anchor block #162,934 (0000000040e64500...) was reorged (canonical #162,934 is 00000000a04a7482...), while #162,905 matches canonical Testnet4.",
+      "remediation": "Added explicit publicChainStatus ('NOT_FOUND_ON_PUBLIC_MEMPOOL_404' / 'REORGED_ANCHOR_AND_TX_404'), publicChainAuditNote, disclosure banner, and amber/red badges in the UI."
+    },
+    {
+      "id": "P5",
+      "protocol": "tradelayer",
+      "finding": "Core 31.1 P2A/CPFP local rehearsal was labeled 'local-testnet4-policy-rehearsal', risking confusion with public Testnet4.",
+      "remediation": "Standardized all 20 transactions and 11 proof suites onto 4 canonical network IDs: public-bitcoin-testnet4, isolated-bip325-signet, local-bitcoin-regtest, offline-verification-corpus."
+    },
+    {
+      "id": "P6",
+      "protocol": "all",
+      "finding": "Proof table conflated live client-side JS verification with upstream receipt acceptance and carried estimated securityBits where receipts reported none.",
+      "remediation": "Separated verifiedByClientNow (CLIENT VERIFIED) from upstreamReceiptStatus (UPSTREAM RECEIPT) and kept numeric securityBits only where explicitly measured upstream."
+    },
+    {
+      "id": "P7",
+      "protocol": "utxoref",
+      "finding": "Shinigami-Stwo Virtual CET corpus summary implied all 3 brackets (17, 101, 1,001) were verified, whereas upstream receipts show 17-outcome verified (9,307,296 B, verifierExitCode=0) and 101/1,001 unproved input manifests (proofSha256=null, verified=false).",
+      "remediation": "Updated title, summary, soundnessRegime, and status badge to honestly report PARTIAL (1/3 VERIFIED) with per-outcome proofBytes."
+    }
+  ],
+  "browserQaStaticMode": {
+    "serverSimulation": "Pure static dist/ host with zero /api/* backend and Netlify /* -> /index.html HTTP 200 SPA fallback",
+    "desktop1280x800": {
+      "passed": true,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "failedRequests": 0,
+      "externalOriginRequestsOnLoad": 0,
+      "runtimeModePill": "STATIC CLIENT VERIFIER",
+      "freshnessBarPrefix": "STATIC SNAPSHOT MODE (no backend required)",
+      "directSpaPathRouting": ["/zk-proofs (HTTP 200)", "/does-not-exist -> explicit 404 — Route Not Found view"],
+      "liveWhir12BridgeVerify": "PASS (12/12 bridges + 3 signers)",
+      "liveWhir1BitTamper": "FAIL-CLOSED REJECTED (statement_digest mismatch)",
+      "zeroNetworkVerifyLab": "PASS (0 additional HTTP requests for both WHIR V3 12/12 and KoalaBear fold)"
+    },
+    "mobile390x844": {
+      "passed": true,
+      "routesChecked": ["#/", "#/tradelayer", "#/lightninger", "#/zk-proofs", "#/utxoref", "#/verify"],
+      "maxMeasuredWidthPx": 374.67,
+      "viewportWidthPx": 390,
+      "horizontalOverflow": false,
+      "tapTargetHeightsPx": { "navLink": 42.75, "tabBtn": 38, "btn": 38 }
+    },
+    "accessibility": {
+      "passed": true,
+      "skipLinkPresent": true,
+      "ariaCurrentPageVerifiedOnAllRoutes": true,
+      "tablistRoleAndAriaSelectedVerified": true,
+      "ariaLivePoliteRegions": ["#freshness-bar", "#toast"],
+      "keyboardSlashSearchFocusAndEscapeBlur": true,
+      "imageAltAndSearchAriaLabelVerified": true
+    },
+    "failureAndDegradedStates": {
+      "snapshot503UnavailableAndRecovery": "PASS — graceful 'Data Unavailable / Offline Error' card with 'Retry Loading Snapshot' button; full clean recovery once /data/*.json restored",
+      "liveTestnet4Http404GracefulDegradation": "PASS — clicking 'Live Check on Public Testnet4' on c9136b4e... surfaced 'LIVE TESTNET4 UNAVAILABLE OR NOT INDEXED (mempool.space returned HTTP 404)' with 0 uncaught errors",
+      "browserContextSetOfflineCaveat": "Automated webview_browser harness does not expose Playwright context.setOffline(true); window 'offline'/'online' listeners and navigator.onLine checks are implemented in web/app.js and zero-network SPA navigation + client verifiers were verified with 0 network requests."
+    },
+    "screenshots": [
+      "docs/qa-screenshots/01-desktop-lightninger-testnet4-audit.png",
+      "docs/qa-screenshots/02-mobile-390x844-overview.png",
+      "docs/qa-screenshots/03-desktop-static-verify-lab-zero-net.png"
+    ]
+  },
+  "readOnlyPublicDomainAudit": {
+    "domain": "layerexplorer.com",
+    "probedReadOnly": true,
+    "dnsModified": false,
+    "authoritativeNameservers": ["ns1.onlydomains.com", "ns2.onlydomains.com", "ns3.onlydomains.com"],
+    "dnsRecords": {
+      "A_apex": { "ip": "172.81.181.19", "ttlSeconds": 86400 },
+      "A_www": { "ip": "172.81.181.19", "ttlSeconds": 86400 },
+      "AAAA": [],
+      "CNAME": [],
+      "CAA": []
+    },
+    "httpProbe": {
+      "apex": { "status": 200, "server": "nginx/1.24.0 (Ubuntu)", "title": "Welcome to nginx!" },
+      "www": { "status": 200, "server": "nginx/1.24.0 (Ubuntu)", "title": "Welcome to nginx!" }
+    },
+    "httpsProbe": {
+      "apex": { "ok": false, "error": "CERTIFICATE_VERIFY_FAILED: Hostname mismatch" },
+      "www": { "ok": false, "error": "CERTIFICATE_VERIFY_FAILED: Hostname mismatch" },
+      "presentedCert": {
+        "subjectCn": "api.layerwallet.com",
+        "san": ["api.layerwallet.com", "testnet-api.layerwallet.com"],
+        "issuer": "Let's Encrypt (CN=YE1)",
+        "notBeforeUtc": "2026-10-12T16:44:17Z",
+        "notAfterUtc": "2027-01-10T16:44:16Z",
+        "certSha256Prefix": "ac0831a4a32146d910bdd23a"
+      }
+    },
+    "legacyNetlifyProbe": {
+      "url": "https://layerexplorer.netlify.app/",
+      "status": 404
+    }
+  },
+  "remainingBlockers": [
+    "HOSTING-TLS-01: layerexplorer.com and www.layerexplorer.com point to 172.81.181.19 (TTL 86400s), serving Ubuntu default 'Welcome to nginx!' on HTTP and a mismatched TLS certificate (CN=api.layerwallet.com) on HTTPS; legacy layerexplorer.netlify.app returns HTTP 404. Provisioning a valid TLS certificate + vHost (or Netlify DNS cutover after lowering TTL to 300s) is required before public launch.",
+    "DATA-REFRESH-01: Static snapshot JSON datasets under data/ are refreshed manually via scripts/ingest_ecosystem.mjs against pinned local checkouts; there is no scheduled CI refresh job or connected live shz-hftd / TradeLayer daemon feed.",
+    "SHZ-TESTNET4-01: Historical SatsHedgeZero Testnet4 txids currently return HTTP 404 on mempool.space/testnet4 and anchor #162,934 was reorged; fresh confirmed public Testnet4 clearing txids are needed if live public-chain settlement evidence is desired.",
+    "TL-TESTNET4-01: TradeLayer-Rust remains unqualified for public Bitcoin Testnet4 (GAP-T4-01..08 open on PR #165) and uses off-chain WHIR-gated Espresso signer quorum custody on isolated BIP-325 Signet rather than Bitcoin-enforced full WHIR L1 verification.",
+    "UTXOREF-SHINIGAMI-01: 2 of 3 Shinigami Virtual CET receipts (101 and 1,001 outcomes) in UTXO-Ref are unproved input manifests (verified=false); full 6.89B-gate WHIR verifier remains off-chain (7,144-gate claim-binding + KoalaBear fold verified on local regtest only)."
+  ]
+}

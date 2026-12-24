@@ -1,0 +1,3498 @@
+{
+  "sourceCommit": "a67ffa7f2471af1631f0b55a19550f7553ce49d2",
+  "testnet4ReadinessCommit": "fc87c6b465f9019a37ffcb4caa810a4c9cb46a50",
+  "transactions": [
+    {
+      "txid": "0eee552524b010d7757f5f60538aae3036168a9f9ed7c25a27bfa395e2ea3d40",
+      "wtxid": "4ad4ca89ba47a673d3b83cc777f35f334f1473fd9206db53f730f3cbfd2a6b24",
+      "protocol": "tradelayer",
+      "kind": "WHIR V3 Clearing Settlement Withdrawal",
+      "txTypeCode": 36,
+      "network": "isolated-bip325-signet",
+      "blockHeight": 1356,
+      "blockHash": "000002b92b81ef61f9df5bfe9a43492b29ee21145aacad344e657754e451c6d4",
+      "vsize": 1363,
+      "feeSats": 2500,
+      "amountSats": 595000,
+      "residualSats": 402500,
+      "standardRelay": true,
+      "mempoolAccepted": true,
+      "miningMethod": "mempool_generatetoaddress",
+      "custodyModel": "offchain-6proof-whir-gated-espresso-signer-quorum",
+      "proofIds": [
+        "tl-whir-v3-1k-suite"
+      ],
+      "summary": "Winner Alice swept 595,000 sats + 0-sat push-only OP_RETURN marker + 402,500 sat residual PQSB vault (verified by 6 CPU WHIR proofs & 3 signers)",
+      "outputs": [
+        {
+          "index": 0,
+          "label": "Winner Payout (P2WPKH)",
+          "sats": 595000
+        },
+        {
+          "index": 1,
+          "label": "0-sat OP_RETURN PUSH32 <redemption_event_v2>",
+          "sats": 0
+        },
+        {
+          "index": 2,
+          "label": "Residual PQSB SegWit Vault (P2WSH)",
+          "sats": 402500
+        }
+      ],
+      "sourceRef": "TradeLayer-Rust@a67ffa7f24",
+      "sourceArtifact": "fixtures/testnet_1000block_whir_liquidation_report.json"
+    },
+    {
+      "txid": "27758742b0993a8d8bd5b30305db4d70b163a0820b3a7be39da2d207cc4b58be",
+      "protocol": "tradelayer",
+      "kind": "1,000-Block Milestone Anchor (oracle_start)",
+      "txTypeCode": null,
+      "network": "isolated-bip325-signet",
+      "blockHeight": 111,
+      "blockHash": "00000017a34b45e94ac4a5eace4c8bb920788aa01c3a00cb3391699ab5d5dfcf",
+      "vsize": null,
+      "feeSats": null,
+      "amountSats": 0,
+      "standardRelay": true,
+      "mempoolAccepted": true,
+      "miningMethod": "mempool_generatetoaddress",
+      "custodyModel": "onchain-opreturn-commitment",
+      "proofIds": [
+        "tl-whir-v3-1k-suite"
+      ],
+      "commitmentSha256": "59978cc479b4bb480210909896a82a9d59f22859fd46be8409ffabf67f4bd7e8",
+      "oracleStep": 1,
+      "summary": "OP_RETURN commitment at oracle block #1/1000 -> isolated Signet PoW block #111",
+      "sourceRef": "TradeLayer-Rust@a67ffa7f24",
+      "sourceArtifact": "fixtures/testnet_1000block_whir_liquidation_report.json"
+    },
+    {
+      "txid": "9012951e0bb29cc35c2f9c52e128db8dbed70a02c527b7d930fa43e6da2fb13a",
+      "protocol": "tradelayer",
+      "kind": "1,000-Block Milestone Anchor (cohort_10_complete)",
+      "txTypeCode": null,
+      "network": "isolated-bip325-signet",
+      "blockHeight": 135,
+      "blockHash": "0000012f70497ddbd8fcc4c82771df9432a8554f8b0f2c97de98ec992f774054",
+      "vsize": null,
+      "feeSats": null,
+      "amountSats": 0,
+      "standardRelay": true,
+      "mempoolAccepted": true,
+      "miningMethod": "mempool_generatetoaddress",
+      "custodyModel": "onchain-opreturn-commitment",
+      "proofIds": [
+        "tl-whir-v3-1k-suite"
+      ],
+      "commitmentSha256": "f2081a2402b721190d7da58ec053ffa1ea0312394efe12a1f2a8dcd31dfbacf7",
+      "oracleStep": 25,
+      "summary": "OP_RETURN commitment at oracle block #25/1000 -> isolated Signet PoW block #135",
+      "sourceRef": "TradeLayer-Rust@a67ffa7f24",
+      "sourceArtifact": "fixtures/testnet_1000block_whir_liquidation_report.json"
+    },
+    {
+      "txid": "1d4a5b09b2f10437fb88237c7b45127942608571414f22439135874327096859",
+      "protocol": "tradelayer",
+      "kind": "1,000-Block Milestone Anchor (liquidation_event)",
+      "txTypeCode": null,
+      "network": "isolated-bip325-signet",
+      "blockHeight": 600,
+      "blockHash": "000002d60dadc42139adfe2602856351694eef1c19c77653c6f4bbe8e52b64ee",
+      "vsize": null,
+      "feeSats": null,
+      "amountSats": 0,
+      "standardRelay": true,
+      "mempoolAccepted": true,
+      "miningMethod": "mempool_generatetoaddress",
+      "custodyModel": "onchain-opreturn-commitment",
+      "proofIds": [
+        "tl-whir-v3-1k-suite"
+      ],
+      "commitmentSha256": "80c5439f28f025d6a08d0fa097bbed8c66a6776e354e288c1d2eb7588be5d00b",
+      "oracleStep": 490,
+      "summary": "OP_RETURN commitment at oracle block #490/1000 -> isolated Signet PoW block #600",
+      "sourceRef": "TradeLayer-Rust@a67ffa7f24",
+      "sourceArtifact": "fixtures/testnet_1000block_whir_liquidation_report.json"
+    },
+    {
+      "txid": "5c377e116f3817280a62ba607158ac35e502ce052bbb9ec7fb56938b1e3fa6bd",
+      "protocol": "tradelayer",
+      "kind": "1,000-Block Milestone Anchor (midpoint_tlec_500)",
+      "txTypeCode": null,
+      "network": "isolated-bip325-signet",
+      "blockHeight": 610,
+      "blockHash": "00000356b2b652cafa57fc994e87afe3df6fe8f4bdd470138ec5d83a54244b5c",
+      "vsize": null,
+      "feeSats": null,
+      "amountSats": 0,
+      "standardRelay": true,
+      "mempoolAccepted": true,
+      "miningMethod": "mempool_generatetoaddress",
+      "custodyModel": "onchain-opreturn-commitment",
+      "proofIds": [
+        "tl-whir-v3-1k-suite"
+      ],
+      "commitmentSha256": "fd5175500ba497913bf688fedf99d31819633c5947981d04b03a145716b71053",
+      "oracleStep": 500,
+      "summary": "OP_RETURN commitment at oracle block #500/1000 -> isolated Signet PoW block #610",
+      "sourceRef": "TradeLayer-Rust@a67ffa7f24",
+      "sourceArtifact": "fixtures/testnet_1000block_whir_liquidation_report.json"
+    },
+    {
+      "txid": "7ca3a00e141551fb8ab3e380942c4fd10ef7b2b59a9734811d90e408d70b1b4b",
+      "protocol": "tradelayer",
+      "kind": "1,000-Block Milestone Anchor (cohort_100_complete)",
+      "txTypeCode": null,
+      "network": "isolated-bip325-signet",
+      "blockHeight": 1010,
+      "blockHash": "000000934c31055ec36acb9e22d68e15bbc2fe304321a3e4c6a65a7f00ecae3d",
+      "vsize": null,
+      "feeSats": null,
+      "amountSats": 0,
+      "standardRelay": true,
+      "mempoolAccepted": true,
+      "miningMethod": "mempool_generatetoaddress",
+      "custodyModel": "onchain-opreturn-commitment",
+      "proofIds": [
+        "tl-whir-v3-1k-suite"
+      ],
+      "commitmentSha256": "13d9eefc2b8b02cc88d0694968253354ff530957dd73a52633601712d83edf8c",
+      "oracleStep": 900,
+      "summary": "OP_RETURN commitment at oracle block #900/1000 -> isolated Signet PoW block #1010",
+      "sourceRef": "TradeLayer-Rust@a67ffa7f24",
+      "sourceArtifact": "fixtures/testnet_1000block_whir_liquidation_report.json"
+    },
+    {
+      "txid": "21e6721fa8965e2b519d91d0a88922f46a69269ef0ad9e9581d1b91674b9180d",
+      "protocol": "tradelayer",
+      "kind": "1,000-Block Milestone Anchor (oracle_end_1000)",
+      "txTypeCode": null,
+      "network": "isolated-bip325-signet",
+      "blockHeight": 1110,
+      "blockHash": "0000011fd737a5962ec1e2985964363075c894cafa054fc1deae7b08760fb7d0",
+      "vsize": null,
+      "feeSats": null,
+      "amountSats": 0,
+      "standardRelay": true,
+      "mempoolAccepted": true,
+      "miningMethod": "mempool_generatetoaddress",
+      "custodyModel": "onchain-opreturn-commitment",
+      "proofIds": [
+        "tl-whir-v3-1k-suite"
+      ],
+      "commitmentSha256": "f701016fce8e3d09762eb99c5db85f4957a6c04f7d2f4ec29efdb040a0ce1947",
+      "oracleStep": 1000,
+      "summary": "OP_RETURN commitment at oracle block #1000/1000 -> isolated Signet PoW block #1110",
+      "sourceRef": "TradeLayer-Rust@a67ffa7f24",
+      "sourceArtifact": "fixtures/testnet_1000block_whir_liquidation_report.json"
+    },
+    {
+      "txid": "df195b35cd97b387978b282b76eb1a9faac1f49df58fc1bee52eae6d13e26e26",
+      "wtxid": "607921cc6713c6a149023588f09e940a44bb199639bc80df9698fd344a7820f8",
+      "protocol": "tradelayer",
+      "kind": "WHIR V3 Multi-Depositor Clearing Sweep",
+      "txTypeCode": 36,
+      "network": "isolated-bip325-signet",
+      "blockHeight": 121,
+      "blockHash": "0000001bc71d09afa925434b43c8d5edc83932256322f2b94be5db2ab74d8a60",
+      "vsize": 1363,
+      "feeSats": 2500,
+      "amountSats": 595000,
+      "residualSats": 402500,
+      "standardRelay": true,
+      "mempoolAccepted": true,
+      "miningMethod": "mempool_generatetoaddress",
+      "custodyModel": "offchain-6proof-whir-gated-espresso-signer-quorum",
+      "proofIds": [
+        "tl-whir-v3-clearing-suite"
+      ],
+      "summary": "3-depositor perp clearing PnL sweep (Alice +195k, Carol +95k, Bob -310k, fee sink 20k) via standard mempool on isolated Signet",
+      "sourceRef": "TradeLayer-Rust@a67ffa7f24",
+      "sourceArtifact": "fixtures/testnet_clearing_v3_report.json"
+    },
+    {
+      "txid": "ce32c30e952c8dc5651ae039dd14b8c009af188ef8a83ef7ac89e9f6bfd45835",
+      "wtxid": "17f985416e6e2d21dc3ae15783f701b89349673fcdb2fcbbbf72b38414fcc90c",
+      "protocol": "tradelayer",
+      "kind": "WHIR V2 General Block Partial Redemption",
+      "txTypeCode": 2,
+      "network": "isolated-bip325-signet",
+      "blockHeight": 121,
+      "blockHash": "0000002934760db99a0648a357c39c8a9c8268ba5a6608c49986d81bac5d3d05",
+      "vsize": 1364,
+      "feeSats": 2500,
+      "amountSats": 400000,
+      "residualSats": 597499,
+      "standardRelay": false,
+      "mempoolAccepted": false,
+      "miningMethod": "generateblock_nonstandard_marker",
+      "custodyModel": "offchain-6proof-whir-gated-espresso-signer-quorum",
+      "proofIds": [
+        "tl-whir-v2-general-suite"
+      ],
+      "summary": "4-tx isolated Signet checkpoint ([coinbase, BTC spend, tlS2 300k, tlR2 400k]) with 590k residual supply backed by 597,499 sat PQSB vault",
+      "sourceRef": "TradeLayer-Rust@a67ffa7f24",
+      "sourceArtifact": "fixtures/private_signet_general_v2_report.json"
+    },
+    {
+      "txid": "e93cf133928e0e374e38d9109dcfd0794e7704f04e5b4cb9ecba60c9ee252932",
+      "wtxid": "1c67e5670ffd80bf313de981a7f56ec761faac3ea7949154e1347cd29bd8af73",
+      "protocol": "tradelayer",
+      "kind": "WHIR V1 Singleton Vault Redemption",
+      "txTypeCode": 2,
+      "network": "isolated-bip325-signet",
+      "blockHeight": 119,
+      "blockHash": "00000357471cfc95336e0b60278d8712d67153be255ed2f6b62b0aa713903fc1",
+      "vsize": 1364,
+      "feeSats": 2500,
+      "amountSats": 990000,
+      "residualSats": 7499,
+      "standardRelay": false,
+      "mempoolAccepted": false,
+      "miningMethod": "generateblock_nonstandard_marker",
+      "custodyModel": "offchain-2proof-whir-gated-espresso-signer-quorum",
+      "proofIds": [
+        "tl-whir-v1-redemption"
+      ],
+      "summary": "Full 990,000 sat singleton deposit redemption (1,391,429-constraint tl/private-signet-redemption/v1) on isolated Signet",
+      "sourceRef": "TradeLayer-Rust@a67ffa7f24",
+      "sourceArtifact": "fixtures/private_signet_whir_redemption.json"
+    },
+    {
+      "txid": "6a3351ed3f7a60123f1c3cc29032ddbf0c5e3954c6467c34459926d2aca8b9ed",
+      "protocol": "tradelayer",
+      "kind": "4-Output PQSB+P2A Withdrawal (CPFP Parent — Local Regtest Rehearsal)",
+      "txTypeCode": 36,
+      "network": "local-bitcoin-regtest",
+      "blockHeight": 118,
+      "blockHash": "063d1411e70f04f3f6d7b9ee8ca855564ff6afc5b7cca13885c96d6e6f9d3487",
+      "vsize": 1376,
+      "feeSats": 2500,
+      "amountSats": 595000,
+      "standardRelay": true,
+      "mempoolAccepted": true,
+      "miningMethod": "submitpackage_cpfp_rescue",
+      "custodyModel": "pqsb-ots-plus-keyless-p2a-cpfp",
+      "proofIds": [
+        "tl-whir-v3-1k-suite"
+      ],
+      "summary": "Local Core 31.1 regtest rehearsal under 10 sat/vB spike; rescued via 151 vB zero-key P2A CPFP child (4c28014190b6...) at 12.0707 sat/vB",
+      "relatedChildTxid": "4c28014190b617759464ff9bcf254287a414de66858961fccf2c2e1b29e941e7",
+      "sourceRef": "TradeLayer-Rust@fc87c6b465",
+      "sourceArtifact": "fixtures/testnet4_readiness_report.json"
+    },
+    {
+      "txid": "4c28014190b617759464ff9bcf254287a414de66858961fccf2c2e1b29e941e7",
+      "protocol": "tradelayer",
+      "kind": "Keyless P2A CPFP Fee-Bump Child (0-witness — Local Regtest Rehearsal)",
+      "txTypeCode": null,
+      "network": "local-bitcoin-regtest",
+      "blockHeight": 118,
+      "blockHash": "063d1411e70f04f3f6d7b9ee8ca855564ff6afc5b7cca13885c96d6e6f9d3487",
+      "vsize": 151,
+      "feeSats": 15932,
+      "amountSats": 240,
+      "standardRelay": true,
+      "mempoolAccepted": true,
+      "miningMethod": "submitpackage_cpfp_rescue",
+      "custodyModel": "keyless-p2a-51024e73",
+      "proofIds": [
+        "tl-whir-v3-1k-suite"
+      ],
+      "summary": "Local Core 31.1 regtest zero-key CPFP rescue child spending 240-sat P2A (51024e73), lifting combined 1527 vB package to 12.0707 sat/vB",
+      "relatedParentTxid": "6a3351ed3f7a60123f1c3cc29032ddbf0c5e3954c6467c34459926d2aca8b9ed",
+      "sourceRef": "TradeLayer-Rust@fc87c6b465",
+      "sourceArtifact": "fixtures/testnet4_readiness_report.json"
+    }
+  ],
+  "txTypeCatalog": [
+    {
+      "type": 0,
+      "sourceRoute": "0 / base36 0 / Logic.activateTradeLayer",
+      "sourceHandler": "activateTradeLayer",
+      "sourceValidator": "validateActivateTradeLayer",
+      "fidelity": "Partial; differs",
+      "mapperSupported": true,
+      "sourceRouted": true,
+      "fullReferenceParity": false,
+      "transitionProofComplete": false,
+      "sourceEffects": "Loops requested types, awaits Activation.activate, writes activation block/codeHash and consensus activation metadata. Activating target0 invokes source vesting initializer.",
+      "proofCoverage": "TLSW4 conditionally reexecutes selected V9-V11 command/Main slices including this routed kind. TLSW5 adds archive-backed selected slices, tested beyond 4,096 commands. Both bind expected context, history, commands, receipts and endpoints. Full archived per-type coverage, complete-block proofs and authenticated inputs remain open."
+    },
+    {
+      "type": 1,
+      "sourceRoute": "1 / base36 1 / Logic.tokenIssue",
+      "sourceHandler": "tokenIssue",
+      "sourceValidator": "validateTokenIssue",
+      "fidelity": "Partial; source graph",
+      "mapperSupported": false,
+      "sourceRouted": true,
+      "fullReferenceParity": false,
+      "transitionProofComplete": false,
+      "sourceEffects": "Creates property metadata with source Fixed/Managed/NFT/Procedural class, allocated ID, ticker, issuer, backup and clearlist; then credits initial supply through Tally.",
+      "proofCoverage": "TLSW4 conditionally reexecutes selected V9-V11 command/Main slices including this routed kind. TLSW5 adds archive-backed selected slices, tested beyond 4,096 commands. Both bind expected context, history, commands, receipts and endpoints. Full archived per-type coverage, complete-block proofs and authenticated inputs remain open."
+    },
+    {
+      "type": 2,
+      "sourceRoute": "2 / base36 2 / Logic.sendToken",
+      "sourceHandler": "sendToken",
+      "sourceValidator": "validateSend",
+      "fidelity": "Partial; differs",
+      "mapperSupported": true,
+      "sourceRouted": true,
+      "fullReferenceParity": false,
+      "transitionProofComplete": false,
+      "sourceEffects": "Scalar ordinary sends debit/credit Tally; coupon2/3 sends also move whole-token-rounded vesting markers. Multi-send iterates recipients; sendAll attempts all balances.",
+      "proofCoverage": "TLSW4 conditionally reexecutes selected V9-V11 command/Main slices including this routed kind. TLSW5 adds archive-backed selected slices, tested beyond 4,096 commands. Both bind expected context, history, commands, receipts and endpoints. Full archived per-type coverage, complete-block proofs and authenticated inputs remain open."
+    },
+    {
+      "type": 3,
+      "sourceRoute": "3 / base36 3 / Logic.tradeTokenForUTXO",
+      "sourceHandler": "tradeTokenForUTXO",
+      "sourceValidator": "validateTradeTokenForUTXO",
+      "fidelity": "Unmapped source path",
+      "mapperSupported": false,
+      "sourceRouted": true,
+      "fullReferenceParity": false,
+      "transitionProofComplete": false,
+      "sourceEffects": "Reads actual channel column, debits channel custody, credits delivery or another channel, charges fees, saves volume/trade history and queues eligible rewards.",
+      "proofCoverage": "TLSW4 conditionally reexecutes selected V9-V11 command/Main slices including this routed kind. TLSW5 adds archive-backed selected slices, tested beyond 4,096 commands. Both bind expected context, history, commands, receipts and endpoints. Full archived per-type coverage, complete-block proofs and authenticated inputs remain open."
+    },
+    {
+      "type": 4,
+      "sourceRoute": "4 / base36 4 / Logic.commitToken",
+      "sourceHandler": "commitToken",
+      "sourceValidator": "validateCommit",
+      "fidelity": "Unmapped source path",
+      "mapperSupported": false,
+      "sourceRouted": true,
+      "fullReferenceParity": false,
+      "transitionProofComplete": false,
+      "sourceEffects": "Sequentially debits sender available, credits channel tally, then records participant/column/pay/list metadata in Channels.",
+      "proofCoverage": "TLSW4 conditionally reexecutes selected V9-V11 command/Main slices including this routed kind. TLSW5 adds archive-backed selected slices, tested beyond 4,096 commands. Both bind expected context, history, commands, receipts and endpoints. Full archived per-type coverage, complete-block proofs and authenticated inputs remain open."
+    },
+    {
+      "type": 5,
+      "sourceRoute": "5 / base36 5 / Logic.onChainTokenToToken",
+      "sourceHandler": "onChainTokenToToken",
+      "sourceValidator": "validateOnChainTokenForToken",
+      "fidelity": "Partial; differs",
+      "mapperSupported": true,
+      "sourceRouted": true,
+      "fullReferenceParity": false,
+      "transitionProofComplete": false,
+      "sourceEffects": "Fetches confirmation height, normalizes stop+post, then queues token order; matching/reserves/fees occur in main end-of-block processing.",
+      "proofCoverage": "TLSW4 conditionally reexecutes selected V9-V11 command/Main slices including this routed kind. TLSW5 adds archive-backed selected slices, tested beyond 4,096 commands. Both bind expected context, history, commands, receipts and endpoints. Full archived per-type coverage, complete-block proofs and authenticated inputs remain open."
+    },
+    {
+      "type": 6,
+      "sourceRoute": "6 / base36 6 / Logic.cancelOrder",
+      "sourceHandler": "cancelOrder",
+      "sourceValidator": "validateCancelOrder",
+      "fidelity": "Partial; differs",
+      "mapperSupported": true,
+      "sourceRouted": true,
+      "fullReferenceParity": false,
+      "transitionProofComplete": false,
+      "sourceEffects": "Selects contract or token book; can cancel all, by txid or source price/side, save the resulting book and return cancellation details.",
+      "proofCoverage": "TLSW4 conditionally reexecutes selected V9-V11 command/Main slices including this routed kind. TLSW5 adds archive-backed selected slices, tested beyond 4,096 commands. Both bind expected context, history, commands, receipts and endpoints. Full archived per-type coverage, complete-block proofs and authenticated inputs remain open."
+    },
+    {
+      "type": 7,
+      "sourceRoute": "7 / base36 7 / Logic.createClearList",
+      "sourceHandler": "createClearList",
+      "sourceValidator": "validateCreateWhitelist",
+      "fidelity": "Partial; differs",
+      "mapperSupported": true,
+      "sourceRouted": true,
+      "fullReferenceParity": false,
+      "transitionProofComplete": false,
+      "sourceEffects": "Calls ClearList.createClearlist with admin/name/url/description/backup, then returns a new-ID message.",
+      "proofCoverage": "TLSW4 conditionally reexecutes selected V9-V11 command/Main slices including this routed kind. TLSW5 adds archive-backed selected slices, tested beyond 4,096 commands. Both bind expected context, history, commands, receipts and endpoints. Full archived per-type coverage, complete-block proofs and authenticated inputs remain open."
+    },
+    {
+      "type": 8,
+      "sourceRoute": "8 / base36 8 / Logic.updateAdmin",
+      "sourceHandler": "updateAdmin",
+      "sourceValidator": "validateUpdateAdmin",
+      "fidelity": "Partial; differs",
+      "mapperSupported": true,
+      "sourceRouted": true,
+      "fullReferenceParity": false,
+      "transitionProofComplete": false,
+      "sourceEffects": "Branches whitelist, token or oracle to update admin/backup metadata.",
+      "proofCoverage": "TLSW4 conditionally reexecutes selected V9-V11 command/Main slices including this routed kind. TLSW5 adds archive-backed selected slices, tested beyond 4,096 commands. Both bind expected context, history, commands, receipts and endpoints. Full archived per-type coverage, complete-block proofs and authenticated inputs remain open."
+    },
+    {
+      "type": 9,
+      "sourceRoute": "9 / base36 9 / Logic.issueOrRevokeAttestation",
+      "sourceHandler": "issueOrRevokeAttestation",
+      "sourceValidator": "validateIssueOrRevokeAttestation",
+      "fidelity": "Partial; differs",
+      "mapperSupported": true,
+      "sourceRouted": true,
+      "fullReferenceParity": false,
+      "transitionProofComplete": false,
+      "sourceEffects": "For list0 BANLIST normalizes country codes and sets banlist; otherwise adds/revokes attestation and optionally stores a Merkle root for xpub batches.",
+      "proofCoverage": "TLSW4 conditionally reexecutes selected V9-V11 command/Main slices including this routed kind. TLSW5 adds archive-backed selected slices, tested beyond 4,096 commands. Both bind expected context, history, commands, receipts and endpoints. Full archived per-type coverage, complete-block proofs and authenticated inputs remain open."
+    },
+    {
+      "type": 10,
+      "sourceRoute": "10 / base36 a / Logic.AMMPool",
+      "sourceHandler": "AMMPool",
+      "sourceValidator": "validateAMMPool",
+      "fidelity": "Partial; source graph",
+      "mapperSupported": false,
+      "sourceRouted": true,
+      "fullReferenceParity": false,
+      "transitionProofComplete": false,
+      "sourceEffects": "Obtains contract or property AMM, adds/redeems capital and for contract pools persists position/LP/quote metadata into contract list.",
+      "proofCoverage": "TLSW4 conditionally reexecutes selected V9-V11 command/Main slices including this routed kind. TLSW5 adds archive-backed selected slices, tested beyond 4,096 commands. Both bind expected context, history, commands, receipts and endpoints. Full archived per-type coverage, complete-block proofs and authenticated inputs remain open."
+    },
+    {
+      "type": 11,
+      "sourceRoute": "11 / base36 b / Logic.grantManagedToken",
+      "sourceHandler": "grantManagedToken",
+      "sourceValidator": "validateGrantManagedToken",
+      "fidelity": "Partial; differs",
+      "mapperSupported": true,
+      "sourceRouted": true,
+      "fullReferenceParity": false,
+      "transitionProofComplete": false,
+      "sourceEffects": "Checks managed admin; procedural type7 additionally requires issuance DLC context; invokes property grant for destination.",
+      "proofCoverage": "TLSW4 conditionally reexecutes selected V9-V11 command/Main slices including this routed kind. TLSW5 adds archive-backed selected slices, tested beyond 4,096 commands. Both bind expected context, history, commands, receipts and endpoints. Full archived per-type coverage, complete-block proofs and authenticated inputs remain open."
+    },
+    {
+      "type": 12,
+      "sourceRoute": "12 / base36 c / Logic.redeemManagedToken",
+      "sourceHandler": "redeemManagedToken",
+      "sourceValidator": "validateRedeemManagedToken",
+      "fidelity": "Partial; differs",
+      "mapperSupported": true,
+      "sourceRouted": true,
+      "fullReferenceParity": false,
+      "transitionProofComplete": false,
+      "sourceEffects": "Allows managed administrator or procedural branch, checks redemption context for procedural tokens, then calls property redemption.",
+      "proofCoverage": "TLSW4 conditionally reexecutes selected V9-V11 command/Main slices including this routed kind. TLSW5 adds archive-backed selected slices, tested beyond 4,096 commands. Both bind expected context, history, commands, receipts and endpoints. Full archived per-type coverage, complete-block proofs and authenticated inputs remain open."
+    },
+    {
+      "type": 13,
+      "sourceRoute": "13 / base36 d / Logic.createOracle",
+      "sourceHandler": "createOracle",
+      "sourceValidator": "validateCreateOracle",
+      "fidelity": "Partial; differs",
+      "mapperSupported": true,
+      "sourceRouted": true,
+      "fullReferenceParity": false,
+      "transitionProofComplete": false,
+      "sourceEffects": "Creates OracleList entry from admin/ticker/url/backup/clearlists/lag and returns allocated oracle ID.",
+      "proofCoverage": "TLSW4 conditionally reexecutes selected V9-V11 command/Main slices including this routed kind. TLSW5 adds archive-backed selected slices, tested beyond 4,096 commands. Both bind expected context, history, commands, receipts and endpoints. Full archived per-type coverage, complete-block proofs and authenticated inputs remain open."
+    },
+    {
+      "type": 14,
+      "sourceRoute": "14 / base36 e / Logic.publishOracleData",
+      "sourceHandler": "publishOracleData",
+      "sourceValidator": "validatePublishOracleData",
+      "fidelity": "Partial; differs",
+      "mapperSupported": true,
+      "sourceRouted": true,
+      "fullReferenceParity": false,
+      "transitionProofComplete": false,
+      "sourceEffects": "Forwards oracle ID, price/OHLC and block to OracleList.publishData; metadata/data rows drive later funding and marks.",
+      "proofCoverage": "TLSW4 conditionally reexecutes selected V9-V11 command/Main slices including this routed kind. TLSW5 adds archive-backed selected slices, tested beyond 4,096 commands. Both bind expected context, history, commands, receipts and endpoints. Full archived per-type coverage, complete-block proofs and authenticated inputs remain open."
+    },
+    {
+      "type": 15,
+      "sourceRoute": "15 / base36 f / Logic.closeOracle",
+      "sourceHandler": "closeOracle",
+      "sourceValidator": "validatePublishOracleData",
+      "fidelity": "Partial; source graph",
+      "mapperSupported": false,
+      "sourceRouted": true,
+      "fullReferenceParity": false,
+      "transitionProofComplete": false,
+      "sourceEffects": "Direct logic closes oracle through OracleList; source OracleList closure also asks insurance liquidation/payout.",
+      "proofCoverage": "TLSW4 conditionally reexecutes selected V9-V11 command/Main slices including this routed kind. TLSW5 adds archive-backed selected slices, tested beyond 4,096 commands. Both bind expected context, history, commands, receipts and endpoints. Full archived per-type coverage, complete-block proofs and authenticated inputs remain open."
+    },
+    {
+      "type": 16,
+      "sourceRoute": "16 / base36 g / Logic.createContractSeries",
+      "sourceHandler": "createContractSeries",
+      "sourceValidator": "validateCreateContractSeries",
+      "fidelity": "Literal source execution in documented V3 domain",
+      "mapperSupported": true,
+      "sourceRouted": true,
+      "fullReferenceParity": false,
+      "transitionProofComplete": false,
+      "sourceEffects": "Builds full source parameters and calls ContractRegistry.createContractSeries, allocating definition/series plus source contract metadata.",
+      "proofCoverage": "TLSW4 conditionally reexecutes selected V9-V11 command/Main slices including this routed kind. TLSW5 adds archive-backed selected slices, tested beyond 4,096 commands. Both bind expected context, history, commands, receipts and endpoints. Full archived per-type coverage, complete-block proofs and authenticated inputs remain open."
+    },
+    {
+      "type": 17,
+      "sourceRoute": "17 / base36 h / Logic.exerciseDerivative [last duplicate definition]",
+      "sourceHandler": "exerciseDerivative",
+      "sourceValidator": "validateExerciseDerivative",
+      "fidelity": "Literal source execution in documented V4 domain",
+      "mapperSupported": false,
+      "sourceRouted": true,
+      "fullReferenceParity": false,
+      "transitionProofComplete": false,
+      "sourceEffects": "Active final method expects (sender,txParams,block), chooses derivative delivery versus option exercise and attempts balance/position removal helpers.",
+      "proofCoverage": "TLSW4 conditionally reexecutes selected V9-V11 command/Main slices including this routed kind. TLSW5 adds archive-backed selected slices, tested beyond 4,096 commands. Both bind expected context, history, commands, receipts and endpoints. Full archived per-type coverage, complete-block proofs and authenticated inputs remain open."
+    },
+    {
+      "type": 18,
+      "sourceRoute": "decodeTradeContractOnchain  ->  validateTradeContractOnchain  ->  Logic.tradeContractOnchain.",
+      "sourceHandler": "tradeContractOnchain",
+      "sourceValidator": null,
+      "fidelity": "Partial; differs",
+      "mapperSupported": false,
+      "sourceRouted": true,
+      "fullReferenceParity": false,
+      "transitionProofComplete": false,
+      "sourceEffects": "Queues an on-chain contract order in Orderbook; immediate matching is deferred.",
+      "proofCoverage": "TLSW4 conditionally reexecutes selected V9-V11 command/Main slices including this routed kind. TLSW5 adds archive-backed selected slices, tested beyond 4,096 commands. Both bind expected context, history, commands, receipts and endpoints. Full archived per-type coverage, complete-block proofs and authenticated inputs remain open."
+    },
+    {
+      "type": 19,
+      "sourceRoute": "decodeTradeContractChannel  ->  validateTradeContractChannel  ->  Logic.tradeContractChannel.",
+      "sourceHandler": "tradeContractChannel",
+      "sourceValidator": null,
+      "fidelity": "Literal source execution in documented V3 domain",
+      "mapperSupported": false,
+      "sourceRouted": true,
+      "fullReferenceParity": false,
+      "transitionProofComplete": false,
+      "sourceEffects": "Reads channel committers and contract margin, builds seller/buyer match objects and calls processContractMatches with channel mode.",
+      "proofCoverage": "TLSW4 conditionally reexecutes selected V9-V11 command/Main slices including this routed kind. TLSW5 adds archive-backed selected slices, tested beyond 4,096 commands. Both bind expected context, history, commands, receipts and endpoints. Full archived per-type coverage, complete-block proofs and authenticated inputs remain open."
+    },
+    {
+      "type": 20,
+      "sourceRoute": "decodeTradeTokensChannel  ->  validateTradeTokensChannel  ->  Logic.tradeTokensChannel.",
+      "sourceHandler": "tradeTokensChannel",
+      "sourceValidator": null,
+      "fidelity": "Literal source execution in documented V3 domain",
+      "mapperSupported": false,
+      "sourceRouted": true,
+      "fullReferenceParity": false,
+      "transitionProofComplete": false,
+      "sourceEffects": "Builds opposing token match objects, invokes processTokenMatches in channel mode and records volume from a token price lookup.",
+      "proofCoverage": "TLSW4 conditionally reexecutes selected V9-V11 command/Main slices including this routed kind. TLSW5 adds archive-backed selected slices, tested beyond 4,096 commands. Both bind expected context, history, commands, receipts and endpoints. Full archived per-type coverage, complete-block proofs and authenticated inputs remain open."
+    },
+    {
+      "type": 21,
+      "sourceRoute": "decodeWithdrawal  ->  validateWithdrawal  ->  Logic.withdrawal.",
+      "sourceHandler": "withdrawal",
+      "sourceValidator": null,
+      "fidelity": "Literal source execution in documented V3 domain",
+      "mapperSupported": false,
+      "sourceRouted": true,
+      "fullReferenceParity": false,
+      "transitionProofComplete": false,
+      "sourceEffects": "Calls Channels.addToWithdrawalQueue with block, sender, amount, channel, property, withdrawAll and columnIsB; release is deferred.",
+      "proofCoverage": "TLSW4 conditionally reexecutes selected V9-V11 command/Main slices including this routed kind. TLSW5 adds archive-backed selected slices, tested beyond 4,096 commands. Both bind expected context, history, commands, receipts and endpoints. Full archived per-type coverage, complete-block proofs and authenticated inputs remain open."
+    },
+    {
+      "type": 22,
+      "sourceRoute": "decodeTransfer  ->  validateTransfer  ->  Logic.transfer.",
+      "sourceHandler": "transfer",
+      "sourceValidator": null,
+      "fidelity": "Literal source execution in documented V3 domain",
+      "mapperSupported": false,
+      "sourceRouted": true,
+      "fullReferenceParity": false,
+      "transitionProofComplete": false,
+      "sourceEffects": "Records destination commit, selects matching participant column, subtracts source column, rewrites destination participant, launches two tally channel deltas and saves source registry.",
+      "proofCoverage": "TLSW4 conditionally reexecutes selected V9-V11 command/Main slices including this routed kind. TLSW5 adds archive-backed selected slices, tested beyond 4,096 commands. Both bind expected context, history, commands, receipts and endpoints. Full archived per-type coverage, complete-block proofs and authenticated inputs remain open."
+    },
+    {
+      "type": 23,
+      "sourceRoute": "decodeSettleChannelPNL  ->  validateSettleChannelPNL  ->  the LAST Logic.settleChannelPNL definition.",
+      "sourceHandler": "settleChannelPNL",
+      "sourceValidator": null,
+      "fidelity": "Literal source execution in documented V3 domain",
+      "mapperSupported": false,
+      "sourceRouted": true,
+      "fullReferenceParity": false,
+      "transitionProofComplete": false,
+      "sourceEffects": "The active definition dispatches KEEP_ALIVE/CLOSE_POSITION/NET_SETTLE/KING_SETTLE, updates scaling metadata and may execute channel-contract offsets or batch settlement.",
+      "proofCoverage": "TLSW4 conditionally reexecutes selected V9-V11 command/Main slices including this routed kind. TLSW5 adds archive-backed selected slices, tested beyond 4,096 commands. Both bind expected context, history, commands, receipts and endpoints. Full archived per-type coverage, complete-block proofs and authenticated inputs remain open."
+    },
+    {
+      "type": 24,
+      "sourceRoute": "decodeMintSynthetic  ->  validateMintSynthetic  ->  Logic.mintSynthetic.",
+      "sourceHandler": "mintSynthetic",
+      "sourceValidator": null,
+      "fidelity": "Literal source execution in documented V4 domain",
+      "mapperSupported": false,
+      "sourceRouted": true,
+      "fullReferenceParity": false,
+      "transitionProofComplete": false,
+      "sourceEffects": "Creates/increments an s-property-contract Synthetic catalog row, moves margin/contracts, credits synth, debits backing and creates/updates a vault.",
+      "proofCoverage": "TLSW4 conditionally reexecutes selected V9-V11 command/Main slices including this routed kind. TLSW5 adds archive-backed selected slices, tested beyond 4,096 commands. Both bind expected context, history, commands, receipts and endpoints. Full archived per-type coverage, complete-block proofs and authenticated inputs remain open."
+    },
+    {
+      "type": 25,
+      "sourceRoute": "decodeRedeemSynthetic  ->  validateRedeemSynthetic  ->  Logic.redeemSynthetic.",
+      "sourceHandler": "redeemSynthetic",
+      "sourceValidator": null,
+      "fidelity": "Literal source execution in documented V4 domain",
+      "mapperSupported": false,
+      "sourceRouted": true,
+      "fullReferenceParity": false,
+      "transitionProofComplete": false,
+      "sourceEffects": "Splits the synth key, reads vault/contract/mark, moves margin/contracts, reduces catalog supply, debits synth, returns collateral/PnL and updates vault.",
+      "proofCoverage": "TLSW4 conditionally reexecutes selected V9-V11 command/Main slices including this routed kind. TLSW5 adds archive-backed selected slices, tested beyond 4,096 commands. Both bind expected context, history, commands, receipts and endpoints. Full archived per-type coverage, complete-block proofs and authenticated inputs remain open."
+    },
+    {
+      "type": 26,
+      "sourceRoute": "decodePayToTokens  ->  validatePayToTokens  ->  Logic.payToTokens.",
+      "sourceHandler": "payToTokens",
+      "sourceValidator": null,
+      "fidelity": "Literal source errors in documented V5 domain",
+      "mapperSupported": false,
+      "sourceRouted": true,
+      "fullReferenceParity": false,
+      "transitionProofComplete": false,
+      "sourceEffects": "The intended helper iterates target holders, computes proportional payouts, adjusts tally balances and saves tally.",
+      "proofCoverage": "TLSW4 conditionally reexecutes selected V9-V11 command/Main slices including this routed kind. TLSW5 adds archive-backed selected slices, tested beyond 4,096 commands. Both bind expected context, history, commands, receipts and endpoints. Full archived per-type coverage, complete-block proofs and authenticated inputs remain open."
+    },
+    {
+      "type": 27,
+      "sourceRoute": "decodeOptionTrade  ->  validateOptionTrade  ->  Logic.processOptionTrade, which validates again.",
+      "sourceHandler": "processOptionTrade",
+      "sourceValidator": null,
+      "fidelity": "Literal source execution in documented V4 domain",
+      "mapperSupported": false,
+      "sourceRouted": true,
+      "fullReferenceParity": false,
+      "transitionProofComplete": false,
+      "sourceEffects": "Transfers premium, applies seller margin/PnL and buyer-reduce deltas, writes option/combo positions, saves margin and optionally records trade history.",
+      "proofCoverage": "TLSW4 conditionally reexecutes selected V9-V11 command/Main slices including this routed kind. TLSW5 adds archive-backed selected slices, tested beyond 4,096 commands. Both bind expected context, history, commands, receipts and endpoints. Full archived per-type coverage, complete-block proofs and authenticated inputs remain open."
+    },
+    {
+      "type": 28,
+      "sourceRoute": "decodeTradeBaiUrbun is named but not exported; the unreachable intended logic route is Logic.tradeBaiUrbun.",
+      "sourceHandler": "tradeBaiUrbun",
+      "sourceValidator": null,
+      "fidelity": "Literal source errors in documented V5 domain",
+      "mapperSupported": false,
+      "sourceRouted": true,
+      "fullReferenceParity": false,
+      "transitionProofComplete": false,
+      "sourceEffects": "The intended helper checks channel/committers, builds a BaiUrbun contract, reserves seller property/down-payment and updates margin positions.",
+      "proofCoverage": "TLSW4 conditionally reexecutes selected V9-V11 command/Main slices including this routed kind. TLSW5 adds archive-backed selected slices, tested beyond 4,096 commands. Both bind expected context, history, commands, receipts and endpoints. Full archived per-type coverage, complete-block proofs and authenticated inputs remain open."
+    },
+    {
+      "type": 29,
+      "sourceRoute": "decodeTradeMurabaha is named but not exported; intended direct route is Logic.tradeMurabaha.",
+      "sourceHandler": "tradeMurabaha",
+      "sourceValidator": null,
+      "fidelity": "Literal source errors in documented V5 domain",
+      "mapperSupported": false,
+      "sourceRouted": true,
+      "fullReferenceParity": false,
+      "transitionProofComplete": false,
+      "sourceEffects": "The intended helper validates addresses/amounts, adjusts margins and appends a cost-plus Murabaha agreement to a channel.",
+      "proofCoverage": "TLSW4 conditionally reexecutes selected V9-V11 command/Main slices including this routed kind. TLSW5 adds archive-backed selected slices, tested beyond 4,096 commands. Both bind expected context, history, commands, receipts and endpoints. Full archived per-type coverage, complete-block proofs and authenticated inputs remain open."
+    },
+    {
+      "type": 30,
+      "sourceRoute": "decodeStakeFraudProof  ->  validateStakeFraudProof  ->  Logic.processStakeFraudProof.",
+      "sourceHandler": "processStakeFraudProof",
+      "sourceValidator": null,
+      "fidelity": "Literal source execution in documented V6 domain",
+      "mapperSupported": false,
+      "sourceRouted": true,
+      "fullReferenceParity": false,
+      "transitionProofComplete": false,
+      "sourceEffects": "Action0 moves available stake to margin then records oracle stake; action1 applies fraud metadata and reward; action2 relays state and may execute procedural/BitVM transfers and lifecycle changes.",
+      "proofCoverage": "TLSW4 conditionally reexecutes selected V9-V11 command/Main slices including this routed kind. TLSW5 adds archive-backed selected slices, tested beyond 4,096 commands. Both bind expected context, history, commands, receipts and endpoints. Full archived per-type coverage, complete-block proofs and authenticated inputs remain open."
+    },
+    {
+      "type": 31,
+      "sourceRoute": "decodeKingSettle  ->  validateKingSettle  ->  Logic.batchSettlement.",
+      "sourceHandler": "batchSettlement",
+      "sourceValidator": null,
+      "fidelity": "Literal source execution in documented V3 domain",
+      "mapperSupported": false,
+      "sourceRouted": true,
+      "fullReferenceParity": false,
+      "transitionProofComplete": false,
+      "sourceEffects": "Sweeps scaling records within an inclusive block range, transfers absolute netAmount between channel columns, persists channel and appends king-settlement metadata.",
+      "proofCoverage": "TLSW4 conditionally reexecutes selected V9-V11 command/Main slices including this routed kind. TLSW5 adds archive-backed selected slices, tested beyond 4,096 commands. Both bind expected context, history, commands, receipts and endpoints. Full archived per-type coverage, complete-block proofs and authenticated inputs remain open."
+    },
+    {
+      "type": 32,
+      "sourceRoute": "decodeBatchMoveZkRollup is exported, source validator call is commented out, and Logic.batchMoveZkRollup is selected.",
+      "sourceHandler": "batchMoveZkRollup",
+      "sourceValidator": null,
+      "fidelity": "Literal source errors/gates in documented V6 domain",
+      "mapperSupported": false,
+      "sourceRouted": true,
+      "fullReferenceParity": false,
+      "transitionProofComplete": false,
+      "sourceEffects": "The helper intends to parse transactions, check structure and call an injected zkVerifier; its loop contains only placeholder balance processing.",
+      "proofCoverage": "TLSW4 conditionally reexecutes selected V9-V11 command/Main slices including this routed kind. TLSW5 adds archive-backed selected slices, tested beyond 4,096 commands. Both bind expected context, history, commands, receipts and endpoints. Full archived per-type coverage, complete-block proofs and authenticated inputs remain open."
+    },
+    {
+      "type": 33,
+      "sourceRoute": "decodeColoredCoin is exported, validator invocation is commented out, and switch calls Logic.coloredCoin without await.",
+      "sourceHandler": "coloredCoin",
+      "sourceValidator": null,
+      "fidelity": "Literal source errors/gates in documented V6 domain",
+      "mapperSupported": false,
+      "sourceRouted": true,
+      "fullReferenceParity": false,
+      "transitionProofComplete": false,
+      "sourceEffects": "No normal Logic.coloredCoin implementation exists; the only similarly named member is placeholder mintColoredCoin.",
+      "proofCoverage": "TLSW4 conditionally reexecutes selected V9-V11 command/Main slices including this routed kind. TLSW5 adds archive-backed selected slices, tested beyond 4,096 commands. Both bind expected context, history, commands, receipts and endpoints. Full archived per-type coverage, complete-block proofs and authenticated inputs remain open."
+    },
+    {
+      "type": 34,
+      "sourceRoute": "Encoder encodeAbstractionBridge differs from missing decoder decodeCrossLayerBridge; switch selects missing Logic.crossLayerBridge.",
+      "sourceHandler": "crossLayerBridge",
+      "sourceValidator": null,
+      "fidelity": "Literal source errors/gates in documented V6 domain",
+      "mapperSupported": false,
+      "sourceRouted": true,
+      "fullReferenceParity": false,
+      "transitionProofComplete": false,
+      "sourceEffects": "No source bridge state transition executes through the normal decode route.",
+      "proofCoverage": "TLSW4 conditionally reexecutes selected V9-V11 command/Main slices including this routed kind. TLSW5 adds archive-backed selected slices, tested beyond 4,096 commands. Both bind expected context, history, commands, receipts and endpoints. Full archived per-type coverage, complete-block proofs and authenticated inputs remain open."
+    },
+    {
+      "type": 35,
+      "sourceRoute": "Encoder encodeBindSmartContract names missing decoder decodeSmartContractBind; switch selects missing Logic.smartContractBind.",
+      "sourceHandler": "smartContractBind",
+      "sourceValidator": null,
+      "fidelity": "Literal source errors/gates in documented V6 domain",
+      "mapperSupported": false,
+      "sourceRouted": true,
+      "fullReferenceParity": false,
+      "transitionProofComplete": false,
+      "sourceEffects": "No source contract-binding transition executes through the normal route; bindSmartContract exists only as an empty differently named placeholder.",
+      "proofCoverage": "TLSW4 conditionally reexecutes selected V9-V11 command/Main slices including this routed kind. TLSW5 adds archive-backed selected slices, tested beyond 4,096 commands. Both bind expected context, history, commands, receipts and endpoints. Full archived per-type coverage, complete-block proofs and authenticated inputs remain open."
+    },
+    {
+      "type": 36,
+      "sourceRoute": "Unrouted: no source encoder/decoder/validator route and no logic switch case; source range ends at35.",
+      "sourceHandler": null,
+      "sourceValidator": null,
+      "fidelity": "Unrouted in reference",
+      "mapperSupported": false,
+      "sourceRouted": false,
+      "fullReferenceParity": false,
+      "transitionProofComplete": false,
+      "sourceEffects": "The direct Logic switch reaches its default log and returns without a protocol mutation.",
+      "proofCoverage": "No exported complete transition witness or independent per-type verifier. TLSE1 exports codecs1-7; native8/insurance9/catalog10 export remains pending. Complete local catalog replay is not an exported transition proof."
+    }
+  ],
+  "thousandBlockCampaign": {
+    "primaryLongLiquidation": {
+      "ok": true,
+      "seed": 6074284080452600000,
+      "propertyId": 164,
+      "contractId": 1,
+      "totalSupplyAtoms": 10000000000000,
+      "oracleBlocks": 1000,
+      "startPrice1e4": 10000000,
+      "minPrice1e4": 9485005,
+      "maxPrice1e4": 10014003,
+      "endPrice1e4": 9600292,
+      "minStepBpsX100": 100,
+      "maxStepBpsX100": 1000,
+      "upSteps": 479,
+      "downSteps": 521,
+      "cohortATradeCount": 10,
+      "cohortBTradeCount": 100,
+      "totalMatchedTradeReceipts": 114,
+      "fundingEpochsSettled": 41,
+      "fundingPaidEpochs": 36,
+      "markEpochsSettled": 1001,
+      "liquidationEvents": [
+        {
+          "height": 875,
+          "owner": "dave",
+          "status": "Closed",
+          "quantityBefore": "1",
+          "marginBeforeAtoms": 2441499099,
+          "requiredBeforeAtoms": 2500000000,
+          "topUpAtoms": 0,
+          "fillCount": 1,
+          "chargedFeeAtoms": 47414896,
+          "makerRebateAtoms": 23707448,
+          "collectedLossAtoms": 410320000,
+          "paidClaimAtoms": 0,
+          "unfundedLossAtoms": 0
+        }
+      ],
+      "openPositionsFinal": 0,
+      "lockedMarginFinal": 0,
+      "restingOrdersFinal": 0,
+      "feeCustodyAtoms": 2777532590,
+      "insuranceCustodyAtoms": 2777532590,
+      "insuranceReserveAtoms": 0,
+      "lossPoolAtoms": 0,
+      "unfundedLossAtoms": 0,
+      "oracleSeriesSha256": "59978cc479b4bb480210909896a82a9d59f22859fd46be8409ffabf67f4bd7e8",
+      "tlecMidpointSha256": "fd5175500ba497913bf688fedf99d31819633c5947981d04b03a145716b71053",
+      "tlecFinalSha256": "f701016fce8e3d09762eb99c5db85f4957a6c04f7d2f4ec29efdb040a0ce1947",
+      "tlecFinalBytes": 1218772,
+      "finalBalances": {
+        "alice": 2993991709530,
+        "bob": 3000574661108,
+        "carol": 2501066559140,
+        "dave": 1983764203,
+        "erin": 7428240839,
+        "sponsor": 1489400000000
+      },
+      "oracleSamplePrices1e4": [
+        [
+          1,
+          10006000
+        ],
+        [
+          100,
+          9913190
+        ],
+        [
+          200,
+          9779095
+        ],
+        [
+          300,
+          9689360
+        ],
+        [
+          400,
+          9686251
+        ],
+        [
+          500,
+          9666703
+        ],
+        [
+          600,
+          9622150
+        ],
+        [
+          700,
+          9603684
+        ],
+        [
+          800,
+          9579537
+        ],
+        [
+          900,
+          9494491
+        ],
+        [
+          1000,
+          9600292
+        ]
+      ],
+      "resiliency": {
+        "duplicateTxidRejectedAtomically": true,
+        "insufficientMarginRejectedAtomically": true,
+        "outOfGuardLiquidationHalted": true,
+        "insuranceBackstopCoveredAtoms": 2780119000,
+        "midpointTlecRoundtripVerified": true,
+        "finalTlecRoundtripVerified": true,
+        "conservationCheckedBlocks": 1000
+      },
+      "qualification": {
+        "fullReferenceParity": false,
+        "transitionProofComplete": false,
+        "ConsensusReady": false,
+        "custody_authorized": false,
+        "bitvm3_onchain_verified": false
+      },
+      "walkChart": {
+        "verifiedMatchEnd": true,
+        "recomputedEnd1e4": 9600292,
+        "reportedEnd1e4": 9600292,
+        "startPriceUsd": 1000,
+        "minPriceUsd": 948.5005,
+        "maxPriceUsd": 1001.4003,
+        "endPriceUsd": 960.0292,
+        "liquidationHeight": 875,
+        "sampledPoints": [
+          {
+            "step": 0,
+            "price1e4": 10000000,
+            "priceUsd": 1000
+          },
+          {
+            "step": 1,
+            "price1e4": 10006000,
+            "priceUsd": 1000.6
+          },
+          {
+            "step": 10,
+            "price1e4": 9996984,
+            "priceUsd": 999.6984
+          },
+          {
+            "step": 20,
+            "price1e4": 9999970,
+            "priceUsd": 999.997
+          },
+          {
+            "step": 25,
+            "price1e4": 9996963,
+            "priceUsd": 999.6963
+          },
+          {
+            "step": 30,
+            "price1e4": 9972990,
+            "priceUsd": 997.299
+          },
+          {
+            "step": 40,
+            "price1e4": 9979952,
+            "priceUsd": 997.9952
+          },
+          {
+            "step": 50,
+            "price1e4": 9959987,
+            "priceUsd": 995.9987
+          },
+          {
+            "step": 60,
+            "price1e4": 9954994,
+            "priceUsd": 995.4994
+          },
+          {
+            "step": 70,
+            "price1e4": 9921174,
+            "priceUsd": 992.1174
+          },
+          {
+            "step": 80,
+            "price1e4": 9916208,
+            "priceUsd": 991.6208
+          },
+          {
+            "step": 90,
+            "price1e4": 9919158,
+            "priceUsd": 991.9158
+          },
+          {
+            "step": 100,
+            "price1e4": 9913190,
+            "priceUsd": 991.319
+          },
+          {
+            "step": 110,
+            "price1e4": 9921108,
+            "priceUsd": 992.1108
+          },
+          {
+            "step": 120,
+            "price1e4": 9892362,
+            "priceUsd": 989.2362
+          },
+          {
+            "step": 130,
+            "price1e4": 9893331,
+            "priceUsd": 989.3331
+          },
+          {
+            "step": 140,
+            "price1e4": 9899251,
+            "priceUsd": 989.9251
+          },
+          {
+            "step": 150,
+            "price1e4": 9872536,
+            "priceUsd": 987.2536
+          },
+          {
+            "step": 160,
+            "price1e4": 9856732,
+            "priceUsd": 985.6732
+          },
+          {
+            "step": 170,
+            "price1e4": 9844892,
+            "priceUsd": 984.4892
+          },
+          {
+            "step": 180,
+            "price1e4": 9825203,
+            "priceUsd": 982.5203
+          },
+          {
+            "step": 190,
+            "price1e4": 9800646,
+            "priceUsd": 980.0646
+          },
+          {
+            "step": 200,
+            "price1e4": 9779095,
+            "priceUsd": 977.9095
+          },
+          {
+            "step": 210,
+            "price1e4": 9782007,
+            "priceUsd": 978.2007
+          },
+          {
+            "step": 220,
+            "price1e4": 9771242,
+            "priceUsd": 977.1242
+          },
+          {
+            "step": 230,
+            "price1e4": 9746827,
+            "priceUsd": 974.6827
+          },
+          {
+            "step": 240,
+            "price1e4": 9739014,
+            "priceUsd": 973.9014
+          },
+          {
+            "step": 250,
+            "price1e4": 9738023,
+            "priceUsd": 973.8023
+          },
+          {
+            "step": 260,
+            "price1e4": 9731186,
+            "priceUsd": 973.1186
+          },
+          {
+            "step": 270,
+            "price1e4": 9742847,
+            "priceUsd": 974.2847
+          },
+          {
+            "step": 280,
+            "price1e4": 9731144,
+            "priceUsd": 973.1144
+          },
+          {
+            "step": 290,
+            "price1e4": 9704885,
+            "priceUsd": 970.4885
+          },
+          {
+            "step": 300,
+            "price1e4": 9689360,
+            "priceUsd": 968.936
+          },
+          {
+            "step": 310,
+            "price1e4": 9705823,
+            "priceUsd": 970.5823
+          },
+          {
+            "step": 320,
+            "price1e4": 9695135,
+            "priceUsd": 969.5135
+          },
+          {
+            "step": 330,
+            "price1e4": 9698992,
+            "priceUsd": 969.8992
+          },
+          {
+            "step": 340,
+            "price1e4": 9674752,
+            "priceUsd": 967.4752
+          },
+          {
+            "step": 350,
+            "price1e4": 9676662,
+            "priceUsd": 967.6662
+          },
+          {
+            "step": 360,
+            "price1e4": 9646693,
+            "priceUsd": 964.6693
+          },
+          {
+            "step": 370,
+            "price1e4": 9640882,
+            "priceUsd": 964.0882
+          },
+          {
+            "step": 380,
+            "price1e4": 9676602,
+            "priceUsd": 967.6602
+          },
+          {
+            "step": 390,
+            "price1e4": 9689173,
+            "priceUsd": 968.9173
+          },
+          {
+            "step": 400,
+            "price1e4": 9686251,
+            "priceUsd": 968.6251
+          },
+          {
+            "step": 410,
+            "price1e4": 9667846,
+            "priceUsd": 966.7846
+          },
+          {
+            "step": 420,
+            "price1e4": 9650448,
+            "priceUsd": 965.0448
+          },
+          {
+            "step": 430,
+            "price1e4": 9669746,
+            "priceUsd": 966.9746
+          },
+          {
+            "step": 440,
+            "price1e4": 9654272,
+            "priceUsd": 965.4272
+          },
+          {
+            "step": 450,
+            "price1e4": 9647488,
+            "priceUsd": 964.7488
+          },
+          {
+            "step": 460,
+            "price1e4": 9653247,
+            "priceUsd": 965.3247
+          },
+          {
+            "step": 470,
+            "price1e4": 9662888,
+            "priceUsd": 966.2888
+          },
+          {
+            "step": 480,
+            "price1e4": 9650328,
+            "priceUsd": 965.0328
+          },
+          {
+            "step": 490,
+            "price1e4": 9687041,
+            "priceUsd": 968.7041
+          },
+          {
+            "step": 500,
+            "price1e4": 9666703,
+            "priceUsd": 966.6703
+          },
+          {
+            "step": 510,
+            "price1e4": 9660887,
+            "priceUsd": 966.0887
+          },
+          {
+            "step": 520,
+            "price1e4": 9696673,
+            "priceUsd": 969.6673
+          },
+          {
+            "step": 530,
+            "price1e4": 9696650,
+            "priceUsd": 969.665
+          },
+          {
+            "step": 540,
+            "price1e4": 9688882,
+            "priceUsd": 968.8882
+          },
+          {
+            "step": 550,
+            "price1e4": 9672411,
+            "priceUsd": 967.2411
+          },
+          {
+            "step": 560,
+            "price1e4": 9661758,
+            "priceUsd": 966.1758
+          },
+          {
+            "step": 570,
+            "price1e4": 9658844,
+            "priceUsd": 965.8844
+          },
+          {
+            "step": 580,
+            "price1e4": 9651102,
+            "priceUsd": 965.1102
+          },
+          {
+            "step": 590,
+            "price1e4": 9612552,
+            "priceUsd": 961.2552
+          },
+          {
+            "step": 600,
+            "price1e4": 9622150,
+            "priceUsd": 962.215
+          },
+          {
+            "step": 610,
+            "price1e4": 9602913,
+            "priceUsd": 960.2913
+          },
+          {
+            "step": 620,
+            "price1e4": 9617298,
+            "priceUsd": 961.7298
+          },
+          {
+            "step": 630,
+            "price1e4": 9597100,
+            "priceUsd": 959.71
+          },
+          {
+            "step": 640,
+            "price1e4": 9576950,
+            "priceUsd": 957.695
+          },
+          {
+            "step": 650,
+            "price1e4": 9592267,
+            "priceUsd": 959.2267
+          },
+          {
+            "step": 660,
+            "price1e4": 9571167,
+            "priceUsd": 957.1167
+          },
+          {
+            "step": 670,
+            "price1e4": 9584555,
+            "priceUsd": 958.4555
+          },
+          {
+            "step": 680,
+            "price1e4": 9603728,
+            "priceUsd": 960.3728
+          },
+          {
+            "step": 690,
+            "price1e4": 9622926,
+            "priceUsd": 962.2926
+          },
+          {
+            "step": 700,
+            "price1e4": 9603684,
+            "priceUsd": 960.3684
+          },
+          {
+            "step": 710,
+            "price1e4": 9595986,
+            "priceUsd": 959.5986
+          },
+          {
+            "step": 720,
+            "price1e4": 9628657,
+            "priceUsd": 962.8657
+          },
+          {
+            "step": 730,
+            "price1e4": 9608437,
+            "priceUsd": 960.8437
+          },
+          {
+            "step": 740,
+            "price1e4": 9597860,
+            "priceUsd": 959.786
+          },
+          {
+            "step": 750,
+            "price1e4": 9613214,
+            "priceUsd": 961.3214
+          },
+          {
+            "step": 760,
+            "price1e4": 9606470,
+            "priceUsd": 960.647
+          },
+          {
+            "step": 770,
+            "price1e4": 9578637,
+            "priceUsd": 957.8637
+          },
+          {
+            "step": 780,
+            "price1e4": 9591080,
+            "priceUsd": 959.108
+          },
+          {
+            "step": 790,
+            "price1e4": 9600650,
+            "priceUsd": 960.065
+          },
+          {
+            "step": 800,
+            "price1e4": 9579537,
+            "priceUsd": 957.9537
+          },
+          {
+            "step": 810,
+            "price1e4": 9582386,
+            "priceUsd": 958.2386
+          },
+          {
+            "step": 820,
+            "price1e4": 9541254,
+            "priceUsd": 954.1254
+          },
+          {
+            "step": 830,
+            "price1e4": 9549828,
+            "priceUsd": 954.9828
+          },
+          {
+            "step": 840,
+            "price1e4": 9564148,
+            "priceUsd": 956.4148
+          },
+          {
+            "step": 850,
+            "price1e4": 9565084,
+            "priceUsd": 956.5084
+          },
+          {
+            "step": 860,
+            "price1e4": 9544052,
+            "priceUsd": 954.4052
+          },
+          {
+            "step": 870,
+            "price1e4": 9540221,
+            "priceUsd": 954.0221
+          },
+          {
+            "step": 873,
+            "price1e4": 9524011,
+            "priceUsd": 952.4011
+          },
+          {
+            "step": 875,
+            "price1e4": 9531631,
+            "priceUsd": 953.1631
+          },
+          {
+            "step": 880,
+            "price1e4": 9504019,
+            "priceUsd": 950.4019
+          },
+          {
+            "step": 890,
+            "price1e4": 9492599,
+            "priceUsd": 949.2599
+          },
+          {
+            "step": 900,
+            "price1e4": 9494491,
+            "priceUsd": 949.4491
+          },
+          {
+            "step": 910,
+            "price1e4": 9500175,
+            "priceUsd": 950.0175
+          },
+          {
+            "step": 920,
+            "price1e4": 9533464,
+            "priceUsd": 953.3464
+          },
+          {
+            "step": 930,
+            "price1e4": 9515338,
+            "priceUsd": 951.5338
+          },
+          {
+            "step": 940,
+            "price1e4": 9513417,
+            "priceUsd": 951.3417
+          },
+          {
+            "step": 950,
+            "price1e4": 9550577,
+            "priceUsd": 955.0577
+          },
+          {
+            "step": 960,
+            "price1e4": 9550558,
+            "priceUsd": 955.0558
+          },
+          {
+            "step": 970,
+            "price1e4": 9556271,
+            "priceUsd": 955.6271
+          },
+          {
+            "step": 980,
+            "price1e4": 9563903,
+            "priceUsd": 956.3903
+          },
+          {
+            "step": 990,
+            "price1e4": 9586868,
+            "priceUsd": 958.6868
+          },
+          {
+            "step": 1000,
+            "price1e4": 9600292,
+            "priceUsd": 960.0292
+          }
+        ]
+      }
+    },
+    "secondaryShortLiquidation": {
+      "seed": 6074284080452600000,
+      "oracleBlocks": 1000,
+      "startPrice1e4": 10000000,
+      "minPrice1e4": 9963940,
+      "maxPrice1e4": 10413724,
+      "endPrice1e4": 10295375,
+      "minStepBpsX100": 100,
+      "maxStepBpsX100": 999,
+      "cohortATradeCount": 10,
+      "cohortBTradeCount": 100,
+      "totalMatchedTradeReceipts": 114,
+      "liquidationEvents": [
+        {
+          "height": 832,
+          "owner": "erin",
+          "status": "Closed",
+          "quantityBefore": "-1",
+          "marginBeforeAtoms": 2424570614,
+          "requiredBeforeAtoms": 2500000000,
+          "topUpAtoms": 0,
+          "fillCount": 1,
+          "chargedFeeAtoms": 52344386,
+          "makerRebateAtoms": 26172193,
+          "collectedLossAtoms": 624380000,
+          "paidClaimAtoms": 0,
+          "unfundedLossAtoms": 0
+        }
+      ],
+      "tlecFinalSha256": "4550f7264f4bf2eb02abbd54ba9968184b0d76efd976b6dfda6d44ea596293d4",
+      "conservationCheckedBlocks": 1000,
+      "walkChart": {
+        "verifiedMatchEnd": true,
+        "recomputedEnd1e4": 10295375,
+        "reportedEnd1e4": 10295375,
+        "startPriceUsd": 1000,
+        "minPriceUsd": 996.394,
+        "maxPriceUsd": 1041.3724,
+        "endPriceUsd": 1029.5375,
+        "liquidationHeight": 832,
+        "sampledPoints": [
+          {
+            "step": 0,
+            "price1e4": 10000000,
+            "priceUsd": 1000
+          },
+          {
+            "step": 1,
+            "price1e4": 10005000,
+            "priceUsd": 1000.5
+          },
+          {
+            "step": 10,
+            "price1e4": 10035028,
+            "priceUsd": 1003.5028
+          },
+          {
+            "step": 20,
+            "price1e4": 10004950,
+            "priceUsd": 1000.495
+          },
+          {
+            "step": 25,
+            "price1e4": 9999941,
+            "priceUsd": 999.9941
+          },
+          {
+            "step": 30,
+            "price1e4": 9985942,
+            "priceUsd": 998.5942
+          },
+          {
+            "step": 40,
+            "price1e4": 9999909,
+            "priceUsd": 999.9909
+          },
+          {
+            "step": 50,
+            "price1e4": 9992893,
+            "priceUsd": 999.2893
+          },
+          {
+            "step": 60,
+            "price1e4": 9984895,
+            "priceUsd": 998.4895
+          },
+          {
+            "step": 70,
+            "price1e4": 9972908,
+            "priceUsd": 997.2908
+          },
+          {
+            "step": 80,
+            "price1e4": 9979874,
+            "priceUsd": 997.9874
+          },
+          {
+            "step": 90,
+            "price1e4": 10016841,
+            "priceUsd": 1001.6841
+          },
+          {
+            "step": 100,
+            "price1e4": 10024831,
+            "priceUsd": 1002.4831
+          },
+          {
+            "step": 110,
+            "price1e4": 10062980,
+            "priceUsd": 1006.298
+          },
+          {
+            "step": 120,
+            "price1e4": 10102284,
+            "priceUsd": 1010.2284
+          },
+          {
+            "step": 130,
+            "price1e4": 10157980,
+            "priceUsd": 1015.798
+          },
+          {
+            "step": 140,
+            "price1e4": 10186439,
+            "priceUsd": 1018.6439
+          },
+          {
+            "step": 150,
+            "price1e4": 10153869,
+            "priceUsd": 1015.3869
+          },
+          {
+            "step": 160,
+            "price1e4": 10188434,
+            "priceUsd": 1018.8434
+          },
+          {
+            "step": 170,
+            "price1e4": 10204733,
+            "priceUsd": 1020.4733
+          },
+          {
+            "step": 180,
+            "price1e4": 10232300,
+            "priceUsd": 1023.23
+          },
+          {
+            "step": 190,
+            "price1e4": 10228201,
+            "priceUsd": 1022.8201
+          },
+          {
+            "step": 200,
+            "price1e4": 10252752,
+            "priceUsd": 1025.2752
+          },
+          {
+            "step": 210,
+            "price1e4": 10230202,
+            "priceUsd": 1023.0202
+          },
+          {
+            "step": 220,
+            "price1e4": 10233251,
+            "priceUsd": 1023.3251
+          },
+          {
+            "step": 230,
+            "price1e4": 10240396,
+            "priceUsd": 1024.0396
+          },
+          {
+            "step": 240,
+            "price1e4": 10225033,
+            "priceUsd": 1022.5033
+          },
+          {
+            "step": 250,
+            "price1e4": 10217859,
+            "priceUsd": 1021.7859
+          },
+          {
+            "step": 260,
+            "price1e4": 10201501,
+            "priceUsd": 1020.1501
+          },
+          {
+            "step": 270,
+            "price1e4": 10243392,
+            "priceUsd": 1024.3392
+          },
+          {
+            "step": 280,
+            "price1e4": 10229043,
+            "priceUsd": 1022.9043
+          },
+          {
+            "step": 290,
+            "price1e4": 10246426,
+            "priceUsd": 1024.6426
+          },
+          {
+            "step": 300,
+            "price1e4": 10230025,
+            "priceUsd": 1023.0025
+          },
+          {
+            "step": 310,
+            "price1e4": 10223865,
+            "priceUsd": 1022.3865
+          },
+          {
+            "step": 320,
+            "price1e4": 10193223,
+            "priceUsd": 1019.3223
+          },
+          {
+            "step": 330,
+            "price1e4": 10215655,
+            "priceUsd": 1021.5655
+          },
+          {
+            "step": 340,
+            "price1e4": 10231987,
+            "priceUsd": 1023.1987
+          },
+          {
+            "step": 350,
+            "price1e4": 10207450,
+            "priceUsd": 1020.745
+          },
+          {
+            "step": 360,
+            "price1e4": 10220706,
+            "priceUsd": 1022.0706
+          },
+          {
+            "step": 370,
+            "price1e4": 10181916,
+            "priceUsd": 1018.1916
+          },
+          {
+            "step": 380,
+            "price1e4": 10171723,
+            "priceUsd": 1017.1723
+          },
+          {
+            "step": 390,
+            "price1e4": 10168644,
+            "priceUsd": 1016.8644
+          },
+          {
+            "step": 400,
+            "price1e4": 10177780,
+            "priceUsd": 1017.778
+          },
+          {
+            "step": 410,
+            "price1e4": 10200174,
+            "priceUsd": 1020.0174
+          },
+          {
+            "step": 420,
+            "price1e4": 10211377,
+            "priceUsd": 1021.1377
+          },
+          {
+            "step": 430,
+            "price1e4": 10192990,
+            "priceUsd": 1019.299
+          },
+          {
+            "step": 440,
+            "price1e4": 10220529,
+            "priceUsd": 1022.0529
+          },
+          {
+            "step": 450,
+            "price1e4": 10220517,
+            "priceUsd": 1022.0517
+          },
+          {
+            "step": 460,
+            "price1e4": 10199063,
+            "priceUsd": 1019.9063
+          },
+          {
+            "step": 470,
+            "price1e4": 10201085,
+            "priceUsd": 1020.1085
+          },
+          {
+            "step": 480,
+            "price1e4": 10202086,
+            "priceUsd": 1020.2086
+          },
+          {
+            "step": 490,
+            "price1e4": 10225550,
+            "priceUsd": 1022.555
+          },
+          {
+            "step": 500,
+            "price1e4": 10226547,
+            "priceUsd": 1022.6547
+          },
+          {
+            "step": 510,
+            "price1e4": 10227554,
+            "priceUsd": 1022.7554
+          },
+          {
+            "step": 520,
+            "price1e4": 10220382,
+            "priceUsd": 1022.0382
+          },
+          {
+            "step": 530,
+            "price1e4": 10264411,
+            "priceUsd": 1026.4411
+          },
+          {
+            "step": 540,
+            "price1e4": 10231590,
+            "priceUsd": 1023.159
+          },
+          {
+            "step": 550,
+            "price1e4": 10229524,
+            "priceUsd": 1022.9524
+          },
+          {
+            "step": 560,
+            "price1e4": 10210089,
+            "priceUsd": 1021.0089
+          },
+          {
+            "step": 570,
+            "price1e4": 10203936,
+            "priceUsd": 1020.3936
+          },
+          {
+            "step": 580,
+            "price1e4": 10240718,
+            "priceUsd": 1024.0718
+          },
+          {
+            "step": 590,
+            "price1e4": 10245823,
+            "priceUsd": 1024.5823
+          },
+          {
+            "step": 600,
+            "price1e4": 10240673,
+            "priceUsd": 1024.0673
+          },
+          {
+            "step": 610,
+            "price1e4": 10238616,
+            "priceUsd": 1023.8616
+          },
+          {
+            "step": 620,
+            "price1e4": 10218145,
+            "priceUsd": 1021.8145
+          },
+          {
+            "step": 630,
+            "price1e4": 10231409,
+            "priceUsd": 1023.1409
+          },
+          {
+            "step": 640,
+            "price1e4": 10264177,
+            "priceUsd": 1026.4177
+          },
+          {
+            "step": 650,
+            "price1e4": 10263134,
+            "priceUsd": 1026.3134
+          },
+          {
+            "step": 660,
+            "price1e4": 10252862,
+            "priceUsd": 1025.2862
+          },
+          {
+            "step": 670,
+            "price1e4": 10254889,
+            "priceUsd": 1025.4889
+          },
+          {
+            "step": 680,
+            "price1e4": 10276429,
+            "priceUsd": 1027.6429
+          },
+          {
+            "step": 690,
+            "price1e4": 10309344,
+            "priceUsd": 1030.9344
+          },
+          {
+            "step": 700,
+            "price1e4": 10291819,
+            "priceUsd": 1029.1819
+          },
+          {
+            "step": 710,
+            "price1e4": 10267131,
+            "priceUsd": 1026.7131
+          },
+          {
+            "step": 720,
+            "price1e4": 10257872,
+            "priceUsd": 1025.7872
+          },
+          {
+            "step": 730,
+            "price1e4": 10274278,
+            "priceUsd": 1027.4278
+          },
+          {
+            "step": 740,
+            "price1e4": 10294835,
+            "priceUsd": 1029.4835
+          },
+          {
+            "step": 750,
+            "price1e4": 10320589,
+            "priceUsd": 1032.0589
+          },
+          {
+            "step": 760,
+            "price1e4": 10327794,
+            "priceUsd": 1032.7794
+          },
+          {
+            "step": 770,
+            "price1e4": 10333963,
+            "priceUsd": 1033.3963
+          },
+          {
+            "step": 780,
+            "price1e4": 10333947,
+            "priceUsd": 1033.3947
+          },
+          {
+            "step": 790,
+            "price1e4": 10333938,
+            "priceUsd": 1033.3938
+          },
+          {
+            "step": 800,
+            "price1e4": 10351505,
+            "priceUsd": 1035.1505
+          },
+          {
+            "step": 810,
+            "price1e4": 10350449,
+            "priceUsd": 1035.0449
+          },
+          {
+            "step": 820,
+            "price1e4": 10359750,
+            "priceUsd": 1035.975
+          },
+          {
+            "step": 830,
+            "price1e4": 10406439,
+            "priceUsd": 1040.6439
+          },
+          {
+            "step": 832,
+            "price1e4": 10406434,
+            "priceUsd": 1040.6434
+          },
+          {
+            "step": 840,
+            "price1e4": 10397054,
+            "priceUsd": 1039.7054
+          },
+          {
+            "step": 850,
+            "price1e4": 10399113,
+            "priceUsd": 1039.9113
+          },
+          {
+            "step": 860,
+            "price1e4": 10376249,
+            "priceUsd": 1037.6249
+          },
+          {
+            "step": 870,
+            "price1e4": 10391804,
+            "priceUsd": 1039.1804
+          },
+          {
+            "step": 880,
+            "price1e4": 10357546,
+            "priceUsd": 1035.7546
+          },
+          {
+            "step": 890,
+            "price1e4": 10357529,
+            "priceUsd": 1035.7529
+          },
+          {
+            "step": 900,
+            "price1e4": 10356482,
+            "priceUsd": 1035.6482
+          },
+          {
+            "step": 910,
+            "price1e4": 10345085,
+            "priceUsd": 1034.5085
+          },
+          {
+            "step": 920,
+            "price1e4": 10323367,
+            "priceUsd": 1032.3367
+          },
+          {
+            "step": 930,
+            "price1e4": 10301692,
+            "priceUsd": 1030.1692
+          },
+          {
+            "step": 940,
+            "price1e4": 10286224,
+            "priceUsd": 1028.6224
+          },
+          {
+            "step": 950,
+            "price1e4": 10298557,
+            "priceUsd": 1029.8557
+          },
+          {
+            "step": 960,
+            "price1e4": 10277958,
+            "priceUsd": 1027.7958
+          },
+          {
+            "step": 970,
+            "price1e4": 10278967,
+            "priceUsd": 1027.8967
+          },
+          {
+            "step": 980,
+            "price1e4": 10289223,
+            "priceUsd": 1028.9223
+          },
+          {
+            "step": 990,
+            "price1e4": 10274823,
+            "priceUsd": 1027.4823
+          },
+          {
+            "step": 1000,
+            "price1e4": 10295375,
+            "priceUsd": 1029.5375
+          }
+        ]
+      }
+    },
+    "signetChain": {
+      "start_height": 110,
+      "start_block_hash": "0000025a13db28e47656345768d2a6ae01d4b8cd2f912b6fea1064c944f82715",
+      "end_height": 1110,
+      "end_block_hash": "0000011fd737a5962ec1e2985964363075c894cafa054fc1deae7b08760fb7d0",
+      "real_pow_blocks_mined": 1000,
+      "resumed_from_verified_chain": true,
+      "anchored_milestones": [
+        {
+          "label": "oracle_start",
+          "oracle_step": 1,
+          "signet_height": 111,
+          "block_hash": "00000017a34b45e94ac4a5eace4c8bb920788aa01c3a00cb3391699ab5d5dfcf",
+          "anchor_txid": "27758742b0993a8d8bd5b30305db4d70b163a0820b3a7be39da2d207cc4b58be",
+          "commitment_sha256": "59978cc479b4bb480210909896a82a9d59f22859fd46be8409ffabf67f4bd7e8"
+        },
+        {
+          "label": "cohort_10_complete",
+          "oracle_step": 25,
+          "signet_height": 135,
+          "block_hash": "0000012f70497ddbd8fcc4c82771df9432a8554f8b0f2c97de98ec992f774054",
+          "anchor_txid": "9012951e0bb29cc35c2f9c52e128db8dbed70a02c527b7d930fa43e6da2fb13a",
+          "commitment_sha256": "f2081a2402b721190d7da58ec053ffa1ea0312394efe12a1f2a8dcd31dfbacf7"
+        },
+        {
+          "label": "liquidation_event",
+          "oracle_step": 490,
+          "signet_height": 600,
+          "block_hash": "000002d60dadc42139adfe2602856351694eef1c19c77653c6f4bbe8e52b64ee",
+          "anchor_txid": "1d4a5b09b2f10437fb88237c7b45127942608571414f22439135874327096859",
+          "commitment_sha256": "80c5439f28f025d6a08d0fa097bbed8c66a6776e354e288c1d2eb7588be5d00b"
+        },
+        {
+          "label": "midpoint_tlec_500",
+          "oracle_step": 500,
+          "signet_height": 610,
+          "block_hash": "00000356b2b652cafa57fc994e87afe3df6fe8f4bdd470138ec5d83a54244b5c",
+          "anchor_txid": "5c377e116f3817280a62ba607158ac35e502ce052bbb9ec7fb56938b1e3fa6bd",
+          "commitment_sha256": "fd5175500ba497913bf688fedf99d31819633c5947981d04b03a145716b71053"
+        },
+        {
+          "label": "cohort_100_complete",
+          "oracle_step": 900,
+          "signet_height": 1010,
+          "block_hash": "000000934c31055ec36acb9e22d68e15bbc2fe304321a3e4c6a65a7f00ecae3d",
+          "anchor_txid": "7ca3a00e141551fb8ab3e380942c4fd10ef7b2b59a9734811d90e408d70b1b4b",
+          "commitment_sha256": "13d9eefc2b8b02cc88d0694968253354ff530957dd73a52633601712d83edf8c"
+        },
+        {
+          "label": "oracle_end_1000",
+          "oracle_step": 1000,
+          "signet_height": 1110,
+          "block_hash": "0000011fd737a5962ec1e2985964363075c894cafa054fc1deae7b08760fb7d0",
+          "anchor_txid": "21e6721fa8965e2b519d91d0a88922f46a69269ef0ad9e9581d1b91674b9180d",
+          "commitment_sha256": "f701016fce8e3d09762eb99c5db85f4957a6c04f7d2f4ec29efdb040a0ce1947"
+        }
+      ]
+    },
+    "verifyChain": {
+      "status": "PASS",
+      "mode": "testnet_clearing_v3",
+      "wallet_enabled": false,
+      "verifychain_level": 4,
+      "verifychain_blocks_checked": 1356,
+      "verifychain_ok": true,
+      "verifychain_ms": 313,
+      "best_block_hash": "000002b92b81ef61f9df5bfe9a43492b29ee21145aacad344e657754e451c6d4",
+      "mempool_standard_relay": true,
+      "txid": "0eee552524b010d7757f5f60538aae3036168a9f9ed7c25a27bfa395e2ea3d40",
+      "marker_sats": 0,
+      "production_qualified": false
+    },
+    "resiliencyDrills": {
+      "bip113_mtp_nonfinal_refused": true,
+      "live_rival_fork_same_height_reorg_refused": {
+        "rival_tip_hash": "000000378eae07aff3c82189978292f48f7bca3c82ca0b5fdb249126375f05ac",
+        "refusals": {
+          "guardian0": "general blocks off active chain",
+          "guardian1": "general blocks off active chain",
+          "pqsb": "general blocks off active chain"
+        },
+        "journals_unchanged": true,
+        "canonical_tip_restored": true
+      },
+      "bip62_high_s_core_mempool_rejected": {
+        "allowed": false,
+        "reject_reason": "mempool-script-verify-flag-failed (Non-canonical signature: S value is unnecessarily high)"
+      },
+      "mid_solve_crash_ots_locked": true,
+      "reserved_before_solve_relay_promotion_refused": true,
+      "reorg_stickiness_and_mutated_confirm_quarantined": true
+    },
+    "negativeControlsCount": 48,
+    "utxorefCrossVerification": {
+      "ok": true,
+      "txid": "0eee552524b010d7757f5f60538aae3036168a9f9ed7c25a27bfa395e2ea3d40",
+      "winnerPaidSats": 595000,
+      "remainingSupplyAtoms": 395000,
+      "residualVaultSats": 402500,
+      "linkageChecksPassed": 12,
+      "productionQualified": false
+    },
+    "settlement": {
+      "txid": "0eee552524b010d7757f5f60538aae3036168a9f9ed7c25a27bfa395e2ea3d40",
+      "wtxid": "4ad4ca89ba47a673d3b83cc777f35f334f1473fd9206db53f730f3cbfd2a6b24",
+      "block": "000002b92b81ef61f9df5bfe9a43492b29ee21145aacad344e657754e451c6d4",
+      "height": 1356,
+      "signed_sha256": "64288b1af9a566c2df421a340c329d240c1ed0ba857a9ba20255c0f02598a64e",
+      "mempool_accepted": true,
+      "mempool_vsize": 1363,
+      "mempool_fee_sats": 2500,
+      "mining_method": "mempool_generatetoaddress",
+      "mined_exact_bytes": true,
+      "confirmed_journals": {
+        "guardian0\\espresso.sqlite": "649543a6c08d8427699a1222150cf18ae66d37f5b4ec711b6ad79631e2d28b16",
+        "guardian1\\espresso.sqlite": "eb7953888841ee802e7f7abd199d150fe15b8fa365f3bd627d768d43f3275d7f",
+        "pqsb\\espresso.sqlite": "4ad7d6793ef7fc3e201c79db09aac7e60a21f4dc16f8e6a99fc775f2541848c5",
+        "pqsb\\ots.json": "d9f454ad420dc9580375da88b814f02354f43394328539ffae3a5b78cf824095",
+        "relay.json": "121d7905458d4e473235e9a8945a959c0385fa175b6996cc58c4f0519e972029"
+      },
+      "vsize": 1363,
+      "outputs_verified_sats": [
+        595000,
+        0,
+        402500
+      ],
+      "winner_paid_sats": 595000,
+      "protocol_fee_sink_atoms": 20000,
+      "remaining_supply_atoms": 395000,
+      "residual_vault_backing_sats": 402500
+    }
+  },
+  "testnet4Readiness": {
+    "status": "PASS",
+    "evidenceScope": {
+      "public_testnet4_observation_mode": "read-only-live-headers-and-mempool-snapshot",
+      "public_testnet4_broadcast_executed": false,
+      "allow_public_broadcast": false,
+      "live_funds_used": false,
+      "local_rehearsal_chain": "isolated-bitcoin-core-31.1-regtest-acceptnonstdtxn0",
+      "custody_model": "offchain-6proof-whir-gated-espresso-signer-quorum",
+      "bitcoin_l1_script_enforced_proof_verification": false
+    },
+    "qualification": {
+      "fullReferenceParity": false,
+      "transitionProofComplete": false,
+      "ConsensusReady": false,
+      "custody_authorized": false,
+      "bitvm3_onchain_verified": false,
+      "mainnet_funded_verdict_binding": false,
+      "production_qualified": false,
+      "public_testnet4_qualified": false,
+      "public_testnet4_broadcast_authorized": false,
+      "bitcoin_enforced_proof_verification": false,
+      "full_economic_transition_proved": false
+    },
+    "goNoGo": {
+      "public_testnet4_broadcast_go": false,
+      "verdict": "NO-GO_FOR_PUBLIC_BROADCAST_UNTIL_CIRCUIT_GAPS_CLOSED",
+      "blocking_gap_ids": [
+        "GAP-T4-01",
+        "GAP-T4-02",
+        "GAP-T4-03",
+        "GAP-T4-05",
+        "GAP-T4-06",
+        "GAP-T4-07",
+        "GAP-T4-08"
+      ]
+    },
+    "snapshot": {
+      "network": "public-bitcoin-testnet4",
+      "fetchedAtUnix": 1798081215,
+      "genesis": {
+        "height": 0,
+        "block_hash": "00000000da84f2bafbbc53dee25a72ae507ff4914b867c565be350b0da8bf043",
+        "header_hex": "0100000000000000000000000000000000000000000000000000000000000000000000004e7b2b9128fe0291db0693af2ae418b767e657cd407e80cb1434221eaea7a07a046f3566ffff001dbb0c7817"
+      },
+      "tipHeight": 168034,
+      "tipHash": "0000000000588de3cdaa6d11f57a0bff904415412cc03e682ac0d65393a59185",
+      "mempool": {
+        "count": 42,
+        "vsize": 9720,
+        "total_fee": 67745,
+        "fee_histogram": [
+          [
+            1,
+            9720
+          ]
+        ]
+      },
+      "recommendedFees": {
+        "fastestFee": 1,
+        "halfHourFee": 1,
+        "hourFee": 1,
+        "economyFee": 1,
+        "minimumFee": 1
+      },
+      "retargetBoundary": {
+        "epoch_index": 83,
+        "prev_block": {
+          "height": 167327,
+          "block_hash": "0000000052415bb2f739310c5774651a95fa85fbf49d6a919146cbbca4a68e54",
+          "header_hex": "000000205df1b044cce701c8a0003fd5ecf0db43ca05160be32170280360c50200000000f8bd4b50490075775904a96a6527ae63e968ddc5900a7d202f7d399482656d78e77b276bffff001d9ff74f00"
+        },
+        "retarget_block": {
+          "height": 167328,
+          "block_hash": "000000000000000005f9431a2a3be029279ea62cb6bb184953fbaf66d27a7e3c",
+          "header_hex": "00408b23548ea6a4bccb4691916a9df4fb85fa951a6574570c3139f7b25b4152000000003199cec5674cac2662ab324098a9db756acb722edddce2e052c42d937545d64f8f79276baca40119564b31d9"
+        }
+      },
+      "headers": [
+        {
+          "height": 168015,
+          "hash": "00000000eb5efd412fb0563cadac6540687c89219ed5c11a7c0ebfcc2ea781d0",
+          "timestamp": 1798079018,
+          "nbitsHex": "0x1d00ffff",
+          "isMinDiffReset": true,
+          "difficultyRatio": 1,
+          "txCount": 2,
+          "headerHex": "00000020ee965dd17edaa9ad10b223c67cc4f8d42c0f9725139e0762db903ee90000000011b3fa922d69d34826630ecd97ba408e6d4b7455f03222875202305d639435092a822c6bffff001d51086c62"
+        },
+        {
+          "height": 168016,
+          "hash": "00000000c264ecbda1bbe434c6ed235a99c050836b98b554ca022e09c00db298",
+          "timestamp": 1798080219,
+          "nbitsHex": "0x1d00ffff",
+          "isMinDiffReset": true,
+          "difficultyRatio": 1,
+          "txCount": 1,
+          "headerHex": "00000020d081a72eccbf0e7c1ac1d59e21897c684065acad3c56b02f41fd5eeb00000000237df75b95318547688fb9dc2289cd0fa02a7a8efb333de20fcb0699841c959fdb862c6bffff001d5e255fa3"
+        },
+        {
+          "height": 168017,
+          "hash": "000000000000000090eac606b40fc54f3af324ca62fcc240c1bcda99f87a14c8",
+          "timestamp": 1798074218,
+          "nbitsHex": "0x1901a4ac",
+          "isMinDiffReset": false,
+          "difficultyRatio": 2613663798.0849,
+          "txCount": 94,
+          "headerHex": "00c06b2498b20dc0092e02ca54b5986b8350c0995a23edc634e4bba1bdec64c20000000093304eed48d008a1531812180f2e826465fa7695bb2e898bd51455e00a38e2436a6f2c6baca4011964efcf5d"
+        },
+        {
+          "height": 168018,
+          "hash": "0000000072f8ad378fd75f13a795ad549e4bdecaef9df3760c24077529016373",
+          "timestamp": 1798075419,
+          "nbitsHex": "0x1d00ffff",
+          "isMinDiffReset": true,
+          "difficultyRatio": 1,
+          "txCount": 1,
+          "headerHex": "00000020c8147af899dabcc140c2fc62ca24f33a4fc50fb406c6ea90000000000000000019c0212ef4eb80900deb88d82d4f0f3a7b2586674ff9d3223be3ee92762045221b742c6bffff001dfcaf3d02"
+        },
+        {
+          "height": 168019,
+          "hash": "0000000009df8e6f52779b2400ec391278233e70790ddfa7434686bc969b6d48",
+          "timestamp": 1798076620,
+          "nbitsHex": "0x1d00ffff",
+          "isMinDiffReset": true,
+          "difficultyRatio": 1,
+          "txCount": 1,
+          "headerHex": "00400020736301297507240c76f39defcade4b9e54ad95a7135fd78f37adf87200000000fc534b97b2373a36025d890f53f14bbd5e525b0a5224541fc747f7be5b98050ecc782c6bffff001da6d38626"
+        },
+        {
+          "height": 168020,
+          "hash": "0000000004eb0b40fc277ba2f133730b8bbe0859556929982cccc1411652042b",
+          "timestamp": 1798077821,
+          "nbitsHex": "0x1d00ffff",
+          "isMinDiffReset": true,
+          "difficultyRatio": 1,
+          "txCount": 1,
+          "headerHex": "00400520486d9b96bc864643a7df0d79703e23781239ec00249b77526f8edf0900000000b3e6b90eff1b65a1a310a83cb17bfc1d0e36ece0419d517f507c01d9b696017e7d7d2c6bffff001df07e6b81"
+        },
+        {
+          "height": 168021,
+          "hash": "000000000ee4f66bface261a865064d1fffa1b27c275ce4f639974aea8e2da55",
+          "timestamp": 1798079022,
+          "nbitsHex": "0x1d00ffff",
+          "isMinDiffReset": true,
+          "difficultyRatio": 1,
+          "txCount": 1,
+          "headerHex": "00a000202b04521641c1cc2c982969555908be8b0b7333f1a27b27fc400beb0400000000e642a7394f7ff84c9b9ef402cf07e9b42c78991a5fd8882b78eb3d2f6501541b2e822c6bffff001d04782f10"
+        },
+        {
+          "height": 168022,
+          "hash": "0000000007127a998f9d80ec7c5bdb7f0d47312014ed968c0d7acad87e2994c1",
+          "timestamp": 1798080223,
+          "nbitsHex": "0x1d00ffff",
+          "isMinDiffReset": true,
+          "difficultyRatio": 1,
+          "txCount": 1,
+          "headerHex": "0080012055dae2a8ae7499634fce75c2271bfaffd16450861a26cefa6bf6e40e00000000ca04ab18273cda0f5bb4fa3d9a9290dd64e78e14482d8628eaf297aa8a954df8df862c6bffff001dde96838d"
+        },
+        {
+          "height": 168023,
+          "hash": "000000000064e4ae2e3ffcdaed266a30884dc536565ad46fb10512f4839947a0",
+          "timestamp": 1798081424,
+          "nbitsHex": "0x1d00ffff",
+          "isMinDiffReset": true,
+          "difficultyRatio": 1,
+          "txCount": 1,
+          "headerHex": "0000c423c194297ed8ca7a0d8c96ed142031470d7fdb5b7cec809d8f997a1207000000006b58ff6fd7d965d3d9bf0a3ba650675a3a4967020e021ce32aa3805f7101745e908b2c6bffff001df60215fc"
+        },
+        {
+          "height": 168024,
+          "hash": "0000000047ea693488ece0f6db9c47e01fe58e2172fd4ad5d4b146bcc727d467",
+          "timestamp": 1798082625,
+          "nbitsHex": "0x1d00ffff",
+          "isMinDiffReset": true,
+          "difficultyRatio": 1,
+          "txCount": 11,
+          "headerHex": "00000020a0479983f41205b16fd45a5636c54d88306a26eddafc3f2eaee46400000000002fe139fb726f3605b8e1985257fca754212f5d29254075205863f69e726c09d241902c6bffff001d50c67700"
+        },
+        {
+          "height": 168025,
+          "hash": "00000000a1782f14cdfbe7a2ce84b1d88e9bb75920a51eb2a7c1f902ab89717d",
+          "timestamp": 1798083826,
+          "nbitsHex": "0x1d00ffff",
+          "isMinDiffReset": true,
+          "difficultyRatio": 1,
+          "txCount": 15,
+          "headerHex": "0000002067d427c7bc46b1d4d54afd72218ee51fe0479cdbf6e0ec883469ea4700000000a9570858f0056132196dabaf5204357c055d35a04bacaac3d18e3c64930741abf2942c6bffff001d2edeb600"
+        },
+        {
+          "height": 168026,
+          "hash": "00000000059a7d693bd09adee8a52ce7ac158fa72bc0fd1d34d6a52145b6bb89",
+          "timestamp": 1798085027,
+          "nbitsHex": "0x1d00ffff",
+          "isMinDiffReset": true,
+          "difficultyRatio": 1,
+          "txCount": 27,
+          "headerHex": "000000207d7189ab02f9c1a7b21ea52059b79b8ed8b184cea2e7fbcd142f78a1000000001b254c43773fbee02dff9d6c5b49bab6f28e3d1f4b5995401644ff8547ebd55aa3992c6bffff001db9e97000"
+        },
+        {
+          "height": 168027,
+          "hash": "000000008bc73adcdb3a362bbf00d5bed6c71872f494a3611f1b241b3ec5ed78",
+          "timestamp": 1798086228,
+          "nbitsHex": "0x1d00ffff",
+          "isMinDiffReset": true,
+          "difficultyRatio": 1,
+          "txCount": 29,
+          "headerHex": "0000002089bbb64521a5d6341dfdc02ba78f15ace72ca5e8de9ad03b697d9a05000000002ee9cf7c95de27932ccbb5591b070d595244252e375e8536257526f76134adb6549e2c6bffff001d6d875d00"
+        },
+        {
+          "height": 168028,
+          "hash": "000000000000000062bed7b8935281ce3e454c2304ef75a42588361808ed171b",
+          "timestamp": 1798080224,
+          "nbitsHex": "0x1901a4ac",
+          "isMinDiffReset": false,
+          "difficultyRatio": 2613663798.0849,
+          "txCount": 76,
+          "headerHex": "00e0102478edc53e1b241b1f61a394f47218c7d6bed500bf2b363adbdc3ac78b000000008289affbbc7d5ec48daab7c9b81ec06cee48585f61ff3c655577413609a79f8ae0862c6baca4011912f72a74"
+        },
+        {
+          "height": 168029,
+          "hash": "00000000059bce6377ae648f5e1cdbf2108caa7e3a4926b155023dc4472b7985",
+          "timestamp": 1798081425,
+          "nbitsHex": "0x1d00ffff",
+          "isMinDiffReset": true,
+          "difficultyRatio": 1,
+          "txCount": 1,
+          "headerHex": "00a005201b17ed0818368825a475ef04234c453ece815293b8d7be620000000000000000c33a84893a57bfa42cb868c1c7e02e232205344fa394fa173a4299daf8c44396918b2c6bffff001d7c711664"
+        },
+        {
+          "height": 168030,
+          "hash": "0000000002336f715745764627601dd075d4e992a267161b0adbda123efab0c3",
+          "timestamp": 1798082626,
+          "nbitsHex": "0x1d00ffff",
+          "isMinDiffReset": true,
+          "difficultyRatio": 1,
+          "txCount": 1,
+          "headerHex": "0020042085792b47c43d0255b126493a7eaa8c10f2db1c5e8f64ae7763ce9b0500000000c0d5f1211777dff03ed6a07ccaf1f8a9ac8b552d4e96721928fb4283c1fdbe1742902c6bffff001d771a76ee"
+        },
+        {
+          "height": 168031,
+          "hash": "000000000cf09e140118b90c0c3aac6fb8af8c1c44ab72c3b668f8345c5405ea",
+          "timestamp": 1798083827,
+          "nbitsHex": "0x1d00ffff",
+          "isMinDiffReset": true,
+          "difficultyRatio": 1,
+          "txCount": 1,
+          "headerHex": "00400020c3b0fa3e12dadb0a1b1667a292e9d475d01d602746764557716f330200000000bccdeee6aeb1a32d7f4c6beb8bcdb792e44d89696bd5e569797e5ef041a964dbf3942c6bffff001dec2ea763"
+        },
+        {
+          "height": 168032,
+          "hash": "000000000c7bad593c5575f1538314d55725d9ca07817434b5b3c414d5a515eb",
+          "timestamp": 1798085028,
+          "nbitsHex": "0x1d00ffff",
+          "isMinDiffReset": true,
+          "difficultyRatio": 1,
+          "txCount": 1,
+          "headerHex": "00000020ea05545c34f868b6c372ab441c8cafb86fac3a0c0cb91801149ef00c00000000560bdb1e77433695871f58cafb5c2b34a500cb630c95f40105ab2919a02a60d1a4992c6bffff001d8521b4bd"
+        },
+        {
+          "height": 168033,
+          "hash": "000000000217fe7b843ccdc73fbc3a2616a68161dc5477e31ebd4cb8c05fc304",
+          "timestamp": 1798086229,
+          "nbitsHex": "0x1d00ffff",
+          "isMinDiffReset": true,
+          "difficultyRatio": 1,
+          "txCount": 1,
+          "headerHex": "00000220eb15a5d514c4b3b534748107cad92557d5148353f175553c59ad7b0c00000000f61b1f01d301d218a89b4efb932f4de73eb0f9dd55cc02635158215822e7ad04559e2c6bffff001d60a11008"
+        },
+        {
+          "height": 168034,
+          "hash": "0000000000588de3cdaa6d11f57a0bff904415412cc03e682ac0d65393a59185",
+          "timestamp": 1798087430,
+          "nbitsHex": "0x1d00ffff",
+          "isMinDiffReset": true,
+          "difficultyRatio": 1,
+          "txCount": 1,
+          "headerHex": "00600c2004c35fc0b84cbd1ee37754dc6181a616263abc3fc7cd3c847bfe170200000000a15b29320bbfccd04aa8cd03c458836cbc1cf29a81fe89ae8775f65bf22ca2c106a32c6bffff001dc20011b3"
+        }
+      ]
+    },
+    "bip94HeaderAudit": {
+      "all_checks_passed": true,
+      "errors": [],
+      "genesis_audit": {
+        "block_hash": "00000000da84f2bafbbc53dee25a72ae507ff4914b867c565be350b0da8bf043",
+        "nbits_hex": "1d00ffff",
+        "timestamp": 1714777860,
+        "pow_valid": true,
+        "target_within_testnet4_limit": true,
+        "target_within_signet_circuit_limit": true
+      },
+      "window_summary": {
+        "header_count": 20,
+        "start_height": 168015,
+        "end_height": 168034,
+        "all_pow_valid": true,
+        "all_within_testnet4_limit": true,
+        "all_within_signet_circuit_limit": true,
+        "min_diff_reset_blocks": 18,
+        "min_diff_blocks_with_gt_20m_spacing": 17,
+        "non_min_diff_blocks": 2,
+        "min_diff_block_fraction": 0.9,
+        "total_window_work_log2": 64.2834,
+        "min_diff_work_share": 3.4434421043760465e-9,
+        "non_min_diff_work_share": 0.9999999965565579,
+        "non_monotonic_timestamp_jumps": [
+          {
+            "height": 168017,
+            "prev_height": 168016,
+            "timestamp": 1798074218,
+            "prev_timestamp": 1798080219,
+            "delta_secs": -6001,
+            "nbits_hex": "1901a4ac"
+          },
+          {
+            "height": 168028,
+            "prev_height": 168027,
+            "timestamp": 1798080224,
+            "prev_timestamp": 1798086228,
+            "delta_secs": -6004,
+            "nbits_hex": "1901a4ac"
+          }
+        ],
+        "exact_bip113_mtp_blocks_checked": 9,
+        "max_tip_minus_mtp_secs": 6009,
+        "min_tip_minus_mtp_secs": 1,
+        "max_block_tx_count": 94,
+        "blocks_exceeding_max_general_block_txs_4": 6,
+        "blocks_exceeding_max_dep_merkle_depth_4_16tx": 4
+      },
+      "retarget_boundary_audit": {
+        "epoch_index": 83,
+        "prev_height": 167327,
+        "retarget_height": 167328,
+        "prev_hash": "0000000052415bb2f739310c5774651a95fa85fbf49d6a919146cbbca4a68e54",
+        "retarget_hash": "000000000000000005f9431a2a3be029279ea62cb6bb184953fbaf66d27a7e3c",
+        "prev_timestamp": 1797749735,
+        "retarget_timestamp": 1797749135,
+        "delta_secs": -600,
+        "bip94_timewarp_floor_secs": -600,
+        "bip94_timewarp_guard_passed": true,
+        "prev_nbits_hex": "1d00ffff",
+        "retarget_nbits_hex": "1901a4ac",
+        "retarget_difficulty_ratio_vs_mindiff": 2613663798.0849,
+        "valid": true,
+        "errors": []
+      },
+      "headers": [
+        {
+          "height": 168015,
+          "block_hash": "00000000eb5efd412fb0563cadac6540687c89219ed5c11a7c0ebfcc2ea781d0",
+          "prev_block_hash": "00000000e93e90db62079e1325970f2cd4f8c47cc623b210ada9da7ed15d96ee",
+          "merkle_root": "093594635d300252872232f055744b6d8e40ba97cd0e632648d3692d92fab311",
+          "timestamp": 1798079018,
+          "delta_secs": null,
+          "bip113_mtp_exact": null,
+          "bip113_mtp_valid": null,
+          "time_minus_mtp_secs": null,
+          "nbits_hex": "1d00ffff",
+          "is_min_diff_reset": true,
+          "difficulty_ratio_vs_mindiff": 1,
+          "pow_valid": true,
+          "target_within_testnet4_limit": true,
+          "target_within_signet_circuit_limit": true,
+          "work_log2": 32,
+          "tx_count": 2
+        },
+        {
+          "height": 168016,
+          "block_hash": "00000000c264ecbda1bbe434c6ed235a99c050836b98b554ca022e09c00db298",
+          "prev_block_hash": "00000000eb5efd412fb0563cadac6540687c89219ed5c11a7c0ebfcc2ea781d0",
+          "merkle_root": "9f951c849906cb0fe23d33fb8e7a2aa00fcd8922dcb98f68478531955bf77d23",
+          "timestamp": 1798080219,
+          "delta_secs": 1201,
+          "bip113_mtp_exact": null,
+          "bip113_mtp_valid": null,
+          "time_minus_mtp_secs": null,
+          "nbits_hex": "1d00ffff",
+          "is_min_diff_reset": true,
+          "difficulty_ratio_vs_mindiff": 1,
+          "pow_valid": true,
+          "target_within_testnet4_limit": true,
+          "target_within_signet_circuit_limit": true,
+          "work_log2": 32,
+          "tx_count": 1
+        },
+        {
+          "height": 168017,
+          "block_hash": "000000000000000090eac606b40fc54f3af324ca62fcc240c1bcda99f87a14c8",
+          "prev_block_hash": "00000000c264ecbda1bbe434c6ed235a99c050836b98b554ca022e09c00db298",
+          "merkle_root": "43e2380ae05514d58b892ebb9576fa6564822e0f18121853a108d048ed4e3093",
+          "timestamp": 1798074218,
+          "delta_secs": -6001,
+          "bip113_mtp_exact": null,
+          "bip113_mtp_valid": null,
+          "time_minus_mtp_secs": null,
+          "nbits_hex": "1901a4ac",
+          "is_min_diff_reset": false,
+          "difficulty_ratio_vs_mindiff": 2613663798.0849,
+          "pow_valid": true,
+          "target_within_testnet4_limit": true,
+          "target_within_signet_circuit_limit": true,
+          "work_log2": 63.2834,
+          "tx_count": 94
+        },
+        {
+          "height": 168018,
+          "block_hash": "0000000072f8ad378fd75f13a795ad549e4bdecaef9df3760c24077529016373",
+          "prev_block_hash": "000000000000000090eac606b40fc54f3af324ca62fcc240c1bcda99f87a14c8",
+          "merkle_root": "2245207692eee33b22d3f94f6786257b3a0f4f2dd888eb0d9080ebf42e21c019",
+          "timestamp": 1798075419,
+          "delta_secs": 1201,
+          "bip113_mtp_exact": null,
+          "bip113_mtp_valid": null,
+          "time_minus_mtp_secs": null,
+          "nbits_hex": "1d00ffff",
+          "is_min_diff_reset": true,
+          "difficulty_ratio_vs_mindiff": 1,
+          "pow_valid": true,
+          "target_within_testnet4_limit": true,
+          "target_within_signet_circuit_limit": true,
+          "work_log2": 32,
+          "tx_count": 1
+        },
+        {
+          "height": 168019,
+          "block_hash": "0000000009df8e6f52779b2400ec391278233e70790ddfa7434686bc969b6d48",
+          "prev_block_hash": "0000000072f8ad378fd75f13a795ad549e4bdecaef9df3760c24077529016373",
+          "merkle_root": "0e05985bbef747c71f5424520a5b525ebd4bf1530f895d02363a37b2974b53fc",
+          "timestamp": 1798076620,
+          "delta_secs": 1201,
+          "bip113_mtp_exact": null,
+          "bip113_mtp_valid": null,
+          "time_minus_mtp_secs": null,
+          "nbits_hex": "1d00ffff",
+          "is_min_diff_reset": true,
+          "difficulty_ratio_vs_mindiff": 1,
+          "pow_valid": true,
+          "target_within_testnet4_limit": true,
+          "target_within_signet_circuit_limit": true,
+          "work_log2": 32,
+          "tx_count": 1
+        },
+        {
+          "height": 168020,
+          "block_hash": "0000000004eb0b40fc277ba2f133730b8bbe0859556929982cccc1411652042b",
+          "prev_block_hash": "0000000009df8e6f52779b2400ec391278233e70790ddfa7434686bc969b6d48",
+          "merkle_root": "7e0196b6d9017c507f519d41e0ec360e1dfc7bb13ca810a3a1651bff0eb9e6b3",
+          "timestamp": 1798077821,
+          "delta_secs": 1201,
+          "bip113_mtp_exact": null,
+          "bip113_mtp_valid": null,
+          "time_minus_mtp_secs": null,
+          "nbits_hex": "1d00ffff",
+          "is_min_diff_reset": true,
+          "difficulty_ratio_vs_mindiff": 1,
+          "pow_valid": true,
+          "target_within_testnet4_limit": true,
+          "target_within_signet_circuit_limit": true,
+          "work_log2": 32,
+          "tx_count": 1
+        },
+        {
+          "height": 168021,
+          "block_hash": "000000000ee4f66bface261a865064d1fffa1b27c275ce4f639974aea8e2da55",
+          "prev_block_hash": "0000000004eb0b40fc277ba2f133730b8bbe0859556929982cccc1411652042b",
+          "merkle_root": "1b5401652f3deb782b88d85f1a99782cb4e907cf02f49e9b4cf87f4f39a742e6",
+          "timestamp": 1798079022,
+          "delta_secs": 1201,
+          "bip113_mtp_exact": null,
+          "bip113_mtp_valid": null,
+          "time_minus_mtp_secs": null,
+          "nbits_hex": "1d00ffff",
+          "is_min_diff_reset": true,
+          "difficulty_ratio_vs_mindiff": 1,
+          "pow_valid": true,
+          "target_within_testnet4_limit": true,
+          "target_within_signet_circuit_limit": true,
+          "work_log2": 32,
+          "tx_count": 1
+        },
+        {
+          "height": 168022,
+          "block_hash": "0000000007127a998f9d80ec7c5bdb7f0d47312014ed968c0d7acad87e2994c1",
+          "prev_block_hash": "000000000ee4f66bface261a865064d1fffa1b27c275ce4f639974aea8e2da55",
+          "merkle_root": "f84d958aaa97f2ea28862d48148ee764dd90929a3dfab45b0fda3c2718ab04ca",
+          "timestamp": 1798080223,
+          "delta_secs": 1201,
+          "bip113_mtp_exact": null,
+          "bip113_mtp_valid": null,
+          "time_minus_mtp_secs": null,
+          "nbits_hex": "1d00ffff",
+          "is_min_diff_reset": true,
+          "difficulty_ratio_vs_mindiff": 1,
+          "pow_valid": true,
+          "target_within_testnet4_limit": true,
+          "target_within_signet_circuit_limit": true,
+          "work_log2": 32,
+          "tx_count": 1
+        },
+        {
+          "height": 168023,
+          "block_hash": "000000000064e4ae2e3ffcdaed266a30884dc536565ad46fb10512f4839947a0",
+          "prev_block_hash": "0000000007127a998f9d80ec7c5bdb7f0d47312014ed968c0d7acad87e2994c1",
+          "merkle_root": "5e7401715f80a32ae31c020e0267493a5a6750a63b0abfd9d365d9d76fff586b",
+          "timestamp": 1798081424,
+          "delta_secs": 1201,
+          "bip113_mtp_exact": null,
+          "bip113_mtp_valid": null,
+          "time_minus_mtp_secs": null,
+          "nbits_hex": "1d00ffff",
+          "is_min_diff_reset": true,
+          "difficulty_ratio_vs_mindiff": 1,
+          "pow_valid": true,
+          "target_within_testnet4_limit": true,
+          "target_within_signet_circuit_limit": true,
+          "work_log2": 32,
+          "tx_count": 1
+        },
+        {
+          "height": 168024,
+          "block_hash": "0000000047ea693488ece0f6db9c47e01fe58e2172fd4ad5d4b146bcc727d467",
+          "prev_block_hash": "000000000064e4ae2e3ffcdaed266a30884dc536565ad46fb10512f4839947a0",
+          "merkle_root": "d2096c729ef6635820754025295d2f2154a7fc575298e1b805366f72fb39e12f",
+          "timestamp": 1798082625,
+          "delta_secs": 1201,
+          "bip113_mtp_exact": null,
+          "bip113_mtp_valid": null,
+          "time_minus_mtp_secs": null,
+          "nbits_hex": "1d00ffff",
+          "is_min_diff_reset": true,
+          "difficulty_ratio_vs_mindiff": 1,
+          "pow_valid": true,
+          "target_within_testnet4_limit": true,
+          "target_within_signet_circuit_limit": true,
+          "work_log2": 32,
+          "tx_count": 11
+        },
+        {
+          "height": 168025,
+          "block_hash": "00000000a1782f14cdfbe7a2ce84b1d88e9bb75920a51eb2a7c1f902ab89717d",
+          "prev_block_hash": "0000000047ea693488ece0f6db9c47e01fe58e2172fd4ad5d4b146bcc727d467",
+          "merkle_root": "ab410793643c8ed1c3aaac4ba0355d057c350452afab6d19326105f0580857a9",
+          "timestamp": 1798083826,
+          "delta_secs": 1201,
+          "bip113_mtp_exact": null,
+          "bip113_mtp_valid": null,
+          "time_minus_mtp_secs": null,
+          "nbits_hex": "1d00ffff",
+          "is_min_diff_reset": true,
+          "difficulty_ratio_vs_mindiff": 1,
+          "pow_valid": true,
+          "target_within_testnet4_limit": true,
+          "target_within_signet_circuit_limit": true,
+          "work_log2": 32,
+          "tx_count": 15
+        },
+        {
+          "height": 168026,
+          "block_hash": "00000000059a7d693bd09adee8a52ce7ac158fa72bc0fd1d34d6a52145b6bb89",
+          "prev_block_hash": "00000000a1782f14cdfbe7a2ce84b1d88e9bb75920a51eb2a7c1f902ab89717d",
+          "merkle_root": "5ad5eb4785ff44164095594b1f3d8ef2b6ba495b6c9dff2de0be3f77434c251b",
+          "timestamp": 1798085027,
+          "delta_secs": 1201,
+          "bip113_mtp_exact": 1798079022,
+          "bip113_mtp_valid": true,
+          "time_minus_mtp_secs": 6005,
+          "nbits_hex": "1d00ffff",
+          "is_min_diff_reset": true,
+          "difficulty_ratio_vs_mindiff": 1,
+          "pow_valid": true,
+          "target_within_testnet4_limit": true,
+          "target_within_signet_circuit_limit": true,
+          "work_log2": 32,
+          "tx_count": 27
+        },
+        {
+          "height": 168027,
+          "block_hash": "000000008bc73adcdb3a362bbf00d5bed6c71872f494a3611f1b241b3ec5ed78",
+          "prev_block_hash": "00000000059a7d693bd09adee8a52ce7ac158fa72bc0fd1d34d6a52145b6bb89",
+          "merkle_root": "b6ad3461f726752536855e372e254452590d071b59b5cb2c9327de957ccfe92e",
+          "timestamp": 1798086228,
+          "delta_secs": 1201,
+          "bip113_mtp_exact": 1798080219,
+          "bip113_mtp_valid": true,
+          "time_minus_mtp_secs": 6009,
+          "nbits_hex": "1d00ffff",
+          "is_min_diff_reset": true,
+          "difficulty_ratio_vs_mindiff": 1,
+          "pow_valid": true,
+          "target_within_testnet4_limit": true,
+          "target_within_signet_circuit_limit": true,
+          "work_log2": 32,
+          "tx_count": 29
+        },
+        {
+          "height": 168028,
+          "block_hash": "000000000000000062bed7b8935281ce3e454c2304ef75a42588361808ed171b",
+          "prev_block_hash": "000000008bc73adcdb3a362bbf00d5bed6c71872f494a3611f1b241b3ec5ed78",
+          "merkle_root": "8a9fa70936417755653cff615f5848ee6cc01eb8c9b7aa8dc45e7dbcfbaf8982",
+          "timestamp": 1798080224,
+          "delta_secs": -6004,
+          "bip113_mtp_exact": 1798080223,
+          "bip113_mtp_valid": true,
+          "time_minus_mtp_secs": 1,
+          "nbits_hex": "1901a4ac",
+          "is_min_diff_reset": false,
+          "difficulty_ratio_vs_mindiff": 2613663798.0849,
+          "pow_valid": true,
+          "target_within_testnet4_limit": true,
+          "target_within_signet_circuit_limit": true,
+          "work_log2": 63.2834,
+          "tx_count": 76
+        },
+        {
+          "height": 168029,
+          "block_hash": "00000000059bce6377ae648f5e1cdbf2108caa7e3a4926b155023dc4472b7985",
+          "prev_block_hash": "000000000000000062bed7b8935281ce3e454c2304ef75a42588361808ed171b",
+          "merkle_root": "9643c4f8da99423a17fa94a34f340522232ee0c7c168b82ca4bf573a89843ac3",
+          "timestamp": 1798081425,
+          "delta_secs": 1201,
+          "bip113_mtp_exact": 1798080224,
+          "bip113_mtp_valid": true,
+          "time_minus_mtp_secs": 1201,
+          "nbits_hex": "1d00ffff",
+          "is_min_diff_reset": true,
+          "difficulty_ratio_vs_mindiff": 1,
+          "pow_valid": true,
+          "target_within_testnet4_limit": true,
+          "target_within_signet_circuit_limit": true,
+          "work_log2": 32,
+          "tx_count": 1
+        },
+        {
+          "height": 168030,
+          "block_hash": "0000000002336f715745764627601dd075d4e992a267161b0adbda123efab0c3",
+          "prev_block_hash": "00000000059bce6377ae648f5e1cdbf2108caa7e3a4926b155023dc4472b7985",
+          "merkle_root": "17befdc18342fb281972964e2d558baca9f8f1ca7ca0d63ef0df771721f1d5c0",
+          "timestamp": 1798082626,
+          "delta_secs": 1201,
+          "bip113_mtp_exact": 1798081424,
+          "bip113_mtp_valid": true,
+          "time_minus_mtp_secs": 1202,
+          "nbits_hex": "1d00ffff",
+          "is_min_diff_reset": true,
+          "difficulty_ratio_vs_mindiff": 1,
+          "pow_valid": true,
+          "target_within_testnet4_limit": true,
+          "target_within_signet_circuit_limit": true,
+          "work_log2": 32,
+          "tx_count": 1
+        },
+        {
+          "height": 168031,
+          "block_hash": "000000000cf09e140118b90c0c3aac6fb8af8c1c44ab72c3b668f8345c5405ea",
+          "prev_block_hash": "0000000002336f715745764627601dd075d4e992a267161b0adbda123efab0c3",
+          "merkle_root": "db64a941f05e7e7969e5d56b69894de492b7cd8beb6b4c7f2da3b1aee6eecdbc",
+          "timestamp": 1798083827,
+          "delta_secs": 1201,
+          "bip113_mtp_exact": 1798081425,
+          "bip113_mtp_valid": true,
+          "time_minus_mtp_secs": 2402,
+          "nbits_hex": "1d00ffff",
+          "is_min_diff_reset": true,
+          "difficulty_ratio_vs_mindiff": 1,
+          "pow_valid": true,
+          "target_within_testnet4_limit": true,
+          "target_within_signet_circuit_limit": true,
+          "work_log2": 32,
+          "tx_count": 1
+        },
+        {
+          "height": 168032,
+          "block_hash": "000000000c7bad593c5575f1538314d55725d9ca07817434b5b3c414d5a515eb",
+          "prev_block_hash": "000000000cf09e140118b90c0c3aac6fb8af8c1c44ab72c3b668f8345c5405ea",
+          "merkle_root": "d1602aa01929ab0501f4950c63cb00a5342b5cfbca581f87953643771edb0b56",
+          "timestamp": 1798085028,
+          "delta_secs": 1201,
+          "bip113_mtp_exact": 1798082625,
+          "bip113_mtp_valid": true,
+          "time_minus_mtp_secs": 2403,
+          "nbits_hex": "1d00ffff",
+          "is_min_diff_reset": true,
+          "difficulty_ratio_vs_mindiff": 1,
+          "pow_valid": true,
+          "target_within_testnet4_limit": true,
+          "target_within_signet_circuit_limit": true,
+          "work_log2": 32,
+          "tx_count": 1
+        },
+        {
+          "height": 168033,
+          "block_hash": "000000000217fe7b843ccdc73fbc3a2616a68161dc5477e31ebd4cb8c05fc304",
+          "prev_block_hash": "000000000c7bad593c5575f1538314d55725d9ca07817434b5b3c414d5a515eb",
+          "merkle_root": "04ade722582158516302cc55ddf9b03ee74d2f93fb4e9ba818d201d3011f1bf6",
+          "timestamp": 1798086229,
+          "delta_secs": 1201,
+          "bip113_mtp_exact": 1798082626,
+          "bip113_mtp_valid": true,
+          "time_minus_mtp_secs": 3603,
+          "nbits_hex": "1d00ffff",
+          "is_min_diff_reset": true,
+          "difficulty_ratio_vs_mindiff": 1,
+          "pow_valid": true,
+          "target_within_testnet4_limit": true,
+          "target_within_signet_circuit_limit": true,
+          "work_log2": 32,
+          "tx_count": 1
+        },
+        {
+          "height": 168034,
+          "block_hash": "0000000000588de3cdaa6d11f57a0bff904415412cc03e682ac0d65393a59185",
+          "prev_block_hash": "000000000217fe7b843ccdc73fbc3a2616a68161dc5477e31ebd4cb8c05fc304",
+          "merkle_root": "c1a22cf25bf67587ae89fe819af21cbc6c8358c403cda84ad0ccbf0b32295ba1",
+          "timestamp": 1798087430,
+          "delta_secs": 1201,
+          "bip113_mtp_exact": 1798083826,
+          "bip113_mtp_valid": true,
+          "time_minus_mtp_secs": 3604,
+          "nbits_hex": "1d00ffff",
+          "is_min_diff_reset": true,
+          "difficulty_ratio_vs_mindiff": 1,
+          "pow_valid": true,
+          "target_within_testnet4_limit": true,
+          "target_within_signet_circuit_limit": true,
+          "work_log2": 32,
+          "tx_count": 1
+        }
+      ]
+    },
+    "chainFreshnessCompat": {
+      "relation_id": "tl/chain-freshness/v2",
+      "window_mapping": {
+        "conf_count": 7,
+        "fresh_delta": 2,
+        "headers_used": 11,
+        "deposit_height": 168024,
+        "deposit_block_hash": "0000000047ea693488ece0f6db9c47e01fe58e2172fd4ad5d4b146bcc727d467",
+        "prev_height": 168031,
+        "prev_block_hash": "000000000cf09e140118b90c0c3aac6fb8af8c1c44ab72c3b668f8345c5405ea",
+        "checkpoint_height": 168032,
+        "checkpoint_block_hash": "000000000c7bad593c5575f1538314d55725d9ca07817434b5b3c414d5a515eb",
+        "live_tip_height": 168034,
+        "live_tip_hash": "0000000000588de3cdaa6d11f57a0bff904415412cc03e682ac0d65393a59185",
+        "live_tip_timestamp": 1798087430,
+        "live_tip_bip113_mtp": 1798083826,
+        "live_tip_time_minus_mtp_secs": 3604,
+        "expiry_height": 168044,
+        "tx_locktime": 500000000,
+        "public_record_bytes": 240,
+        "public_record_sha256": "5158ddc2f810031addfd64a29a1549fe69cc5fef5f0e142e8e94266fd7a7dbff",
+        "witness_bytes": 1282,
+        "witness_sha256": "b66261976ad8e66cded009f92431c946ef97644673ca6e986dd4c9fbf961e5e9"
+      },
+      "header_level_checks": {
+        "dep_height_gt_zero": true,
+        "conf_count_in_6_to_8": true,
+        "fresh_delta_in_0_to_6": true,
+        "height_progression_exact": true,
+        "live_tip_le_expiry": true,
+        "tx_locktime_in_pqsb_bounds": true,
+        "tx_locktime_lt_live_tip_timestamp": true,
+        "tx_locktime_lt_live_tip_bip113_mtp": true,
+        "all_headers_80_bytes_and_canonical_nbits": true,
+        "all_headers_pow_valid": true,
+        "all_headers_le_signet_circuit_pow_limit": true,
+        "all_headers_le_testnet4_pow_limit": true,
+        "all_parent_links_continuous": true,
+        "public_record_len_240_and_witness_len_1282": true
+      },
+      "header_level_compatible": true,
+      "public_testnet4_circuit_ready": false,
+      "gap_count": 8,
+      "critical_gap_count": 3,
+      "high_gap_count": 4,
+      "circuit_and_protocol_gaps": [
+        {
+          "id": "GAP-T4-01",
+          "severity": "CRITICAL",
+          "component": "tl/clearing-settlement/v3 + espresso_whir_custody.py",
+          "source_ref": "adapters/pqsb-espresso-bridge/whir/tl-general-proof/tl_block.rs:34,1548,1695,1738",
+          "summary": "Signet genesis hash and `signet-51` domain tags are hardcoded in R1CS circuits and signer RPC gates.",
+          "detail": "`tl_block.rs` hardcodes `SIGNET_GENESIS_HEX` (`00000008819873e9...`) and domain separators `TL-RECEIPT-V1|signet-51|`, `TL-REDEEM-V2|signet-51|`, `TL-FUNDING-SET-V2|signet-51|`, and `TL-WHIR-ORACLE-SETTLEMENT-V2|signet-51|...`; `espresso_whir_custody.py` enforces `isolated_chain` with `networkactive=False, connections=0` and rejects `testnet4` genesis (`00000000da84f2ba...`).",
+          "remediation": "Create dedicated `testnet4` circuit variants / domain tags (`testnet4` genesis pin) with newly audited witness-independent VK pins and a dedicated multi-peer Bitcoin Core Testnet4 RPC verifier policy."
+        },
+        {
+          "id": "GAP-T4-02",
+          "severity": "HIGH",
+          "component": "tl/chain-freshness/v2",
+          "source_ref": "adapters/pqsb-espresso-bridge/whir/tl-general-proof/bitcoin_chain.rs:44-50,388",
+          "summary": "Circuit PoW limit is hardcoded to Signet (`0x1e0377ae`), ~256x easier than Testnet4 (`0x1d00ffff`).",
+          "detail": "All real Testnet4 headers trivially satisfy `target <= 0x1e0377ae`, but an attacker can forge Signet-difficulty headers (~256x cheaper than Testnet4 min-diff) that still satisfy `tl/chain-freshness/v2`. Tightening `pow_limit` to `0x1d00ffff` is necessary but not sufficient alone.",
+          "remediation": "Tighten circuit `POW_LIMIT_TARGET_LE` to `0x1d00ffff` (Testnet4) AND require cumulative chainwork thresholds or anchored canonical header checks against each signer's synced Testnet4 full node."
+        },
+        {
+          "id": "GAP-T4-03",
+          "severity": "HIGH",
+          "component": "tl/chain-freshness/v2",
+          "source_ref": "adapters/pqsb-espresso-bridge/whir/tl-general-proof/bitcoin_chain.rs:222-435",
+          "summary": "No cumulative chainwork floor or BIP94 20-minute minimum-difficulty spoofing defense in R1CS.",
+          "detail": "On live public Testnet4, BIP94 allows difficulty-1 (`0x1d00ffff`) blocks whenever `time > prev + 1200s`, producing multi-block `+1201s` min-diff storms (observed in live tip snapshot) while real ASIC blocks carry >10^9x higher work. `tl/chain-freshness/v2` checks per-header `target <= pow_limit` only, without summing work or verifying BIP94 retarget/20-minute rules.",
+          "remediation": "Require signers to anchor `live_tip` and `checkpoint` directly on their own fully synced Bitcoin Core Testnet4 node with `gettxout.bestblock == tip` atomicity (UTXORef RT-12), and enforce a minimum cumulative chainwork / non-min-diff anchor count before authorizing custody release."
+        },
+        {
+          "id": "GAP-T4-04",
+          "severity": "MEDIUM",
+          "component": "tl/chain-freshness/v2",
+          "source_ref": "adapters/pqsb-espresso-bridge/whir/tl-general-proof/bitcoin_chain.rs:358-368",
+          "summary": "Circuit proves `tx_locktime < live_tip_timestamp` (single header time), not BIP113 11-block MTP.",
+          "detail": "Live Testnet4 `+1201s` min-diff storms push `live_tip_timestamp` thousands of seconds ahead of BIP113 Median-Time-Past (`mediantime`), followed by backwards timestamp drops (`-6,000s+`) when an ASIC block mines at `MTP + 1`. While PQSB's `[500_000_000, 1_036_870_912)` locktime range is always in the past relative to 2024+ Testnet4 MTP and signers check `tx.locktime < tip_mediantime` off-chain, the R1CS circuit itself does not prove BIP113 MTP finality.",
+          "remediation": "Include an 11-header MTP computation (or explicitly bind `live_tip_mtp` from the prior 11 headers in `tl/chain-freshness/v3`) if near-tip timelocks are ever introduced."
+        },
+        {
+          "id": "GAP-T4-05",
+          "severity": "CRITICAL",
+          "component": "tl/clearing-settlement/v3 + PQSB OTS",
+          "source_ref": "adapters/pqsb-espresso-bridge/whir/tl-general-proof/tl_block.rs:1623-1672",
+          "summary": "Fixed `2,500`-sat fee (~1.83 sat/vB) and fixed 209B 3-output tx layout lack a P2A CPFP rescue anchor.",
+          "detail": "`tl/clearing-settlement/v3` hardcodes `fee = 2,500` sats (`1.83 sat/vB` at `1,363 vB`) and forbids a 4th output. Because PQSB is strictly One-Time-Signature (`OtsSpendLedger` forbids RBF re-signing to prevent key leakage), any Testnet4 fee spike >1.83 sat/vB leaves the withdrawal stranded below `-minrelaytxfee` or mempool eviction floor without a zero-key P2A (`51024e73`, 240-sat) CPFP anchor.",
+          "remediation": "Upgrade withdrawal circuit to allow dynamic fee bounds AND an optional/mandatory 4th P2A (`51024e73`, `240`-sat) anchor output (`222 B` unsigned / `1,376 vB` signed) for zero-key 1p1c `submitpackage` CPFP rescue, plus UTXORef RT-11 CPFP replacement-history reconciliation."
+        },
+        {
+          "id": "GAP-T4-06",
+          "severity": "CRITICAL",
+          "component": "tl/block-inclusion/v2 & tl/clearing-inclusion/v3",
+          "source_ref": "adapters/pqsb-espresso-bridge/whir/tl-general-proof/bitcoin_chain.rs:32-39",
+          "summary": "Bounded block sizes (`MAX_GENERAL_BLOCK_TXS = 4`, `MAX_DEP_MERKLE_DEPTH = 4` / <=16 txs) cannot fit public Testnet4 blocks.",
+          "detail": "Public Testnet4 blocks routinely contain dozens to thousands of unrelated third-party transactions. Proving every transaction in the checkpoint block (`<= 4` txs) and proving deposit inclusion with Merkle depth `<= 4` (`<= 16` txs) fails on normal public Testnet4 blocks.",
+          "remediation": "Upgrade deposit inclusion to depth-16 Bitcoin Merkle proofs (`<= 65,536` txs/block) and decouple TradeLayer checkpoint batch verification from 4-tx full-block parsing (e.g., paginated/recursive per-block OP_RETURN scanning or witness-filtered inclusion proofs)."
+        },
+        {
+          "id": "GAP-T4-07",
+          "severity": "HIGH",
+          "component": "tl/chain-freshness/v2 + Signer Quorum Policy",
+          "source_ref": "adapters/pqsb-espresso-bridge/whir/tl-general-proof/bitcoin_chain.rs:316-336",
+          "summary": "Tight 6-block freshness window (`fresh_delta <= 6`) and 6..8-block confirmation window vs Testnet4 bursts & deep reorgs.",
+          "detail": "Pure-CPU 6-proof WHIR generation takes ~205 s; during a Testnet4 `+1201s` min-diff storm, >6 blocks can arrive in under 60 seconds, expiring `fresh_delta <= 6` mid-proving. Conversely, Testnet4 reorgs can exceed 6 blocks during hashpower swings, invalidating checkpoints confirmed at depth 6..8.",
+          "remediation": "Increase Testnet4 confirmation floor (e.g., >=12 blocks or >=1 non-min-diff ASIC confirmation) and widen freshness window (e.g., `fresh_delta <= 18` or prove faster via pre-staged proving) while preserving sticky EspressoVM `CONFIRMED -> RESERVED` reorg reconciliation."
+        },
+        {
+          "id": "GAP-T4-08",
+          "severity": "HIGH",
+          "component": "PQSB Vault Parameters & Custody Boundary",
+          "source_ref": "adapters/pqsb-espresso-bridge/espresso_whir_custody.py:1244",
+          "summary": "Current harnesses use `test_limits=True` and remain off-chain proof-gated custody (`allow_public_broadcast=False`).",
+          "detail": "Signet E2E runs pass `test_limits=True` (fast solver limits) rather than full production L80 PQSB limits (`test_limits=False`), and Bitcoin L1 still enforces 2-of-2 CSV=7 + PQSB witnesses rather than on-chain BitVM3/WHIR script verification.",
+          "remediation": "Benchmark and verify `test_limits=False` SegWit PQSB solving & `-acceptnonstdtxn=0` relay under Testnet4 rules before any authorized public testnet pilot; keep all production qualification flags False."
+        }
+      ]
+    },
+    "feeAndCpfpPlan": {
+      "ots_rbf_policy": "PQSB vaults are strictly One-Time-Signature (OtsSpendLedger forbids RBF re-signing); zero-key CPFP via a 4th P2A (51024e73) anchor output is the sole OTS-safe fee-bump mechanism.",
+      "p2a_anchor": {
+        "script_pubkey_hex": "51024e73",
+        "standard_non_dust_sats": 240,
+        "ephemeral_dust_sats": 0,
+        "ephemeral_dust_policy_note": "Bitcoin Core 31.1 allows 0-sat P2A only as ephemeral dust on a 0-fee parent spent in the same package; a 240-sat P2A output is non-dust standard on ANY nonzero-fee v2/v3 parent and supports both standalone relay and 1p1c submitpackage CPFP rescue."
+      },
+      "tx_profiles": {
+        "standard_3out": {
+          "outputs": [
+            "P2WPKH winner (31B)",
+            "0-sat OP_RETURN PUSH32 event (43B)",
+            "P2WSH residual PQSB (43B)"
+          ],
+          "unsigned_bytes": 209,
+          "signed_vsize": 1363,
+          "hardcoded_v3_fee_sats": 2500,
+          "hardcoded_v3_feerate_sat_vb": 1.8342
+        },
+        "anchored_4out_p2a": {
+          "outputs": [
+            "P2WPKH winner (31B)",
+            "0-sat OP_RETURN PUSH32 event (43B)",
+            "P2WSH residual PQSB (43B)",
+            "P2A 51024e73 240-sat anchor (13B)"
+          ],
+          "unsigned_bytes": 222,
+          "signed_vsize": 1376,
+          "extra_vsize_vs_3out": 13,
+          "hardcoded_v3_fee_sats": 2500,
+          "hardcoded_v3_feerate_sat_vb": 1.8169
+        },
+        "cpfp_rescue_child": {
+          "inputs": [
+            "parent P2A vout=3 (empty witness)",
+            "rescuer P2WPKH funding UTXO"
+          ],
+          "outputs": [
+            "rescuer P2WPKH change"
+          ],
+          "estimated_vsize": 151,
+          "combined_package_vsize": 1527
+        }
+      },
+      "live_recommended_fees_sat_vb": {
+        "minimumFee": 1,
+        "economyFee": 1,
+        "hourFee": 1,
+        "halfHourFee": 1,
+        "fastestFee": 1
+      },
+      "fee_tiers": [
+        {
+          "tier": "live_minimum",
+          "source": "live mempool.space minimumFee",
+          "target_feerate_sat_vb": 1,
+          "withdrawal_3out_required_fee_sats": 1363,
+          "withdrawal_4out_p2a_required_fee_sats": 1376,
+          "hardcoded_2500sat_covers_3out": true,
+          "hardcoded_2500sat_deficit_3out_sats": 0,
+          "hardcoded_2500sat_covers_4out_p2a": true,
+          "hardcoded_2500sat_deficit_4out_sats": 0,
+          "cpfp_package_vsize": 1527,
+          "cpfp_package_total_fee_sats": 2651,
+          "cpfp_child_rescue_fee_sats": 151,
+          "cpfp_effective_package_sat_vb": 1.7361,
+          "cpfp_rescuer_min_utxo_sats": 294
+        },
+        {
+          "tier": "live_economy",
+          "source": "live mempool.space economyFee",
+          "target_feerate_sat_vb": 1,
+          "withdrawal_3out_required_fee_sats": 1363,
+          "withdrawal_4out_p2a_required_fee_sats": 1376,
+          "hardcoded_2500sat_covers_3out": true,
+          "hardcoded_2500sat_deficit_3out_sats": 0,
+          "hardcoded_2500sat_covers_4out_p2a": true,
+          "hardcoded_2500sat_deficit_4out_sats": 0,
+          "cpfp_package_vsize": 1527,
+          "cpfp_package_total_fee_sats": 2651,
+          "cpfp_child_rescue_fee_sats": 151,
+          "cpfp_effective_package_sat_vb": 1.7361,
+          "cpfp_rescuer_min_utxo_sats": 294
+        },
+        {
+          "tier": "live_hour",
+          "source": "live mempool.space hourFee",
+          "target_feerate_sat_vb": 1,
+          "withdrawal_3out_required_fee_sats": 1363,
+          "withdrawal_4out_p2a_required_fee_sats": 1376,
+          "hardcoded_2500sat_covers_3out": true,
+          "hardcoded_2500sat_deficit_3out_sats": 0,
+          "hardcoded_2500sat_covers_4out_p2a": true,
+          "hardcoded_2500sat_deficit_4out_sats": 0,
+          "cpfp_package_vsize": 1527,
+          "cpfp_package_total_fee_sats": 2651,
+          "cpfp_child_rescue_fee_sats": 151,
+          "cpfp_effective_package_sat_vb": 1.7361,
+          "cpfp_rescuer_min_utxo_sats": 294
+        },
+        {
+          "tier": "live_half_hour",
+          "source": "live mempool.space halfHourFee",
+          "target_feerate_sat_vb": 1,
+          "withdrawal_3out_required_fee_sats": 1363,
+          "withdrawal_4out_p2a_required_fee_sats": 1376,
+          "hardcoded_2500sat_covers_3out": true,
+          "hardcoded_2500sat_deficit_3out_sats": 0,
+          "hardcoded_2500sat_covers_4out_p2a": true,
+          "hardcoded_2500sat_deficit_4out_sats": 0,
+          "cpfp_package_vsize": 1527,
+          "cpfp_package_total_fee_sats": 2651,
+          "cpfp_child_rescue_fee_sats": 151,
+          "cpfp_effective_package_sat_vb": 1.7361,
+          "cpfp_rescuer_min_utxo_sats": 294
+        },
+        {
+          "tier": "live_fastest",
+          "source": "live mempool.space fastestFee",
+          "target_feerate_sat_vb": 1,
+          "withdrawal_3out_required_fee_sats": 1363,
+          "withdrawal_4out_p2a_required_fee_sats": 1376,
+          "hardcoded_2500sat_covers_3out": true,
+          "hardcoded_2500sat_deficit_3out_sats": 0,
+          "hardcoded_2500sat_covers_4out_p2a": true,
+          "hardcoded_2500sat_deficit_4out_sats": 0,
+          "cpfp_package_vsize": 1527,
+          "cpfp_package_total_fee_sats": 2651,
+          "cpfp_child_rescue_fee_sats": 151,
+          "cpfp_effective_package_sat_vb": 1.7361,
+          "cpfp_rescuer_min_utxo_sats": 294
+        },
+        {
+          "tier": "adversarial_10x_fastest",
+          "source": "10x live fastestFee spike",
+          "target_feerate_sat_vb": 10,
+          "withdrawal_3out_required_fee_sats": 13630,
+          "withdrawal_4out_p2a_required_fee_sats": 13760,
+          "hardcoded_2500sat_covers_3out": false,
+          "hardcoded_2500sat_deficit_3out_sats": 11130,
+          "hardcoded_2500sat_covers_4out_p2a": false,
+          "hardcoded_2500sat_deficit_4out_sats": 11260,
+          "cpfp_package_vsize": 1527,
+          "cpfp_package_total_fee_sats": 15270,
+          "cpfp_child_rescue_fee_sats": 12770,
+          "cpfp_effective_package_sat_vb": 10,
+          "cpfp_rescuer_min_utxo_sats": 12824
+        },
+        {
+          "tier": "adversarial_25_sat_vb",
+          "source": "25 sat/vB sustained congestion",
+          "target_feerate_sat_vb": 25,
+          "withdrawal_3out_required_fee_sats": 34075,
+          "withdrawal_4out_p2a_required_fee_sats": 34400,
+          "hardcoded_2500sat_covers_3out": false,
+          "hardcoded_2500sat_deficit_3out_sats": 31575,
+          "hardcoded_2500sat_covers_4out_p2a": false,
+          "hardcoded_2500sat_deficit_4out_sats": 31900,
+          "cpfp_package_vsize": 1527,
+          "cpfp_package_total_fee_sats": 38175,
+          "cpfp_child_rescue_fee_sats": 35675,
+          "cpfp_effective_package_sat_vb": 25,
+          "cpfp_rescuer_min_utxo_sats": 35729
+        },
+        {
+          "tier": "adversarial_100x_fastest",
+          "source": "100x live fastestFee spike",
+          "target_feerate_sat_vb": 100,
+          "withdrawal_3out_required_fee_sats": 136300,
+          "withdrawal_4out_p2a_required_fee_sats": 137600,
+          "hardcoded_2500sat_covers_3out": false,
+          "hardcoded_2500sat_deficit_3out_sats": 133800,
+          "hardcoded_2500sat_covers_4out_p2a": false,
+          "hardcoded_2500sat_deficit_4out_sats": 135100,
+          "cpfp_package_vsize": 1527,
+          "cpfp_package_total_fee_sats": 152700,
+          "cpfp_child_rescue_fee_sats": 150200,
+          "cpfp_effective_package_sat_vb": 100,
+          "cpfp_rescuer_min_utxo_sats": 150254
+        }
+      ]
+    },
+    "core31Rehearsal": {
+      "node_policy": {
+        "subversion": "/Satoshi:31.1.0/",
+        "chain": "isolated-regtest-testnet4-policy-rehearsal",
+        "acceptnonstdtxn": 0,
+        "networkactive": false,
+        "connections": 0,
+        "simulated_fee_spike_minrelaytxfee_sat_vb": 10,
+        "pqsb_profile": "segwit-p2wsh-tags-v1",
+        "pqsb_test_limits": true
+      },
+      "p2a_cpfp_package_relay": {
+        "standard_3out_withdrawal": {
+          "txid": "13e66da7086841407fad084448a48ec17e77c6dc7135e412521416afd073d745",
+          "unsigned_bytes": 209,
+          "signed_bytes": 4824,
+          "vsize": 1363,
+          "weight": 5451,
+          "fee_sats": 2500,
+          "feerate_sat_vb": 1.8342,
+          "standalone_mempool_allowed": false,
+          "standalone_reject_reason": "min relay fee not met",
+          "ots_rbf_resign_refused": true
+        },
+        "anchored_4out_p2a_240sat": {
+          "parent_txid": "6a3351ed3f7a60123f1c3cc29032ddbf0c5e3954c6467c34459926d2aca8b9ed",
+          "parent_unsigned_bytes": 222,
+          "parent_signed_bytes": 4835,
+          "parent_vsize": 1376,
+          "parent_weight": 5501,
+          "parent_fee_sats": 2500,
+          "parent_feerate_sat_vb": 1.8169,
+          "p2a_vout": 3,
+          "p2a_sats": 240,
+          "p2a_script_pubkey_hex": "51024e73",
+          "parent_standalone_allowed": false,
+          "parent_standalone_reject_reason": "min relay fee not met",
+          "cpfp_child_txid": "4c28014190b617759464ff9bcf254287a414de66858961fccf2c2e1b29e941e7",
+          "cpfp_child_vsize": 151,
+          "cpfp_child_fee_sats": 15932,
+          "cpfp_child_zero_key_p2a_witness_items": 0,
+          "package_vsize": 1527,
+          "package_total_fee_sats": 18432,
+          "package_effective_feerate_sat_vb": 12.0707,
+          "submitpackage_msg": "success",
+          "mined_block_hash": "063d1411e70f04f3f6d7b9ee8ca855564ff6afc5b7cca13885c96d6e6f9d3487",
+          "mined_block_height": 118,
+          "mined_same_block_atomic": true
+        },
+        "ephemeral_4out_p2a_0sat": {
+          "nonzero_fee_parent_rejected_msg": "transaction failed",
+          "nonzero_fee_parent_tx_result": {
+            "37ce9483ea3c7ea52fb1178d317ccb84e83b68e02eb2a2af6eca97eeb2c2cc7b": "dust, tx with dust output must be 0-fee",
+            "3729b1d24845caa31e64ce849032dcffd07ff19906e99532bf0d9c669d4f1c58": "bad-txns-inputs-missingorspent"
+          },
+          "zero_fee_parent_txid": "b3c7c7423aa4b764b602af47c6e14dd5fb496656c470f1e21a5583b742d0b32c",
+          "zero_fee_parent_unsigned_bytes": 222,
+          "zero_fee_parent_vsize": 1376,
+          "zero_fee_parent_fee_sats": 0,
+          "cpfp_child_txid": "87eb6c9eadbdb1bb20dc3780ffa4abfb71b679fa35dbda83d33af283f1721828",
+          "cpfp_child_vsize": 151,
+          "cpfp_child_fee_sats": 18432,
+          "package_vsize": 1527,
+          "package_effective_feerate_sat_vb": 12.0707,
+          "submitpackage_msg": "success",
+          "mined_same_block_atomic": true
+        }
+      },
+      "deep_reorg_and_freshness_rehearsal": {
+        "prev_height": 125,
+        "prev_block_hash_original": "76fe97c867f35de8d239319fba3014b8c31e32f109c5d549e758632257e2b4b4",
+        "checkpoint_height": 126,
+        "checkpoint_block_hash_original": "6238d97d8f0913ab36612b671c2c1ff7b023b79e8c79ff9544865d72af0b1469",
+        "fresh_delta_6_accepted": true,
+        "fresh_delta_7_refused": true,
+        "reorg_6block": {
+          "disconnected_blocks": 6,
+          "cut_height": 119,
+          "original_hash_at_cut": "1599df298e64732a7396464c8b53cd23d9087e8a8a5e3d32a05912f9958a3515",
+          "rival_blocks_mined": 7,
+          "rival_tip_height": 125,
+          "rival_hash_at_cut": "29b7cba5327e8f77236b724d59b230ff2c732f86b3b99109bb80b485729f179d",
+          "checkpoint_invalidated_offchain_refused": true
+        },
+        "reorg_8block_deep": {
+          "disconnected_blocks": 8,
+          "cut_height": 126,
+          "original_hash_at_cut": "6238d97d8f0913ab36612b671c2c1ff7b023b79e8c79ff9544865d72af0b1469",
+          "rival_blocks_mined": 9,
+          "rival_tip_height": 134,
+          "checkpoint_hash_after_reorg": "6c5d32dcb84c1409d79e1398a5c13900ecdd85dda335ccab60ecfb13c5da5b1a",
+          "checkpoint_invalidated_offchain_refused": true,
+          "espresso_ledger_sticky_reorg_and_mutated_confirm_quarantined": true
+        }
+      },
+      "bip94_timejump_and_bip113_mtp_rehearsal": {
+        "storm_step_secs": 1201,
+        "storm_blocks_mined": 9,
+        "storm_tip_height": 143,
+        "storm_tip_time": 1798072048,
+        "storm_tip_bip113_mtp": 1798066043,
+        "storm_tip_minus_mtp_secs": 6005,
+        "nonfinal_tx_locktime": 1798066043,
+        "naive_locktime_lt_tip_time_would_accept": true,
+        "bip113_mtp_helper_refused": true,
+        "core31_testmempoolaccept_nonfinal_allowed": false,
+        "core31_testmempoolaccept_nonfinal_reason": "non-final",
+        "final_tx_locktime": 1798066042,
+        "core31_testmempoolaccept_final_allowed": true,
+        "final_txid_mined": "46c6939cbc344b7a6c246f653b477a889b757fcfe6f1943b75d149abf2b09de1",
+        "backwards_mtp_plus_1_block_height": 144,
+        "backwards_mtp_plus_1_block_time": 1798071448,
+        "backwards_timestamp_jump_secs": -600
+      },
+      "wallet_disabled_chain_verification": {
+        "status": "PASS",
+        "wallet_enabled": false,
+        "acceptnonstdtxn": 0,
+        "verifychain_level": 4,
+        "verifychain_blocks_checked": 144,
+        "verifychain_ok": true,
+        "verifychain_ms": 281,
+        "best_block_hash": "18c438ea754c5c9ce57e0f839f9b135c71b59f8a1c8e740e9ec40507cd0149fa",
+        "p2a_parent_and_child_verified_on_chain": true,
+        "production_qualified": false
+      }
+    }
+  },
+  "defensiveAudit": {
+    "schema": "tl-espresso-whir-defensive-regtest-audit-v1",
+    "network": "local-bitcoin-regtest",
+    "controls": {
+      "oracle_1of3_insufficient": {
+        "refusals": {
+          "guardian0": "missing quorum",
+          "guardian1": "missing quorum",
+          "pqsb": "missing quorum"
+        },
+        "releases": 0,
+        "journals_unchanged": true,
+        "journals_sha256": "db26228f8a42df4b1dfe495490444339ad6175ede7da6651261f4813f59bcdb9"
+      },
+      "oracle_duplicate_vote": {
+        "refusals": {
+          "guardian0": "invalid oracle member",
+          "guardian1": "invalid oracle member",
+          "pqsb": "invalid oracle member"
+        },
+        "releases": 0,
+        "journals_unchanged": true,
+        "journals_sha256": "db26228f8a42df4b1dfe495490444339ad6175ede7da6651261f4813f59bcdb9"
+      },
+      "oracle_forged_sig": {
+        "refusals": {
+          "guardian0": "unauthenticated checkpoint",
+          "guardian1": "unauthenticated checkpoint",
+          "pqsb": "unauthenticated checkpoint"
+        },
+        "releases": 0,
+        "journals_unchanged": true,
+        "journals_sha256": "db26228f8a42df4b1dfe495490444339ad6175ede7da6651261f4813f59bcdb9"
+      },
+      "oracle_fraud_halted": {
+        "refusals": {
+          "guardian0": "halted or invalid profile",
+          "guardian1": "halted or invalid profile",
+          "pqsb": "halted or invalid profile"
+        },
+        "releases": 0,
+        "journals_unchanged": true,
+        "journals_sha256": "db26228f8a42df4b1dfe495490444339ad6175ede7da6651261f4813f59bcdb9"
+      },
+      "whir_corrupt_envelope": {
+        "refusals": {
+          "guardian0": "WHIR exit 3",
+          "guardian1": "WHIR exit 3",
+          "pqsb": "WHIR exit 3"
+        },
+        "releases": 0,
+        "journals_unchanged": true,
+        "journals_sha256": "db26228f8a42df4b1dfe495490444339ad6175ede7da6651261f4813f59bcdb9"
+      },
+      "tx_mutated_payout_amount": {
+        "refusals": {
+          "guardian0": "TransactionMismatch",
+          "guardian1": "TransactionMismatch",
+          "pqsb": "TransactionMismatch"
+        },
+        "releases": 0,
+        "journals_unchanged": true,
+        "journals_sha256": "db26228f8a42df4b1dfe495490444339ad6175ede7da6651261f4813f59bcdb9"
+      },
+      "tx_reordered_payouts": {
+        "refusals": {
+          "guardian0": "TransactionMismatch",
+          "guardian1": "TransactionMismatch",
+          "pqsb": "TransactionMismatch"
+        },
+        "releases": 0,
+        "journals_unchanged": true,
+        "journals_sha256": "db26228f8a42df4b1dfe495490444339ad6175ede7da6651261f4813f59bcdb9"
+      },
+      "reorg_rival_block_same_height": {
+        "refusals": {
+          "guardian0": "checkpoint off active chain",
+          "guardian1": "checkpoint off active chain",
+          "pqsb": "checkpoint off active chain"
+        },
+        "releases": 0,
+        "journals_unchanged": true,
+        "journals_sha256": "db26228f8a42df4b1dfe495490444339ad6175ede7da6651261f4813f59bcdb9"
+      },
+      "journal_concurrent_lock_contention": {
+        "refusals": {
+          "guardian0": "journal locked",
+          "guardian1": "aborted",
+          "pqsb": "aborted"
+        },
+        "releases": 0,
+        "journals_unchanged": true
+      },
+      "journal_truncated_zero_bytes": {
+        "refusals": {
+          "guardian0": "corrupt disclosure journal",
+          "guardian1": "aborted",
+          "pqsb": "aborted"
+        },
+        "releases": 0,
+        "zero_bytes_preserved": true
+      },
+      "journal_corrupt_bytes": {
+        "refusals": {
+          "guardian0": "corrupt disclosure journal",
+          "guardian1": "aborted",
+          "pqsb": "aborted"
+        },
+        "releases": 0,
+        "corrupt_bytes_preserved": true
+      },
+      "journal_unregistered_domain": {
+        "refusals": {
+          "guardian0": "unregistered vault",
+          "guardian1": "aborted",
+          "pqsb": "aborted"
+        },
+        "releases": 0
+      },
+      "journal_missing_file": {
+        "refusals": {
+          "guardian0": "missing disclosure journal",
+          "guardian1": "aborted",
+          "pqsb": "aborted"
+        },
+        "releases": 0,
+        "file_not_created": true
+      },
+      "ots_corrupt_json": {
+        "refusals": {
+          "guardian0": "aborted",
+          "guardian1": "aborted",
+          "pqsb": "VaultError"
+        },
+        "releases": 0
+      },
+      "guardian_high_s_malleation": {
+        "pqsb_refusal": "non-canonical High-S signature",
+        "pqsb_releases": 0,
+        "pqsb_journals_unchanged": true,
+        "noncanonical_der_refusal": "non-canonical DER signature",
+        "core_testmempoolaccept_allowed": false,
+        "core_reject_reason": "mempool-script-verify-flag-failed (Non-canonical signature: S value is unnecessarily high)"
+      },
+      "post_reserve_mid_solve_crash": {
+        "crash_error": "Locked",
+        "crash_releases": 0,
+        "sqlite_state_after_crash": "RESERVED",
+        "ots_state_after_crash": "RESERVED_BEFORE_SOLVE",
+        "relay_promotion_refused": true,
+        "relay_promotion_reason": true,
+        "retry_after_recovery_refused": "already reserved"
+      },
+      "post_sign_replay_refused": {
+        "refusals": {
+          "guardian0": "already reserved",
+          "guardian1": "already reserved",
+          "pqsb": "already reserved"
+        },
+        "releases": 0,
+        "journals_unchanged": true
+      },
+      "reorg_stickiness_and_quarantine": {
+        "post_reorg_state": "RESERVED",
+        "conflicting_reserve_refused": true,
+        "mutated_confirm_triggered_quarantine": true,
+        "controller_quarantine_refusal": "quarantined vault"
+      },
+      "bip113_mediantime_vs_tip_time": {
+        "controller_refusal_when_mtp_le_locktime_lt_tip_time": "non-final locktime (BIP-113 MTP)",
+        "controller_releases": 0,
+        "controller_journals_unchanged": true,
+        "core_live_tx_locktime": 1700000500,
+        "core_blocked_height": 118,
+        "core_blocked_tip_time": 1700001200,
+        "core_blocked_mediantime": 1700000020,
+        "locktime_less_than_tip_time": true,
+        "locktime_less_than_mediantime": false,
+        "verify_locktime_finality_refusal": "non-final locktime (BIP-113 MTP)",
+        "core_testmempoolaccept_at_blocked_height_allowed": false,
+        "core_reject_reason_at_blocked_height": "non-final",
+        "core_advanced_height": 123,
+        "core_advanced_mediantime": 1700001200,
+        "core_testmempoolaccept_at_advanced_height_allowed": true,
+        "core_mined_txid": "8ca783b40563d60f3db54a855d98e4881e43798ffdb6e4a81d1c7d8000e2ce5b",
+        "core_mined_block": "0e8a6aa6a257e66953d9dfa16999fbff9e857c8615465ebba9191b95a88966b7"
+      }
+    }
+  }
+}

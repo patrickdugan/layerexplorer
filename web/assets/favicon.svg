@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="gGold" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffd23f"/>
+      <stop offset="55%" stop-color="#f5b301"/>
+      <stop offset="100%" stop-color="#e09b00"/>
+    </linearGradient>
+    <linearGradient id="gZk" x1="0" y1="64" x2="64" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22c55e"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#a78bfa"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#070a10"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" stroke="#1e293b" stroke-width="2"/>
+  <polygon points="32,10 52,21 32,32 12,21" stroke="url(#gGold)" stroke-width="2.6" fill="rgba(245,179,1,0.12)"/>
+  <polyline points="12,32 32,43 52,32" stroke="url(#gZk)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="12,42 32,53 52,42" stroke="#a78bfa" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="32" cy="21" r="3.4" fill="#ffd23f"/>
+</svg>

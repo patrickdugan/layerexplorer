@@ -1,0 +1,1193 @@
+{
+  "sourceCommit": "58d995a037359933f808d0cfb74c16ff14936862",
+  "bitvm3Receipt": {
+    "schema": "utxoref-whir-v3-bitvm3-regtest-e2e-receipt/v1",
+    "status": "PASS",
+    "qualification": {
+      "productionQualified": false,
+      "fullWhirL1ScriptVerified": false,
+      "dlcOrAdaptorSignaturesUsed": false,
+      "custodyAuthorized": false,
+      "mainnetFundedVerdictBinding": false
+    },
+    "custodyBoundary": {
+      "model": "bitvm3-nums-taproot-assertion-disprove-no-dlc",
+      "internalKeyPolicy": "deterministic-nums-no-keypath-v2",
+      "internalXonly": "d556900d0d4dbf64b541ff6d5cb0477f560758afe869f7853ce31efe4d19b4c2",
+      "keyPathSpendable": false,
+      "dlcOrAdaptorSignaturesUsed": false,
+      "l1EnforcedScope": "WHIR V3 12-bridge linkage + 6 pinned VKs + statement digest binding + 31-bit KoalaBear fold-check sub-circuit + wire equivocation + BIP68 CSV challenge window",
+      "offchainQuorumScope": "Full 6-proof Spartan-WHIR verification (~8.95M V3 R1CS constraints + Espresso release proof) via pure-CPU shz-whir-verifier"
+    },
+    "sourceWhirV3Claim": {
+      "sourceRepo": "TradeLayer-Rust",
+      "sourceCommit": "a67ffa7f2471af1631f0b55a19550f7553ce49d2",
+      "sourceSchema": "tl-espresso-whir-testnet-1000block-liquidation-report-v1",
+      "mode": "testnet_clearing_v3",
+      "sourceNetwork": "signet",
+      "sourceGenesisHash": "00000008819873e925422c1ff0f99f7cc9bbb232af63a077a480a3633bee1ef6",
+      "sourceSettlementTxid": "0eee552524b010d7757f5f60538aae3036168a9f9ed7c25a27bfa395e2ea3d40",
+      "statementDigest": "510f552fe4d75f1f3d75d9247552860cf3d78e2cf62b16f5e5c433c7c384957f",
+      "checkpointDigest": "1e1878213b3e36b61250c5f392a735564e5c9db548b6532a845c331257025b7a",
+      "whirRecordSha256": "93b1a38a672d6e47fc05a9aa1a6f8b4e9c126b3d6e57658e257e329bb0b8f0a2",
+      "expectedVkSetDigest": "23fd5deb8eede274dc9d98dc0f3397762a3fb3489ba7892369ac2782ba7c4c4c",
+      "claimedStatementDigest": "b949178a78ba517decd3e72d84ec80e8451ef864eb3ae9e0a885844e8e250a74",
+      "claimDigest": "c3c793d99713b0c4fb67f18cb3bbbe278f3bd04e7889491d43ba84ea21be57e2",
+      "linkageChecksPassed": 12,
+      "winnerPaidSats": "595000",
+      "residualSats": "402500",
+      "feeSats": "2500",
+      "koalaBearPrime": 2130706433,
+      "koalaFold": {
+        "a": 510223063,
+        "b": 858392648,
+        "alpha": 317379016,
+        "y": 1697881908,
+        "q": 127861731
+      },
+      "bridges": [
+        {
+          "index": 0,
+          "name": "oracle_handoff_digest",
+          "leftDigest": "cb0926ffbf633be3a2e4e39ae78e9f3603a98687a3e4dcd3f9247f0ba51341fc",
+          "rightDigest": "cb0926ffbf633be3a2e4e39ae78e9f3603a98687a3e4dcd3f9247f0ba51341fc",
+          "exactMatch": true
+        },
+        {
+          "index": 1,
+          "name": "attestation_root",
+          "leftDigest": "d6e84b2c1745cf0b5ada7251c63d5ad2bdcdb05b809d889a3fcd4247913d6b04",
+          "rightDigest": "d6e84b2c1745cf0b5ada7251c63d5ad2bdcdb05b809d889a3fcd4247913d6b04",
+          "exactMatch": true
+        },
+        {
+          "index": 2,
+          "name": "checkpoint_digest",
+          "leftDigest": "e11ca50db81a1525d2b7c1a20f112583fc17e24bb7f96f5aaa1d8242261846e4",
+          "rightDigest": "e11ca50db81a1525d2b7c1a20f112583fc17e24bb7f96f5aaa1d8242261846e4",
+          "exactMatch": true
+        },
+        {
+          "index": 3,
+          "name": "statement_digest",
+          "leftDigest": "d79c4168b5531ad6c2a9034118599f76e93a7f736c94b224a27de502ec5e26b8",
+          "rightDigest": "d79c4168b5531ad6c2a9034118599f76e93a7f736c94b224a27de502ec5e26b8",
+          "exactMatch": true
+        },
+        {
+          "index": 4,
+          "name": "deposit_merkle_root",
+          "leftDigest": "eac20410eaf275e75cb5e04f540919dcc056e00d5b8c07e0ac7c45325cd0231c",
+          "rightDigest": "eac20410eaf275e75cb5e04f540919dcc056e00d5b8c07e0ac7c45325cd0231c",
+          "exactMatch": true
+        },
+        {
+          "index": 5,
+          "name": "checkpoint_merkle_root",
+          "leftDigest": "de8da136807d40a6b468e3d4a5a42bfe41be7ebd8ba5eabd715a4a402f189269",
+          "rightDigest": "de8da136807d40a6b468e3d4a5a42bfe41be7ebd8ba5eabd715a4a402f189269",
+          "exactMatch": true
+        },
+        {
+          "index": 6,
+          "name": "prev_height_and_hash",
+          "leftDigest": "0900d230b65b07279f06d0547839eb9955e30c73edec8d841f3dd9537a613a59",
+          "rightDigest": "0900d230b65b07279f06d0547839eb9955e30c73edec8d841f3dd9537a613a59",
+          "exactMatch": true
+        },
+        {
+          "index": 7,
+          "name": "checkpoint_height_and_hash",
+          "leftDigest": "54efe7692fd57e74e2e8d122da639b62523dbe36ac2ad0efb3d54f75c76e5d7c",
+          "rightDigest": "54efe7692fd57e74e2e8d122da639b62523dbe36ac2ad0efb3d54f75c76e5d7c",
+          "exactMatch": true
+        },
+        {
+          "index": 8,
+          "name": "expiry_height",
+          "leftDigest": "b4768f60349aba457c5b231d06ea33c64998aec0a1bbabcc7776903c6701c5f5",
+          "rightDigest": "b4768f60349aba457c5b231d06ea33c64998aec0a1bbabcc7776903c6701c5f5",
+          "exactMatch": true
+        },
+        {
+          "index": 9,
+          "name": "tx_locktime_209b",
+          "leftDigest": "7c569d6f43bb838496b7b9f55b415a07da0aa46b230f0fc9a8ee20b0478666ec",
+          "rightDigest": "7c569d6f43bb838496b7b9f55b415a07da0aa46b230f0fc9a8ee20b0478666ec",
+          "exactMatch": true
+        },
+        {
+          "index": 10,
+          "name": "funding_coins",
+          "leftDigest": "49b5acfdc411dd6fd11c4894c694784a0e943eab3c5c8d98823adec99d8fc6c7",
+          "rightDigest": "49b5acfdc411dd6fd11c4894c694784a0e943eab3c5c8d98823adec99d8fc6c7",
+          "exactMatch": true
+        },
+        {
+          "index": 11,
+          "name": "block_tx_batch_digest",
+          "leftDigest": "5adc2c0c5f989b4acaa8d02122ca8defb745963f4ccefc5ef7d1371c10b0c94b",
+          "rightDigest": "5adc2c0c5f989b4acaa8d02122ca8defb745963f4ccefc5ef7d1371c10b0c94b",
+          "exactMatch": true
+        }
+      ]
+    },
+    "bitcoinNode": {
+      "subversion": "/Satoshi:31.1.0/",
+      "chain": "regtest",
+      "acceptnonstdtxn": 0,
+      "txindex": 1,
+      "connections": 0,
+      "listen": false,
+      "walletDisabledVerifyChain": {
+        "walletEnabled": false,
+        "verifychainLevel": 4,
+        "verifychainNblocks": 0,
+        "verifychainOk": true,
+        "verifychainMs": 496,
+        "blocks": 123,
+        "bestBlockHash": "2907cba62fb064aec66867b3882ed0ff835017c5a15af8634502e27b9ed99ec1",
+        "confirmedTransactionsVerified": 8
+      }
+    },
+    "unifiedCircuitSummary": {
+      "circuitId": "utxoref-whir-v3-koalabear-combined-v1",
+      "predicatePolicy": "verifier-derived-inputs-terminal-one-v1",
+      "challengeCsvBlocks": 6,
+      "recoveryCsvBlocks": 144,
+      "operatorXonly": "867698c8917c53c16bd7f77ed96a43757da51ef5bdee51e7d48353714cfbcc19",
+      "challengerXonly": "d07c64c5f7319b38a5d478d6d4539d930a5ac54fd706f0ade597c799fe3f4728",
+      "counts": {
+        "wires": 7763,
+        "primaryInputs": 619,
+        "gates": 7144,
+        "gateDisproveLeaves": 28002,
+        "inputDisproveLeaves": 619,
+        "outputDisproveLeaves": 1,
+        "equivocationDisproveLeaves": 7763,
+        "totalDisproveLeaves": 36385,
+        "traceCommitmentLeaves": 1,
+        "timeoutSettlementLeaves": 1,
+        "totalLeaves": 36387,
+        "minMerkleDepth": 15,
+        "maxMerkleDepth": 16
+      }
+    },
+    "liveExecutionPaths": {
+      "path1_honestTimeoutSettlement": {
+        "outcome": "SETTLED_AFTER_CSV",
+        "traceRoot": "9d8460126298d7b391bb854dc5b37b1b1e086f3049493b8c0f5e5719bf05cb05",
+        "assertionTreeRoot": "0adb6a2ef0f16a3edba203de0a4cfb4eee37df009b4f2697f5a0d1361945d856",
+        "p2trScriptPubKey": "512040bdaf886749724c62755fa5625d8a54f4c15b6c32e196181965554a10c557d8",
+        "terminalOutputBit": 1,
+        "selectFraudEvidenceNull": true,
+        "spendableDisproveLeaves": 0,
+        "prematureCsvControl": {
+          "confirmationsAtAttempt": 1,
+          "requiredCsvBlocks": 6,
+          "mempoolAllowed": false,
+          "rejectReason": "non-BIP68-final"
+        },
+        "fundingTx": {
+          "txid": "7243b939a3d6594274913b6a909e52455426525502de40c9419510739c7e639c",
+          "wtxid": "c7cf25ce8af733d032fdfbce29fb763240116b77687a4ac2510065a179f3db3d",
+          "vout": 0,
+          "amountSats": 100000,
+          "blockHash": "45efde899f27d0b6eb540be31b65ffc9b65c68a753aa6bdb056d72448fb7d737",
+          "vsize": 153,
+          "weight": 609,
+          "mempoolAccepted": true
+        },
+        "timeoutSettlementTx": {
+          "txid": "f0d0abf87292e2051572714ad0ae44b76a56767ab8fb9ee5970dfe193fc83152",
+          "wtxid": "98a2ed9f48aebb019657bcdee41ed315cd717b53e1439e68a16d6fa9f2f1717a",
+          "blockHash": "51e7c500bd141fe0d04e64442462840df22ea231e453d36104f6851f2eb30341",
+          "blockHeight": 117,
+          "vsize": 238,
+          "weight": 950,
+          "sizeBytes": 704,
+          "mempoolAccepted": true,
+          "mempoolFeeSats": 1500,
+          "miningMethod": "mempool_generatetoaddress",
+          "leafId": "timeout-settlement",
+          "leafKind": "timeout-settlement-csv-v2",
+          "leafHash": "9efba77e7fba5268a4514eddde880b46e6945cf627eba7a110502371c289d3f7",
+          "merkleDepth": 15,
+          "csvBlocks": 6,
+          "nSequence": 6,
+          "scriptBytes": 37,
+          "controlBlockBytes": 513,
+          "witnessItemCount": 3,
+          "witnessBytes": 614,
+          "payoutSats": "98500"
+        }
+      },
+      "path2_forgedWhirLinkageSlashing": {
+        "outcome": "SLASHED_ON_L1_INPUT_BINDING",
+        "tamperedWire": "whir_b00_lhs_0",
+        "expectedBit": 1,
+        "operatorClaimedBit": 0,
+        "traceRoot": "357441d4bbc39cb8e0291d11e512ff6ab5844a75afb8286bde7b526b2a998cc4",
+        "assertionTreeRoot": "a79bdac993fe0bb22b79c7998260738d4a0e095af21f1ddb21d514e013949581",
+        "p2trScriptPubKey": "5120d6d9952cccbfad48f82f3b658a2093452722e20a981b3fdd36a0b3ee60f9da37",
+        "fundingTx": {
+          "txid": "5548bc47ed19ed6fedd12f3b46eaa05e3cffe97ef74dbc9570b7461404a01d58",
+          "wtxid": "dfad6008f641f45b70bb08a48cd9b376f039710005f26b692999d0e51319a44c",
+          "vout": 0,
+          "amountSats": 100000,
+          "blockHash": "0386301f555fecb5da476abcab56f76156f09c8bad0cbdd6b61adbbfab38fa8b",
+          "vsize": 153,
+          "weight": 609,
+          "mempoolAccepted": true
+        },
+        "disproveSlashingTx": {
+          "txid": "f0004ba5685ba77b38130abdfa70579270447819ce76575b5b6e338cfb2c778c",
+          "wtxid": "0d889f3d536a5ae2e938fd4e172ced4247689c09fc87b18dbcb054cf7c881add",
+          "blockHash": "3a229f1f496cae14c36acbc9908377c51a8644d4449742b836751a28703f7e3e",
+          "blockHeight": 119,
+          "vsize": 254,
+          "weight": 1015,
+          "sizeBytes": 769,
+          "mempoolAccepted": true,
+          "mempoolFeeSats": 1500,
+          "miningMethod": "mempool_generatetoaddress",
+          "fraudKind": "utxoref_bitvm_input_disprove_v2",
+          "leafId": "input:whir_b00_lhs_0:0",
+          "leafKind": "input-binding-disprove-v2",
+          "leafHash": "09d87c39ddda7f4f41226bef542d8aa532100787c85ff11d431d4321ff737bf4",
+          "merkleDepth": 15,
+          "scriptBytes": 69,
+          "controlBlockBytes": 513,
+          "witnessItemCount": 4,
+          "witnessBytes": 678,
+          "payoutSats": "98500"
+        }
+      },
+      "path3_koalaBearFoldGateSlashing": {
+        "outcome": "SLASHED_ON_L1_KOALABEAR_GATE",
+        "koalaBearPrime": 2130706433,
+        "tamperedGateIndex": 937,
+        "tamperedGate": {
+          "index": 937,
+          "type": "xor",
+          "inputs": [
+            "wb_xor_935",
+            "wb_or_934"
+          ],
+          "output": "wb_xor_936"
+        },
+        "traceRoot": "b1c7684d8564c2cf61fa42580c50a2e44b98aef24c2e1f249aa7e0499c240be8",
+        "assertionTreeRoot": "1857fc232d11ddef8a65ffce1eaec9c4e751de4f003c570186a7da70f0fbe552",
+        "p2trScriptPubKey": "5120ed6e0af67e3f599deb2aaf75b3a62e4343e0a769094455243f940c83ceec5fc6",
+        "fundingTx": {
+          "txid": "4b2713c39550756f88529ff53b12db88f3244edb0ee76a2791dd8b93f5c348aa",
+          "wtxid": "b69273bac25d051add7f5a7849bca592167081b73d9f7b44e32aaa955308bd3e",
+          "vout": 0,
+          "amountSats": 100000,
+          "blockHash": "6b9759d78796b6fdbe99cbc9531a26586e2ba7eec021d4910e530fb637fc4587",
+          "vsize": 153,
+          "weight": 609,
+          "mempoolAccepted": true
+        },
+        "disproveSlashingTx": {
+          "txid": "615256be6d4f8c3aafc50f906d29f5367f71bfabf933c53e54e301c0f01f206a",
+          "wtxid": "487b2b0d8f1e0b1363046fec57bb76dbeed363bb5c62e4c3ba65955577a084d0",
+          "blockHash": "7e8e1f4848090f8439078711630c4d063018b55a553d5212b34acc4fcf1b5bce",
+          "blockHeight": 121,
+          "vsize": 288,
+          "weight": 1151,
+          "sizeBytes": 905,
+          "mempoolAccepted": true,
+          "mempoolFeeSats": 1500,
+          "miningMethod": "mempool_generatetoaddress",
+          "fraudKind": "utxoref_bitvm_gate_disprove_v2",
+          "leafId": "gate:937:00:1",
+          "leafKind": "gate-disprove-v2",
+          "leafHash": "7b5711854ae64790fd3146e8e4abfd3b2d89e1914ea20ec1e879406f6393f3e9",
+          "merkleDepth": 15,
+          "scriptBytes": 139,
+          "controlBlockBytes": 513,
+          "witnessItemCount": 6,
+          "witnessBytes": 812,
+          "payoutSats": "98500"
+        }
+      },
+      "path4_wireEquivocationSlashing": {
+        "outcome": "SLASHED_ON_L1_EQUIVOCATION",
+        "equivocatedWire": "whir_b03_lhs_0",
+        "committedBit": 1,
+        "conflictingBit": 0,
+        "spendableDisproveLeavesAfterEquivocation": 3,
+        "spendableLeafSample": [
+          "gate:96:01:0",
+          "input:whir_b03_lhs_0:0",
+          "equivocation:whir_b03_lhs_0"
+        ],
+        "traceRoot": "3db0b6ce9b69f0951c78a6e06a37480a69bf784a47203b127701ad434bb7a6f0",
+        "assertionTreeRoot": "9e12b25d3a5cd327d4df141e88d6c1984e0e94a3c9fe2750cd33d46deb812969",
+        "p2trScriptPubKey": "512083fee83be342f9460dae642051de69052dbd2be13a669270252809cf91ea5258",
+        "fundingTx": {
+          "txid": "a0acf2ebbefd474582d68fe2f415504e3b5efcc106f4992b9fa1e103b9c65367",
+          "wtxid": "2c29b532f3ce6617b5ee02f44933d8705cbcfdb574a8fe843420f3f13983f2a3",
+          "vout": 0,
+          "amountSats": 100000,
+          "blockHash": "054d1ce2c33b46c249c55868cfe8102074872f89822a8f625bcadeea707e3abd",
+          "vsize": 153,
+          "weight": 609,
+          "mempoolAccepted": true
+        },
+        "disproveSlashingTx": {
+          "txid": "f797083ae008afbf13d10565030fd827afb918f531d67f49219545a62bdad8d3",
+          "wtxid": "9f5b7b5cac9b008f509929e50ceb5a6ab683c0b9302fdb7f135c6c7ecfacad8b",
+          "blockHash": "2907cba62fb064aec66867b3882ed0ff835017c5a15af8634502e27b9ed99ec1",
+          "blockHeight": 123,
+          "vsize": 271,
+          "weight": 1083,
+          "sizeBytes": 837,
+          "mempoolAccepted": true,
+          "mempoolFeeSats": 1500,
+          "miningMethod": "mempool_generatetoaddress",
+          "fraudKind": "utxoref_bitvm_equivocation_disprove_v2",
+          "leafId": "equivocation:whir_b03_lhs_0",
+          "leafKind": "equivocation-disprove-v2",
+          "leafHash": "4b58a60ff78c8eb7f0e89447932f32379cb0018af8d4826853c1cddac6a0f8d9",
+          "merkleDepth": 15,
+          "scriptBytes": 104,
+          "controlBlockBytes": 513,
+          "witnessItemCount": 5,
+          "witnessBytes": 745,
+          "payoutSats": "98500"
+        }
+      }
+    },
+    "engineeringBudget": {
+      "schema": "utxoref-whir-bitvm3-l1-engineering-budget/v1",
+      "qualification": {
+        "fullWhirL1ScriptVerified": false,
+        "productionQualified": false,
+        "dlcOrAdaptorSignaturesUsed": false
+      },
+      "l1EnforcedToday": {
+        "description": "Live Bitcoin Core 31.1 Taproot assertion/disprove bridge (NUMS internal key, no key-path, no DLC adaptor signatures)",
+        "enforcedProperties": [
+          "Bond custody locked in deterministic NUMS Taproot script tree (zero key-path, zero DLC adaptor signatures)",
+          "BIP68 CSV challenge window (>= 6 blocks) enforced in Bitcoin consensus prior to operator timeout settlement",
+          "Circuit A: 12 WHIR V3 cross-proof bridges + pinned 6-VK digest + statement/payout digest binding slashable on L1",
+          "Circuit B: Exact 31-bit KoalaBear (p = 2^31 - 2^24 + 1 = 2130706433) WHIR fold step y === a + alpha*b (mod p) slashable on L1",
+          "Wire equivocation (dual preimage disclosure) directly slashable on L1 via OP_SHA256 hashlock Tapscript"
+        ],
+        "offchainQuorumGatedRemaining": [
+          "Full 6-proof Spartan-WHIR verification (~8.95M V3 R1CS constraints + Espresso release proof; ~8.1 MB total proof envelopes)",
+          "Pure-CPU shz-whir-verifier execution by guardian0, guardian1, and pqsb signers",
+          "1-of-N honest challenger liveness and fee-market inclusion during the 6-block challenge window"
+        ],
+        "measuredCircuits": {
+          "circuitA_whirLinkage": {
+            "gates": 687,
+            "wires": 1151,
+            "primaryInputs": 464,
+            "approxDisproveLeaves": 3916
+          },
+          "circuitB_koalaBearFold": {
+            "prime": 2130706433,
+            "gates": 6456,
+            "wires": 6611,
+            "primaryInputs": 155,
+            "approxDisproveLeaves": 32465
+          },
+          "combinedUnifiedBond": {
+            "gates": 7144,
+            "wires": 7763,
+            "primaryInputs": 619,
+            "totalTaprootLeaves": 36387,
+            "merkleDepth": 16,
+            "fundingTxVbytes": 153,
+            "timeoutSettlementTxVbytes": 238,
+            "inputDisproveTxVbytes": 254,
+            "gateDisproveTxVbytes": 288,
+            "equivocationDisproveTxVbytes": 271
+          }
+        },
+        "repoMeasuredPrimitives": {
+          "koalaBearFpMulAddGates": 6456,
+          "sha256Single32ByteBlockGates": 114097
+        }
+      },
+      "fullWhirL1VerifierBudget": {
+        "sixProofInventory": {
+          "v3Circuits": [
+            {
+              "name": "oracle_top",
+              "relationId": "tl/oracle-ed25519-top/v2",
+              "constraints": 1831809,
+              "envelopeBytes": 1448443,
+              "vkBytes": 248841077,
+              "valueDomainSize": 4194304
+            },
+            {
+              "name": "oracle_bot",
+              "relationId": "tl/oracle-ed25519-bot/v2",
+              "constraints": 1488209,
+              "envelopeBytes": 1447803,
+              "vkBytes": 219370517,
+              "valueDomainSize": 4194304
+            },
+            {
+              "name": "chain_freshness",
+              "relationId": "tl/chain-freshness/v2",
+              "constraints": 1545477,
+              "envelopeBytes": 1390892,
+              "vkBytes": 168568637,
+              "valueDomainSize": 4194304
+            },
+            {
+              "name": "clearing_inclusion",
+              "relationId": "tl/clearing-inclusion/v3",
+              "constraints": 2032420,
+              "envelopeBytes": 1393263,
+              "vkBytes": 222965357,
+              "valueDomainSize": 4194304
+            },
+            {
+              "name": "clearing_settlement",
+              "relationId": "tl/clearing-settlement/v3",
+              "constraints": 2047057,
+              "envelopeBytes": 1394072,
+              "vkBytes": 225841977,
+              "valueDomainSize": 4194304
+            }
+          ],
+          "totalV3R1csConstraints": 8944972,
+          "espressoProofEnvelopeBytes": 1025610,
+          "totalSixProofEnvelopeBytes": 8100083,
+          "totalFiveV3VkBytes": 1085587565,
+          "exceedsSingleBitcoinBlockWeight": true
+        },
+        "fieldArithmeticScale": {
+          "koalaBearPrime": 2130706433,
+          "fpMulAddBooleanGatesMeasured": 6456,
+          "fp4MulBooleanGatesKaratsubaEst": 58104,
+          "fp4MulBooleanGatesSchoolbookEst": 103296
+        },
+        "perWhirProofBooleanGatesEst": {
+          "merkleCompressionsPerProof": 5000,
+          "sha256MerkleGates": 570485000,
+          "poseidon2MerkleGates": 4777440000,
+          "sumcheckFp4Ops": 352,
+          "sumcheckGates": 20452608,
+          "whirQueryFp4Ops": 9600,
+          "whirQueryGates": 557798400,
+          "totalPerProofSha256Gates": 1148736008,
+          "totalPerProofPoseidon2Gates": 5355691008
+        },
+        "sixProofTotalBooleanGatesEst": {
+          "sha256TranscriptTotalGates": 6892416048,
+          "poseidon2TranscriptTotalGates": 32134146048,
+          "scaleFactorVsCurrentCombinedBridge": 964783.9
+        },
+        "architectureTradeoffs": {
+          "flatGateDisproveTree": {
+            "feasible": false,
+            "reason": "~6.89B Boolean gates (~27.6B Taproot leaves) exceeds practical tree construction and pre-signing limits by ~5 orders of magnitude."
+          },
+          "bitvm2TapscriptChunking": {
+            "feasibleWithHeavyEngineering": true,
+            "estimatedScriptChunksPerProof": "1,000 - 4,000 Tapscript chunks (each <= 4 MB / <= 1,000 stack items, intermediate state linked via Winternitz/BLAKE3 commitments)",
+            "challenge": "Raw 6-proof WHIR envelopes total ~8.1 MB (> 1 full Bitcoin 4 MWU block), requiring multi-tx assertion publication or recursive aggregation before L1 submission."
+          },
+          "groth16WrapperBitvm3": {
+            "feasibleTodayInResearch": true,
+            "proofBytesOnL1": "192 - 256 bytes (single BN254 Groth16 proof wrapping all 6 WHIR proofs + 12 cross-proof bridges)",
+            "bitvm3GarbledCircuitScale": "~50 - 150 MB off-chain garbled circuit; < 1 KB on-chain disprove witness",
+            "postQuantumTradeoff": "CRITICAL: Wrapping post-quantum WHIR inside classical BN254 Groth16 forfeits post-quantum soundness at the L1 bridge layer. Preserving end-to-end PQ L1 enforcement requires either PQ chunked BitVM2/BitVM3 over hash-based recursion or future Bitcoin Script upgrades (OP_CAT + 64-bit arithmetic)."
+          }
+        }
+      }
+    },
+    "elapsedSecs": 68.98
+  },
+  "koalaBearVerifiedTuple": {
+    "prime": "2130706433",
+    "tuple": {
+      "a": 510223063,
+      "b": 858392648,
+      "alpha": 317379016,
+      "y": 1697881908,
+      "q": 127861731
+    },
+    "verified": {
+      "ok": true,
+      "prime": "2130706433",
+      "inputs": {
+        "a": "510223063",
+        "b": "858392648",
+        "alpha": "317379016",
+        "y": "1697881908",
+        "q": "127861731"
+      },
+      "lhs": "272435814474097431",
+      "rhs": "272435814474097431",
+      "expectedY": "1697881908",
+      "expectedQ": "127861731",
+      "rangeChecks": {
+        "aInField": true,
+        "bInField": true,
+        "alphaInField": true,
+        "yInField": true,
+        "qNonNegative": true
+      },
+      "equationHolds": true,
+      "canonicalRemainder": true,
+      "bitWidthLhs": 58,
+      "no63BitOverflow": true,
+      "reason": null
+    }
+  },
+  "transactions": [
+    {
+      "txid": "f0d0abf87292e2051572714ad0ae44b76a56767ab8fb9ee5970dfe193fc83152",
+      "fundingTxid": "7243b939a3d6594274913b6a909e52455426525502de40c9419510739c7e639c",
+      "protocol": "utxoref",
+      "kind": "BitVM3 Honest CSV=6 Timeout Settlement",
+      "outcome": "SETTLED_AFTER_CSV",
+      "network": "isolated-regtest-core31",
+      "blockHeight": 117,
+      "blockHash": "51e7c500bd141fe0d04e64442462840df22ea231e453d36104f6851f2eb30341",
+      "vsize": 238,
+      "witnessBytes": 614,
+      "leafId": "timeout-settlement",
+      "standardRelay": true,
+      "mempoolAccepted": true,
+      "custodyModel": "bitcoin-l1-nums-taproot-bitvm3-dispute",
+      "proofIds": [
+        "utxoref-bitvm3-whir-dispute"
+      ],
+      "summary": "BitVM3 Honest CSV=6 Timeout Settlement (NUMS Taproot 36,387-leaf bond; verifychain 4 0 verified; leaf timeout-settlement)"
+    },
+    {
+      "txid": "f0004ba5685ba77b38130abdfa70579270447819ce76575b5b6e338cfb2c778c",
+      "fundingTxid": "5548bc47ed19ed6fedd12f3b46eaa05e3cffe97ef74dbc9570b7461404a01d58",
+      "protocol": "utxoref",
+      "kind": "BitVM3 L1 Slashing: Forged WHIR Cross-Proof Bridge",
+      "outcome": "SLASHED_ON_L1_INPUT_BINDING",
+      "network": "isolated-regtest-core31",
+      "blockHeight": 119,
+      "blockHash": "3a229f1f496cae14c36acbc9908377c51a8644d4449742b836751a28703f7e3e",
+      "vsize": 254,
+      "witnessBytes": 678,
+      "leafId": "input:whir_b00_lhs_0:0",
+      "standardRelay": true,
+      "mempoolAccepted": true,
+      "custodyModel": "bitcoin-l1-nums-taproot-bitvm3-dispute",
+      "proofIds": [
+        "utxoref-bitvm3-whir-dispute"
+      ],
+      "summary": "BitVM3 L1 Slashing: Forged WHIR Cross-Proof Bridge (NUMS Taproot 36,387-leaf bond; verifychain 4 0 verified; leaf input:whir_b00_lhs_0:0)"
+    },
+    {
+      "txid": "615256be6d4f8c3aafc50f906d29f5367f71bfabf933c53e54e301c0f01f206a",
+      "fundingTxid": "4b2713c39550756f88529ff53b12db88f3244edb0ee76a2791dd8b93f5c348aa",
+      "protocol": "utxoref",
+      "kind": "BitVM3 L1 Slashing: Fraudulent KoalaBear WHIR Gate",
+      "outcome": "SLASHED_ON_L1_KOALABEAR_GATE",
+      "network": "isolated-regtest-core31",
+      "blockHeight": 121,
+      "blockHash": "7e8e1f4848090f8439078711630c4d063018b55a553d5212b34acc4fcf1b5bce",
+      "vsize": 288,
+      "witnessBytes": 812,
+      "leafId": "gate:937:00:1",
+      "standardRelay": true,
+      "mempoolAccepted": true,
+      "custodyModel": "bitcoin-l1-nums-taproot-bitvm3-dispute",
+      "proofIds": [
+        "utxoref-bitvm3-whir-dispute"
+      ],
+      "summary": "BitVM3 L1 Slashing: Fraudulent KoalaBear WHIR Gate (NUMS Taproot 36,387-leaf bond; verifychain 4 0 verified; leaf gate:937:00:1)"
+    },
+    {
+      "txid": "f797083ae008afbf13d10565030fd827afb918f531d67f49219545a62bdad8d3",
+      "fundingTxid": "a0acf2ebbefd474582d68fe2f415504e3b5efcc106f4992b9fa1e103b9c65367",
+      "protocol": "utxoref",
+      "kind": "BitVM3 L1 Slashing: Operator Wire Equivocation",
+      "outcome": "SLASHED_ON_L1_EQUIVOCATION",
+      "network": "isolated-regtest-core31",
+      "blockHeight": 123,
+      "blockHash": "2907cba62fb064aec66867b3882ed0ff835017c5a15af8634502e27b9ed99ec1",
+      "vsize": 271,
+      "witnessBytes": 745,
+      "leafId": "equivocation:whir_b03_lhs_0",
+      "standardRelay": true,
+      "mempoolAccepted": true,
+      "custodyModel": "bitcoin-l1-nums-taproot-bitvm3-dispute",
+      "proofIds": [
+        "utxoref-bitvm3-whir-dispute"
+      ],
+      "summary": "BitVM3 L1 Slashing: Operator Wire Equivocation (NUMS Taproot 36,387-leaf bond; verifychain 4 0 verified; leaf equivocation:whir_b03_lhs_0)"
+    }
+  ],
+  "arkZkMiniscript": {
+    "summaryId": "502fed3db3d823475cd3c305af67934a43923b5bd4439fe2d73bc33664a95675",
+    "receipts": [
+      {
+        "role": "cooperative_round",
+        "claimId": "40b3577b81a5e644758c5864a6333bba33cc230b3fda3061f7fcd5b180f3ebd4",
+        "receiptId": "9b8f3a7342bf1815c2951aa62b6dc5b03f006160db2c7c8a29d6ca8ddede6eec",
+        "verified": true,
+        "selectedTaprootPath": {
+          "algorithm": "ark_tapbranch_v1_structural_sha256",
+          "maxDepth": 3,
+          "selectedLeafRole": "cooperative_round",
+          "selectedTapLeafHash": "8dc604fa7fe0838318061c62ab48a284cf78f649705a11c0bf6a654c0072cc3a",
+          "taprootLeafRoot": "c97ebd1a80a2872a8a5ebf409d8493a33fe46762dac1f1ef74430252fa3836f8",
+          "pathDepth": 3,
+          "path": [
+            {
+              "level": 0,
+              "siblingSide": "right",
+              "siblingNodeKind": "leaf",
+              "siblingRole": "owner_csv_exit",
+              "siblingHash": "6e1f2643eb32ddd2be8c61434610158124acecf9e74b7843c0bbdf0565f51536"
+            },
+            {
+              "level": 1,
+              "siblingSide": "right",
+              "siblingNodeKind": "branch",
+              "siblingRole": null,
+              "siblingHash": "bff956c63945a5806280b96ff171a6ea4700095d69ba9cbe453cba570a57a900"
+            },
+            {
+              "level": 2,
+              "siblingSide": "right",
+              "siblingNodeKind": "leaf",
+              "siblingRole": "utxoref_challenge_publication",
+              "siblingHash": "29087138601b332a91f24f03d4c02e40ba5b6f505bdf6b3668b3a0165f43b5a6"
+            }
+          ],
+          "pathCommitment": "bf064b8224e74e9605f43c562397470704546ece370e4b9a76b42d517aa94f07"
+        },
+        "taprootLeafCount": 5,
+        "proofSystem": "cairo-stwo-ark-miniscript"
+      },
+      {
+        "role": "owner_csv_exit",
+        "claimId": "589f156dbccb89aab19cd2cb3fcea21bc6bf0bbc192240c883f7c0732d99d3c1",
+        "receiptId": "e263fe258ba8a08d30df6faab334dbc6cf1012c1674f84552cce38bcf50cc5e5",
+        "verified": true,
+        "selectedTaprootPath": {
+          "algorithm": "ark_tapbranch_v1_structural_sha256",
+          "maxDepth": 3,
+          "selectedLeafRole": "owner_csv_exit",
+          "selectedTapLeafHash": "6e1f2643eb32ddd2be8c61434610158124acecf9e74b7843c0bbdf0565f51536",
+          "taprootLeafRoot": "c97ebd1a80a2872a8a5ebf409d8493a33fe46762dac1f1ef74430252fa3836f8",
+          "pathDepth": 3,
+          "path": [
+            {
+              "level": 0,
+              "siblingSide": "left",
+              "siblingNodeKind": "leaf",
+              "siblingRole": "cooperative_round",
+              "siblingHash": "8dc604fa7fe0838318061c62ab48a284cf78f649705a11c0bf6a654c0072cc3a"
+            },
+            {
+              "level": 1,
+              "siblingSide": "right",
+              "siblingNodeKind": "branch",
+              "siblingRole": null,
+              "siblingHash": "bff956c63945a5806280b96ff171a6ea4700095d69ba9cbe453cba570a57a900"
+            },
+            {
+              "level": 2,
+              "siblingSide": "right",
+              "siblingNodeKind": "leaf",
+              "siblingRole": "utxoref_challenge_publication",
+              "siblingHash": "29087138601b332a91f24f03d4c02e40ba5b6f505bdf6b3668b3a0165f43b5a6"
+            }
+          ],
+          "pathCommitment": "bcc9cd524c3d23cd98394c734379b0c62eb272c2ca6c819d415a08e70c5d29b3"
+        },
+        "taprootLeafCount": 5,
+        "proofSystem": "cairo-stwo-ark-miniscript"
+      },
+      {
+        "role": "asp_forfeit_guard",
+        "claimId": "aeaecf93d8206db4e0a66d72e75580d0ab70a17dab6efdbfa8c57782816cbae2",
+        "receiptId": "45cf25cad368ae31ce24a9368723a790509b416f0aebe195d8be7afff0477817",
+        "verified": true,
+        "selectedTaprootPath": {
+          "algorithm": "ark_tapbranch_v1_structural_sha256",
+          "maxDepth": 3,
+          "selectedLeafRole": "asp_forfeit_guard",
+          "selectedTapLeafHash": "55ac950d92b70e5d8ae4a3c5f7f80305ad366ff594ce73e2ab50ee7a629536e6",
+          "taprootLeafRoot": "c97ebd1a80a2872a8a5ebf409d8493a33fe46762dac1f1ef74430252fa3836f8",
+          "pathDepth": 3,
+          "path": [
+            {
+              "level": 0,
+              "siblingSide": "right",
+              "siblingNodeKind": "leaf",
+              "siblingRole": "dlc_virtual_cet_settlement",
+              "siblingHash": "fa43d12f2f77e6aa29dd88cf370ff5b18f15ebf3385db339fd00be69895f3b92"
+            },
+            {
+              "level": 1,
+              "siblingSide": "left",
+              "siblingNodeKind": "branch",
+              "siblingRole": null,
+              "siblingHash": "c14545b24183f27a73455944b15934f9e10b88fcbd87895a1130dd25b6284fc3"
+            },
+            {
+              "level": 2,
+              "siblingSide": "right",
+              "siblingNodeKind": "leaf",
+              "siblingRole": "utxoref_challenge_publication",
+              "siblingHash": "29087138601b332a91f24f03d4c02e40ba5b6f505bdf6b3668b3a0165f43b5a6"
+            }
+          ],
+          "pathCommitment": "88dd5e20f12e38963089df7fdf7e42081358354d4454df314f6b40acab3ef259"
+        },
+        "taprootLeafCount": 5,
+        "proofSystem": "cairo-stwo-ark-miniscript"
+      },
+      {
+        "role": "dlc_virtual_cet_settlement",
+        "claimId": "de252ed6c94d57221cf3874da2edc3a2014bc6ddb54cbaa97f1fbe2614108e11",
+        "receiptId": "e7b3c9e6f984695fd31788d20ff6437d7ce9889df17d4e2ded2e65f3634ce05c",
+        "verified": true,
+        "selectedTaprootPath": {
+          "algorithm": "ark_tapbranch_v1_structural_sha256",
+          "maxDepth": 3,
+          "selectedLeafRole": "dlc_virtual_cet_settlement",
+          "selectedTapLeafHash": "fa43d12f2f77e6aa29dd88cf370ff5b18f15ebf3385db339fd00be69895f3b92",
+          "taprootLeafRoot": "c97ebd1a80a2872a8a5ebf409d8493a33fe46762dac1f1ef74430252fa3836f8",
+          "pathDepth": 3,
+          "path": [
+            {
+              "level": 0,
+              "siblingSide": "left",
+              "siblingNodeKind": "leaf",
+              "siblingRole": "asp_forfeit_guard",
+              "siblingHash": "55ac950d92b70e5d8ae4a3c5f7f80305ad366ff594ce73e2ab50ee7a629536e6"
+            },
+            {
+              "level": 1,
+              "siblingSide": "left",
+              "siblingNodeKind": "branch",
+              "siblingRole": null,
+              "siblingHash": "c14545b24183f27a73455944b15934f9e10b88fcbd87895a1130dd25b6284fc3"
+            },
+            {
+              "level": 2,
+              "siblingSide": "right",
+              "siblingNodeKind": "leaf",
+              "siblingRole": "utxoref_challenge_publication",
+              "siblingHash": "29087138601b332a91f24f03d4c02e40ba5b6f505bdf6b3668b3a0165f43b5a6"
+            }
+          ],
+          "pathCommitment": "78e258989a2cbd1b6a75a330353be1076ee7289ae978f164184a9342aab614e9"
+        },
+        "taprootLeafCount": 5,
+        "proofSystem": "cairo-stwo-ark-miniscript"
+      },
+      {
+        "role": "utxoref_challenge_publication",
+        "claimId": "283ccd1b82b5b0f5b0182b828466e04da60da30eae0410bbc5ea1b9d2d3936bd",
+        "receiptId": "9e8cf05d6d7d58b10265ff065de8b1339415c7cfaf482e597cfe3e657e4e1f39",
+        "verified": true,
+        "selectedTaprootPath": {
+          "algorithm": "ark_tapbranch_v1_structural_sha256",
+          "maxDepth": 3,
+          "selectedLeafRole": "utxoref_challenge_publication",
+          "selectedTapLeafHash": "29087138601b332a91f24f03d4c02e40ba5b6f505bdf6b3668b3a0165f43b5a6",
+          "taprootLeafRoot": "c97ebd1a80a2872a8a5ebf409d8493a33fe46762dac1f1ef74430252fa3836f8",
+          "pathDepth": 1,
+          "path": [
+            {
+              "level": 2,
+              "siblingSide": "left",
+              "siblingNodeKind": "branch",
+              "siblingRole": null,
+              "siblingHash": "785b966f7f55f690972556df596e1913e83e64ff1f7d9ce5ed21db010fa3ec77"
+            }
+          ],
+          "pathCommitment": "0f3c43506b1311777de98a8a69e72bb4524ba5d09dda5e48a4c72428ed36b256"
+        },
+        "taprootLeafCount": 5,
+        "proofSystem": "cairo-stwo-ark-miniscript"
+      }
+    ]
+  },
+  "shinigamiVirtualCet": [
+    {
+      "receiptId": "dbd69f94ecf07dc5aa799ac7c8c70f10915217287f473ec0666209cdbbb5fe8b",
+      "claimId": "c4b1dde132c5b16c8fac3e4f6fa61e6011bd03334ab58daca020fe8a03bb1324",
+      "proofSystem": "shinigami-stwo",
+      "outcomeCount": 17,
+      "materializedCetCount": 0,
+      "bindingCommitment": "0x41036c6cd88532a744f6c90940aa477b8c11b0b",
+      "verified": true
+    },
+    {
+      "receiptId": "2f5f7587c6c9476c7b4fdc75655223c2944a5881532ca14ea88de2cef046e97b",
+      "claimId": "2825d7f388d5fd60fcc680ca4ddfada223a308d3b49556c9d02d39e2df415bef",
+      "proofSystem": "shinigami-stwo",
+      "outcomeCount": 101,
+      "materializedCetCount": 0,
+      "bindingCommitment": "0x456e99ebacae5d27d9c5c9cd19b8a3c5284a95d",
+      "verified": false
+    },
+    {
+      "receiptId": "0bc431c43fe5e80aa2852876c1d97015e8d2492f948edd5606b627f469af8e8a",
+      "claimId": "51c0abb9dca0adb606c2c264df4577ade7c7142ee7c4e0bc7233017b05e5c97d",
+      "proofSystem": "shinigami-stwo",
+      "outcomeCount": 1001,
+      "materializedCetCount": 0,
+      "bindingCommitment": "0x4f93008734940d8c265867ddb65e1b7d8bd80fc",
+      "verified": false
+    }
+  ],
+  "leanFormalVerification": {
+    "leanVersion": "v4.35.0",
+    "mathlibUsed": false,
+    "moduleCount": 11,
+    "totalTheorems": 282,
+    "totalAxioms": 2,
+    "totalSorry": 0,
+    "declaredAxioms": [
+      "signatures_unforgeable",
+      "sha256_binding"
+    ],
+    "modules": [
+      {
+        "file": "formal/UTXORefAxioms.lean",
+        "moduleName": "UTXORefAxioms",
+        "lines": 143,
+        "theoremCount": 8,
+        "theorems": [
+          "digest_binding_of_encoding",
+          "deployed_emitted_presignature_validator_signed",
+          "deployed_committed_cet_set_unique",
+          "deployed_adaptor_oracles_signed_announcements",
+          "deployed_hash_binding",
+          "deployed_wire_preimage_unique",
+          "deployed_espresso_manifest_hash_binds_core",
+          "deployed_espresso_statement_binds_core"
+        ],
+        "axioms": [
+          "signatures_unforgeable",
+          "sha256_binding"
+        ],
+        "sorryCount": 0,
+        "githubUrl": "UTXORefAxioms.lean"
+      },
+      {
+        "file": "formal/UTXORefFormal.lean",
+        "moduleName": "UTXORefFormal",
+        "lines": 21,
+        "theoremCount": 0,
+        "theorems": [],
+        "axioms": [],
+        "sorryCount": 0,
+        "githubUrl": "UTXORefFormal.lean"
+      },
+      {
+        "file": "formal/UTXORefFormal/Adaptor.lean",
+        "moduleName": "UTXORefFormal.Adaptor",
+        "lines": 1018,
+        "theoremCount": 46,
+        "theorems": [
+          "padd_pzero_left",
+          "padd_pneg_left",
+          "padd_left_cancel",
+          "padd_right_cancel",
+          "padd_right_comm",
+          "pneg_unique",
+          "padd_pneg_cancel_right",
+          "smul_szero",
+          "smul_sneg",
+          "sadd_szero_left",
+          "sadd_sneg_left",
+          "sub_add_cancel",
+          "add_sub_cancel_left",
+          "schnorrVerify_iff",
+          "schnorrVerify_iff_attests",
+          "parseOk_iff",
+          "adaptorVerify_iff",
+          "adaptorVerifyForPoint_iff",
+          "pneg_ne_pzero",
+          "evenSecret_point",
+          "adaptorSignStep_some",
+          "adaptorSign_some",
+          "adaptorSign_equation",
+          "adaptorSign_s0_ne",
+          "adaptorSign_verify_iff",
+          "adaptorSign_verifies",
+          "rustLoop_eq_findSome",
+          "rust_adaptorSign_eq_js",
+          "adaptorComplete_eq_some_iff",
+          "complete_verifies_iff",
+          "adaptorComplete_iff",
+          "presig_not_signature"
+        ],
+        "axioms": [],
+        "sorryCount": 0,
+        "githubUrl": "Adaptor.lean"
+      },
+      {
+        "file": "formal/UTXORefFormal/BitVM.lean",
+        "moduleName": "UTXORefFormal.BitVM",
+        "lines": 1762,
+        "theoremCount": 64,
+        "theorems": [
+          "mem_combos",
+          "mem_invalidRows",
+          "invalidRows_wrong",
+          "fraudsOf_nil_iff",
+          "mem_fraudsOf",
+          "structureCheck_some",
+          "verifyTrace_spec",
+          "verified_gate_wires",
+          "mem_primary",
+          "not_primary_of_produced",
+          "mem_primary_of",
+          "terminal_mem",
+          "deriveExpected_keys",
+          "buildTemplate_spec",
+          "expectedFor_nonlegacy",
+          "expectedFor_legacy",
+          "template_expected_known",
+          "template_terminal_known",
+          "template_refuses_short_window",
+          "template_window_bounds",
+          "template_requires_output_leaf",
+          "legacy_template_has_no_output_leaf",
+          "verified_template_window_and_output",
+          "verified_template_inputs_derived",
+          "graph_window_check",
+          "zipWith_row",
+          "zip_forall_eq",
+          "gate_leaf_mem",
+          "input_leaf_mem",
+          "leaf_mem_template",
+          "template_keys_primary",
+          "findBindingAux_found"
+        ],
+        "axioms": [],
+        "sorryCount": 0,
+        "githubUrl": "BitVM.lean"
+      },
+      {
+        "file": "formal/UTXORefFormal/EspressoAccounting.lean",
+        "moduleName": "UTXORefFormal.EspressoAccounting",
+        "lines": 742,
+        "theoremCount": 23,
+        "theorems": [
+          "sumFin_zero",
+          "sumFin_add",
+          "sumFin_sub_add",
+          "sumFin_upd_add",
+          "sumFin_upd_sub",
+          "sumFin_transfer",
+          "EpochRecord",
+          "activeUtxoSum_cons",
+          "activeUtxoSum_filter_add",
+          "Conserves",
+          "init_conserves",
+          "observeDeposit_preserves_conserves",
+          "reserveCollateral_preserves_conserves",
+          "releaseCollateral_preserves_conserves",
+          "transfer_preserves_conserves",
+          "prepareEpoch_rejects_duplicate_funding",
+          "prepareEpoch_rejects_concurrent_lock",
+          "prepareEpoch_preserves_conserves",
+          "rejectEpoch_preserves_conserves",
+          "confirmFirst_preserves_conserves",
+          "confirmAfterReorg_conflict_quarantines",
+          "confirmAfterReorg_same_txid_preserves_conserves",
+          "every_reachable_namespace_conserves"
+        ],
+        "axioms": [],
+        "sorryCount": 0,
+        "githubUrl": "EspressoAccounting.lean"
+      },
+      {
+        "file": "formal/UTXORefFormal/EspressoProfile.lean",
+        "moduleName": "UTXORefFormal.EspressoProfile",
+        "lines": 501,
+        "theoremCount": 15,
+        "theorems": [
+          "limitsForProfile_maxCountedOps",
+          "testnet4_asset_symbol_distinct_from_signet",
+          "testnet4_genesis_distinct_from_signet",
+          "verifyVaultManifest_ok_iff",
+          "verifyVaultManifest_rejects_over_201_ops",
+          "verifyVaultManifest_standard_bounds",
+          "verifyVaultManifest_qualification_honest",
+          "verifyVaultManifest_countable_iff_unreserved",
+          "verifyVaultManifest_hash_binds_core",
+          "scanVaultSet_preserves_nodup_and_sum",
+          "buildVaultSet_unique_and_exact",
+          "verifyEpochStatement_sound",
+          "verifyEpochStatement_binds_core",
+          "buildTestnet4Config_forbids_public_broadcast",
+          "buildTestnet4Config_safe_defaults"
+        ],
+        "axioms": [],
+        "sorryCount": 0,
+        "githubUrl": "EspressoProfile.lean"
+      },
+      {
+        "file": "formal/UTXORefFormal/OneShot.lean",
+        "moduleName": "UTXORefFormal.OneShot",
+        "lines": 1311,
+        "theoremCount": 60,
+        "theorems": [
+          "Pc",
+          "Sys",
+          "inv_setPc_same_post",
+          "inv_consume",
+          "reach_inv",
+          "step_marker_permanent",
+          "signer_marker_present_when_signing",
+          "signer_marker_present_before_sign",
+          "signer_at_most_one_presignature_per_digest",
+          "signer_consumed_digest_never_signs",
+          "signer_at_most_one_presignature_per_authorization",
+          "run_mono",
+          "run_signs_marks_digest",
+          "run_consumed_never_signs",
+          "signCount_zero_of_mem",
+          "signer_run_sequence_at_most_one_presignature",
+          "consume_mono",
+          "consume_ok_iff",
+          "consume_after_created_refused",
+          "runCalls_ok_nodup",
+          "host_never_consumes_same_pair_twice",
+          "host_consumed_key_never_consumed_again",
+          "toList_keyString",
+          "join_inj",
+          "keyString_injective",
+          "consumption_key_distinct",
+          "consume_other_pair_not_refused",
+          "upd_other",
+          "ledgerInv_empty",
+          "ledgerInv_apply",
+          "ledgerInv_rollback",
+          "ledger_live_credit_unique"
+        ],
+        "axioms": [],
+        "sorryCount": 0,
+        "githubUrl": "OneShot.lean"
+      },
+      {
+        "file": "formal/UTXORefFormal/Signer.lean",
+        "moduleName": "UTXORefFormal.Signer",
+        "lines": 891,
+        "theoremCount": 23,
+        "theorems": [
+          "bind_ok",
+          "check_ok",
+          "need_ok",
+          "check_then",
+          "need_then",
+          "step_then",
+          "mapE_spec",
+          "dlcFundingOutput_spec",
+          "verifiedAnnouncement_spec",
+          "subsetPoint_spec",
+          "deriveSigningTarget_spec",
+          "verifySigningTarget_spec",
+          "verifyRequest_spec",
+          "run_spec",
+          "emitted_presignature_targets_committed_cet",
+          "bare_sighash_refused",
+          "cet_outside_committed_set_refused",
+          "cet_not_spending_funding_refused",
+          "non_party_signer_refused",
+          "target_funding_is_two_party_nums",
+          "emitted_presignature_validator_signed",
+          "committed_cet_set_unique",
+          "adaptor_oracles_signed_announcements"
+        ],
+        "axioms": [],
+        "sorryCount": 0,
+        "githubUrl": "Signer.lean"
+      },
+      {
+        "file": "formal/UTXORefFormal/TxSet.lean",
+        "moduleName": "UTXORefFormal.TxSet",
+        "lines": 821,
+        "theoremCount": 19,
+        "theorems": [
+          "outputsMatch_eq",
+          "validateSpend_facts",
+          "pairwise_sym",
+          "cetLoop_spec",
+          "validateSet_accepted",
+          "accepted_cet_single_input_funding",
+          "accepted_refund_single_input_funding",
+          "nodup_of_map_nodup",
+          "accepted_members_pairwise_conflict",
+          "accepted_cet_identities_distinct",
+          "accepted_txids_distinct",
+          "accepted_members_nodup",
+          "normalizeFunding_facts",
+          "accepted_refund_sequence_is_committed_csv",
+          "accepted_refund_csv_is_unique_commitment",
+          "accepted_oracle_subsets_sorted_unique",
+          "accepted_same_outcome_have_different_subsets",
+          "accepted_at_most_one_member_confirms",
+          "accepted_same_outcome_same_payout"
+        ],
+        "axioms": [],
+        "sorryCount": 0,
+        "githubUrl": "TxSet.lean"
+      },
+      {
+        "file": "formal/UTXORefFormal/WhirBitVMDispute.lean",
+        "moduleName": "UTXORefFormal.WhirBitVMDispute",
+        "lines": 587,
+        "theoremCount": 16,
+        "theorems": [
+          "koalabear_prime_spec",
+          "koalaBearBitLtP_iff_lt",
+          "koalaBearFold_no_63bit_overflow",
+          "koalaBearFoldValid_iff",
+          "findBindingAux_preimages",
+          "findGate_spendable",
+          "findInput_spendable",
+          "findOutput_spendable",
+          "evidence_spendable_by_challenger",
+          "honest_whir_bitvm_claim_unslashable",
+          "fraudulent_whir_linkage_slashable",
+          "fraudulent_koalabear_gate_slashable",
+          "fraudulent_koalabear_fold_slashable",
+          "equivocating_whir_operator_slashable",
+          "equivocation_script_unspendable_honest",
+          "equivocation_script_spendable_on_dual_reveal"
+        ],
+        "axioms": [],
+        "sorryCount": 0,
+        "githubUrl": "WhirBitVMDispute.lean"
+      },
+      {
+        "file": "formal/UTXORefFormal/WhirClearingV3.lean",
+        "moduleName": "UTXORefFormal.WhirClearingV3",
+        "lines": 431,
+        "theoremCount": 8,
+        "theorems": [
+          "verifyCrossProofLinkageV3_iff",
+          "verifyClearingReportV3_sound",
+          "verifyClearingReportV3_rejects_broken_linkage",
+          "verifyClearingReportV3_rejects_signer_divergence",
+          "sticky_reservation_permanent",
+          "quarantined_is_terminal",
+          "ots_unique_unsigned_tx",
+          "ots_reserved_before_solve_no_direct_relay"
+        ],
+        "axioms": [],
+        "sorryCount": 0,
+        "githubUrl": "WhirClearingV3.lean"
+      }
+    ]
+  }
+}

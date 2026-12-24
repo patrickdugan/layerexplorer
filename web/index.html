@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LayerExplorer — TradeLayer, Lightninger (SatsHedgeZero) &amp; UTXO-Ref ZK Proof Explorer</title>
+  <meta name="description" content="layerexplorer.com — Unified explorer for TradeLayer transactions, Lightninger (SatsHedgeZero) trades, and cryptographic ZK proofs (Spartan-WHIR, Nova, BitVM3 Taproot, Lean 4) across TradeLayer, SatsHedgeZero, and UTXO-Ref.">
+  <meta name="theme-color" content="#05070b">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#/" aria-label="LayerExplorer Home">
+        <img src="/assets/logo.svg" alt="LayerExplorer — TradeLayer, Lightninger, UTXO-Ref" height="36">
+      </a>
+
+      <form class="search-form" id="global-search-form" role="search" autocomplete="off">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input
+          id="global-search-input"
+          type="search"
+          placeholder="Search txid, block, VK pin, TradeLayer tx type, Lightninger trade, Lean theorem…  (/)"
+          aria-label="Universal cross-protocol search"
+        >
+        <kbd class="kbd-hint">/</kbd>
+      </form>
+
+      <div class="status-pills" id="header-status">
+        <span class="pill pill-mode" id="runtime-mode-pill">Loading…</span>
+        <span class="pill pill-honesty" title="All qualification flags remain strictly false; no live mainnet funds">NON-PRODUCTION AUDIT</span>
+      </div>
+    </div>
+
+    <nav class="main-nav" id="main-nav" aria-label="Primary navigation">
+      <div class="nav-inner">
+        <a href="#/" data-route="overview" class="nav-link">Overview</a>
+        <a href="#/tradelayer" data-route="tradelayer" class="nav-link"><span class="dot dot-tl"></span>TradeLayer</a>
+        <a href="#/lightninger" data-route="lightninger" class="nav-link"><span class="dot dot-shz"></span>Lightninger (SHZ)</a>
+        <a href="#/zk-proofs" data-route="zk-proofs" class="nav-link"><span class="dot dot-zk"></span>ZK Proofs</a>
+        <a href="#/utxoref" data-route="utxoref" class="nav-link"><span class="dot dot-utxo"></span>UTXO-Ref &amp; BitVM3</a>
+        <a href="#/verify" data-route="verify" class="nav-link"><span class="dot dot-verify"></span>Verify Lab</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container" id="app-root">
+    <div class="loading-shell">
+      <div class="spinner"></div>
+      <p>Indexing TradeLayer, Lightninger (SatsHedgeZero), and UTXO-Ref receipts…</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>layerexplorer.com</strong> <span class="muted">v4.0.0 · Zero-dependency isomorphic explorer &amp; verifier</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/patrickdugan/layerexplorer" target="_blank" rel="noopener">layerexplorer</a>
+        <a href="https://github.com/patrickdugan/TradeLayer-Rust" target="_blank" rel="noopener">TradeLayer-Rust</a>
+        <a href="https://github.com/patrickdugan/SatsHedgeZero" target="_blank" rel="noopener">SatsHedgeZero</a>
+        <a href="https://github.com/patrickdugan/UTXO-Ref" target="_blank" rel="noopener">UTXO-Ref</a>
+      </div>
+      <div class="footer-honesty muted">
+        Explicit scope boundary: TradeLayer WHIR V3 runs on isolated BIP-325 Signet (off-chain proof-gated custody); Lightninger clearing receipts cover public Testnet4 (valueless tBTC4) &amp; Core regtest; UTXO-Ref BitVM3 Taproot slashing covers 7,144-gate claim-binding + KoalaBear fold on Core 31.1 regtest (full 6.89B-gate WHIR verifier remains off-chain). All production qualification flags are strictly <code>false</code>.
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

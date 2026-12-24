@@ -1,0 +1,52 @@
+name: LayerExplorer CI
+
+on:
+  push:
+    branches: [master, main, 'v4/**']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify zero external runtime dependencies
+        run: |
+          node -e "const p=require('./package.json'); if(Object.keys(p.dependencies||{}).length!==0) process.exit(1); console.log('ZERO_DEPS_OK');"
+      - name: Run full test suite (verifiers, data integrity, HTTP/SSE API, static build)
+        run: npm test
+      - name: Build Netlify static bundle
+        run: npm run build
+      - name: Verify static bundle outputs exist and contain zero unscrubbed paths
+        run: |
+          node -e "
+          const fs = require('fs');
+          const path = require('path');
+          for (const rel of ['dist/index.html','dist/app.js','dist/styles.css','dist/lib/verifiers.mjs','dist/data/manifest.json','dist/data/tradelayer.json','dist/data/lightninger.json','dist/data/utxoref.json','dist/data/proofs.json']) {
+            if (!fs.existsSync(rel)) throw new Error('Missing ' + rel);
+          }
+          const bad = [];
+          function walk(d) {
+            for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+              const p = path.join(d, e.name);
+              if (e.isDirectory()) walk(p);
+              else if (/\.(json|js|mjs|html|css|md)$/i.test(e.name)) {
+                const txt = fs.readFileSync(p, 'utf8');
+                for (const pat of [/C:\\\\Users/i, /C:\/Users/i, /D:\\\\/i, /D:\//i, /Users[\\\/]patri/i, /ghp_/i, /hf_/i]) {
+                  if (pat.test(txt)) bad.push([p, String(pat)]);
+                }
+              }
+            }
+          }
+          walk('dist');
+          if (bad.length) throw new Error('Unscrubbed tokens: ' + JSON.stringify(bad));
+          console.log('DIST_SCRUB_OK');
+          "

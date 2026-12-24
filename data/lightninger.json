@@ -1,0 +1,855 @@
+{
+  "sourceCommit": "c6e99c5a7e58848400b8e930a44ae4b9fc8ebf92",
+  "hftBenchmark": {
+    "schema": "shz-hft-benchmark-receipt-v1",
+    "milestone_gates": {
+      "m1_sustained_ge_5000_intents_per_sec": true,
+      "m1_p99_lt_1500_us": true,
+      "m2_1000_fills_100ms_coalesced": true
+    },
+    "worker_connections": 12,
+    "phase_a_latency_intents": 1200,
+    "total_signed_intents": 7200,
+    "total_matched_fills": 1049,
+    "total_coalesced_ln_commits": 60,
+    "cancel_on_disconnect_verified": true,
+    "throughput_wall_time_ms": 212.64,
+    "sustained_signed_intents_per_sec": 28217.14,
+    "single_intent_p50_us": 161,
+    "single_intent_p95_us": 502,
+    "single_intent_p99_us": 1433,
+    "single_intent_max_us": 3026,
+    "client_ws_rtt_p50_us": 439,
+    "client_ws_rtt_p99_us": 5677,
+    "mass_quote_batch20_p50_us": 4359,
+    "testnet4_chain_reachable": true,
+    "testnet4_tip_height": 163097,
+    "production_ready": false
+  },
+  "explorerBetaRoadmap": {
+    "schema": "shz-hft-explorer-beta-receipt-v1",
+    "snapshot_date": "2026-11-24",
+    "roadmap_completion_pct": 100,
+    "milestones": {
+      "M1_shz_hft_01_ws_rest_engine": {
+        "status": "complete",
+        "sustained_signed_intents_per_sec": 28217.14,
+        "single_intent_p50_us": 161,
+        "single_intent_p95_us": 502,
+        "single_intent_p99_us": 1433,
+        "cancel_on_disconnect_verified": true,
+        "mass_quote_verified": true
+      },
+      "M2_shz_hft_02_testnet4_ln_coalescer": {
+        "status": "complete",
+        "absorbed_hft_fills": 1049,
+        "coalesced_100ms_commits": 60,
+        "ptlc_instant_withdrawal_adaptor_verified": true
+      },
+      "M3_shz_exp_03_protocol_explorer_ui": {
+        "status": "complete",
+        "panes_verified": 5,
+        "ui_unit_tests_passed": 21,
+        "live_browser_visual_audit_console_errors": 0
+      },
+      "M4_shz_hft_04_rollup_scheduler_and_watchtower": {
+        "status": "complete",
+        "dynamic_n_party_vault_inputs_verified": 5,
+        "testnet4_tip_height_verified": 163097,
+        "testnet4_shzidx01_anchor_txid": "7246cb0a22b276db8cfb1111c2626691000f3e5e2b0e049baba84d2affddc130",
+        "testnet4_offline_0x83_clearing_txid": "ca258b44b2700a493360512bc5d6f7f4640ed794edd90ed6d3560d61af8470c1",
+        "testnet4_vault_funding_txid": "38f9915d6d93a9cf8b60773b4f67cc867c552503e0690f74a382112a5c32e797"
+      },
+      "M5_shz_prod_05_in_circuit_sighash_and_garbled_gate": {
+        "status": "complete_beta_scope",
+        "in_circuit_bip341_tapsighash_modes_verified": [
+          "0x83",
+          "0x01",
+          "0x00"
+        ],
+        "core31_drill_e_garbled_nand_gate_slash_verified": true,
+        "max_tapscript_witness_item_bytes": 72,
+        "core31_standard_limit_bytes": 80,
+        "full_groth16_garbled_circuit_l1_verified": false,
+        "production_ready": false
+      }
+    }
+  },
+  "trades": [
+    {
+      "id": "7c0b5405cbc5e9457ad7ce7fd7938b625e68922a2c2d13f5d7c6f7e68c032d51",
+      "label": "Trade 1 (Testnet4): Alice Long $1 vs Bob Short $1 @ $80,000",
+      "network": "bitcoin-testnet4",
+      "instrument": "BTC-INVERSE-PERP",
+      "longParty": "Alice",
+      "shortParty": "Bob",
+      "executionPriceUsd": 80000,
+      "clearingMarkPriceUsd": 125000,
+      "notionalUsd": 1,
+      "longMarginSats": 625,
+      "shortMarginSats": 1000,
+      "protocolFeeSats": 0,
+      "fundingTxid": "2fc1511cfeb53b4e5d014d013139d4e3d397d876954564c84b3f1ad6a4cf6312",
+      "fundingVout": 0,
+      "settlementTxid": "c9136b4e090d92e00ffb76416d2af207146abacc095c452443f77160cc3c4551",
+      "explorerUri": "c9136b4e090d92e00ffb76416d2af207146abacc095c452443f77160cc3c4551",
+      "anchorHeight": 162905,
+      "settlementMode": "LN-DLC + Nova CompressedSNARK",
+      "proofId": "shz-testnet4-3party-nova"
+    },
+    {
+      "id": "39fc09649353bc1473d4a5ed7e27399060dbb8c928935ec6636494f823d0125b",
+      "label": "Trade 2 (Testnet4): Bob Long $1 vs Carol Short $1 @ $100,000 (Bob Flattens)",
+      "network": "bitcoin-testnet4",
+      "instrument": "BTC-INVERSE-PERP",
+      "longParty": "Bob",
+      "shortParty": "Carol",
+      "executionPriceUsd": 100000,
+      "clearingMarkPriceUsd": 125000,
+      "notionalUsd": 1,
+      "longMarginSats": 500,
+      "shortMarginSats": 625,
+      "protocolFeeSats": 0,
+      "fundingTxid": "2fc1511cfeb53b4e5d014d013139d4e3d397d876954564c84b3f1ad6a4cf6312",
+      "fundingVout": 1,
+      "settlementTxid": "c9136b4e090d92e00ffb76416d2af207146abacc095c452443f77160cc3c4551",
+      "explorerUri": "c9136b4e090d92e00ffb76416d2af207146abacc095c452443f77160cc3c4551",
+      "anchorHeight": 162905,
+      "settlementMode": "LN-DLC + Nova CompressedSNARK",
+      "proofId": "shz-testnet4-3party-nova"
+    },
+    {
+      "id": "ef57400709e89c94adec64f4d9a4cb1c4fb26b1a383471d7396da41ec87cb9ef",
+      "label": "Trade 3 (Testnet4): Carol Long $1 vs Alice Short $1 @ $125,000 (Alice Closes)",
+      "network": "bitcoin-testnet4",
+      "instrument": "BTC-INVERSE-PERP",
+      "longParty": "Carol",
+      "shortParty": "Alice",
+      "executionPriceUsd": 125000,
+      "clearingMarkPriceUsd": 125000,
+      "notionalUsd": 1,
+      "longMarginSats": 400,
+      "shortMarginSats": 400,
+      "protocolFeeSats": 0,
+      "fundingTxid": "2fc1511cfeb53b4e5d014d013139d4e3d397d876954564c84b3f1ad6a4cf6312",
+      "fundingVout": 2,
+      "settlementTxid": "c9136b4e090d92e00ffb76416d2af207146abacc095c452443f77160cc3c4551",
+      "explorerUri": "c9136b4e090d92e00ffb76416d2af207146abacc095c452443f77160cc3c4551",
+      "anchorHeight": 162905,
+      "settlementMode": "LN-DLC + Nova CompressedSNARK",
+      "proofId": "shz-testnet4-3party-nova"
+    },
+    {
+      "id": "06c8e77b2f0c73d32f7b4b4ce357ec6afaaee2ab50aba3a42bd432bd7d3312a2",
+      "label": "Trade 1: Alice Long $33k vs Bob 1x Short $33k @ $50,000",
+      "network": "bitcoin-regtest",
+      "instrument": "BTC-INVERSE-PERP",
+      "longParty": "Alice",
+      "shortParty": "Bob",
+      "executionPriceUsd": 50000,
+      "clearingMarkPriceUsd": 60000,
+      "notionalUsd": 33000,
+      "longMarginSats": 33000000,
+      "shortMarginSats": 66000000,
+      "protocolFeeSats": 0,
+      "fundingTxid": "435f9c1fbe7c5beb179d95067bf89bdc1a05b1f57674b1743e1e41a3bce0e3c2",
+      "fundingVout": 1,
+      "settlementTxid": "45617343f9f1b0782675b8a054c7d8a5b7b222e45b844a78554c75f9ed1bfeea",
+      "explorerUri": null,
+      "anchorHeight": 162905,
+      "settlementMode": "BitVM3 Nova Atomic Clearing (Core Regtest)",
+      "proofId": "shz-core33k-nova"
+    },
+    {
+      "id": "636eab872e3b757f6a48cafb4b4f1e7b1eafe0538c2010367aa6243d7dfb1aa6",
+      "label": "Trade 2: Bob Long $33k vs Carol 1x Short $33k @ $55,000 (Bob Flattens Delta)",
+      "network": "bitcoin-regtest",
+      "instrument": "BTC-INVERSE-PERP",
+      "longParty": "Bob",
+      "shortParty": "Carol",
+      "executionPriceUsd": 55000,
+      "clearingMarkPriceUsd": 60000,
+      "notionalUsd": 33000,
+      "longMarginSats": 30000000,
+      "shortMarginSats": 60000000,
+      "protocolFeeSats": 0,
+      "fundingTxid": "3b3315071de299fa54f5d16c7c1c6a2858e7e46f14ae63b96488e0bb501b9cfa",
+      "fundingVout": 0,
+      "settlementTxid": "45617343f9f1b0782675b8a054c7d8a5b7b222e45b844a78554c75f9ed1bfeea",
+      "explorerUri": null,
+      "anchorHeight": 162905,
+      "settlementMode": "BitVM3 Nova Atomic Clearing (Core Regtest)",
+      "proofId": "shz-core33k-nova"
+    },
+    {
+      "id": "8f14d263e086cd4e28090333015bfaf6aef472b82ebae22ce9653d383d7838c5",
+      "label": "Trade 3: Carol Long $33k vs Alice Short $33k @ $60,000 (Winner Alice Closes)",
+      "network": "bitcoin-regtest",
+      "instrument": "BTC-INVERSE-PERP",
+      "longParty": "Carol",
+      "shortParty": "Alice",
+      "executionPriceUsd": 60000,
+      "clearingMarkPriceUsd": 60000,
+      "notionalUsd": 33000,
+      "longMarginSats": 27500000,
+      "shortMarginSats": 27500000,
+      "protocolFeeSats": 0,
+      "fundingTxid": "70ef697865d7d0470f6735b68855ef46d96f80d948b91de4af8a05a8c63557f1",
+      "fundingVout": 0,
+      "settlementTxid": "45617343f9f1b0782675b8a054c7d8a5b7b222e45b844a78554c75f9ed1bfeea",
+      "explorerUri": null,
+      "anchorHeight": 162905,
+      "settlementMode": "BitVM3 Nova Atomic Clearing (Core Regtest)",
+      "proofId": "shz-core33k-nova"
+    }
+  ],
+  "settlements": [
+    {
+      "txid": "c9136b4e090d92e00ffb76416d2af207146abacc095c452443f77160cc3c4551",
+      "wtxid": "e0b0d8e59502377cd303263670bc5bbff93a1c7ed5f16d3a2cc24a64ac40a6bf",
+      "fundingTxid": "2fc1511cfeb53b4e5d014d013139d4e3d397d876954564c84b3f1ad6a4cf6312",
+      "protocol": "lightninger",
+      "kind": "Live Testnet4 3-Party Nova Atomic Clearing",
+      "network": "bitcoin-testnet4",
+      "blockHeight": 162905,
+      "blockHash": "00000000003c7b7ed5977f97e3286329502d8a6d6d32f4b1ed073aa76fb32484",
+      "vsize": 505,
+      "feeSats": 1110,
+      "mempoolAccepted": true,
+      "explorerUri": "c9136b4e090d92e00ffb76416d2af207146abacc095c452443f77160cc3c4551",
+      "fundingExplorerUri": "2fc1511cfeb53b4e5d014d013139d4e3d397d876954564c84b3f1ad6a4cf6312",
+      "novaVerified": true,
+      "productionReady": false,
+      "frostSigners": [
+        1,
+        3,
+        5
+      ],
+      "frostPubkeyX": "7962d45b38e8bcf82fa8efa8432a01f20c9a53e24c7d3f11df197cb8e70926da",
+      "proofIds": [
+        "shz-testnet4-3party-nova"
+      ],
+      "summary": "Live Public Bitcoin Testnet4 3-Party, 3-Trade ($80k -> $100k -> $125k) Collated DLC Margin Clearing + BitVM3 Nova CompressedSNARK"
+    },
+    {
+      "txid": "ca258b44b2700a493360512bc5d6f7f4640ed794edd90ed6d3560d61af8470c1",
+      "wtxid": "3ffb76424476f676055bd9e549cf6759196528cfcd51e761ee7f37132db847cd",
+      "fundingTxid": "2ac7713ebe39faee61f73d1cd5440a0ad3432c487da967709e820b391c51d7b3",
+      "protocol": "lightninger",
+      "kind": "Live Testnet4 Bob-Offline Routed Clearing (MNR-03)",
+      "network": "bitcoin-testnet4",
+      "blockHeight": 162934,
+      "blockHash": "0000000040e64500d899a5deb0f0db7c0e55222d281781b698d5aad22ff7f7c2",
+      "vsize": 599,
+      "feeSats": 1250,
+      "mempoolAccepted": true,
+      "explorerUri": "ca258b44b2700a493360512bc5d6f7f4640ed794edd90ed6d3560d61af8470c1",
+      "fundingExplorerUri": "2ac7713ebe39faee61f73d1cd5440a0ad3432c487da967709e820b391c51d7b3",
+      "bobOnline": false,
+      "novaVerified": true,
+      "productionReady": false,
+      "proofIds": [
+        "shz-testnet4-bob-offline-nova"
+      ],
+      "summary": "Live Public Bitcoin Testnet4 SHZ-MNR-03 3-Party Multilateral Atomic Clearing with Bob 100% Offline (0x83) + Native Pyth Pro + lnm-nova CompressedSNARK"
+    },
+    {
+      "txid": "7246cb0a22b276db8cfb1111c2626691000f3e5e2b0e049baba84d2affddc130",
+      "protocol": "lightninger",
+      "kind": "Live Testnet4 SHZIDX01 Hourly Index Anchor",
+      "network": "bitcoin-testnet4",
+      "blockHeight": 163097,
+      "blockHash": null,
+      "vsize": 162,
+      "feeSats": 250,
+      "mempoolAccepted": true,
+      "explorerUri": "7246cb0a22b276db8cfb1111c2626691000f3e5e2b0e049baba84d2affddc130",
+      "novaVerified": true,
+      "productionReady": false,
+      "proofIds": [
+        "shz-whir-soundness-gate"
+      ],
+      "summary": "SHZIDX01 on-chain Testnet4 hourly index anchor with 5 dynamic N-party vault inputs"
+    },
+    {
+      "txid": "45617343f9f1b0782675b8a054c7d8a5b7b222e45b844a78554c75f9ed1bfeea",
+      "wtxid": "79834ba1022d51576ca77ac6a384ca95acdb6f51c2e61ef56547ddaf7a28e343",
+      "protocol": "lightninger",
+      "kind": "Core Regtest 3-Party 33k-Row Nova Clearing",
+      "network": "bitcoin-regtest",
+      "blockHeight": null,
+      "blockHash": null,
+      "vsize": 505,
+      "feeSats": 1000,
+      "mempoolAccepted": true,
+      "explorerUri": null,
+      "novaVerified": true,
+      "productionReady": false,
+      "proofIds": [
+        "shz-core33k-nova"
+      ],
+      "summary": "3-Party, 3-Trade ($50k -> $55k -> $60k) Collated DLC Margin Clearing via BitVM3 Nova & Bitcoin Core"
+    }
+  ],
+  "venuePlumbing": {
+    "oraclePackets": [
+      {
+        "seq": 1041,
+        "slotUs": 1732449600000000,
+        "status": "attested",
+        "medianUsd": 80000,
+        "digest": "693359b024e9e63b0181d978b66ba9a5cea0f347dbba8644189cfd914f9a664a",
+        "signers": [
+          1,
+          3,
+          5
+        ],
+        "threshold": "3-of-5 FROST group signature",
+        "frostPubkeyX": "7962d45b38e8bcf82fa8efa8432a01f20c9a53e24c7d3f11df197cb8e70926da",
+        "verified": true
+      },
+      {
+        "seq": 1042,
+        "slotUs": 1732453200000000,
+        "status": "attested",
+        "medianUsd": 100000,
+        "digest": "a01311557c57e2a38fba4a5f02dae2bc8f2712a7272c8cb9b1ebb39a0c0d47f0",
+        "signers": [
+          1,
+          2,
+          5
+        ],
+        "threshold": "3-of-5 FROST group signature",
+        "frostPubkeyX": "7962d45b38e8bcf82fa8efa8432a01f20c9a53e24c7d3f11df197cb8e70926da",
+        "verified": true
+      },
+      {
+        "seq": 1043,
+        "slotUs": 1732456800000000,
+        "status": "attested",
+        "medianUsd": 125000,
+        "digest": "d1ab87e89c0873c7c5284cdc17c529d501c0937c53e1f57e22ae1d040cb16206",
+        "signers": [
+          1,
+          3,
+          5
+        ],
+        "threshold": "3-of-5 FROST group signature",
+        "frostPubkeyX": "7962d45b38e8bcf82fa8efa8432a01f20c9a53e24c7d3f11df197cb8e70926da",
+        "verified": true
+      }
+    ],
+    "coalescedBatches": [
+      {
+        "seq": 60,
+        "phase": "committed",
+        "fillsCount": 1049,
+        "commitsCount": 60,
+        "windowMs": 100,
+        "participants": 3,
+        "digest": "e2f4804f834a7dfbb7a34ae228139b2cd23e369d00972ebccfc55aa3dc1d748e",
+        "ledgerState": "Committed",
+        "clearingWaterfall": {
+          "layer": "Margin",
+          "shortfallSats": 0,
+          "fundAbsorbedSats": 0,
+          "haircutSats": 0,
+          "identityCheck": 0
+        }
+      }
+    ],
+    "channels": [
+      {
+        "channelId": "ch-alice-t4",
+        "peer": "Alice",
+        "kind": "utxo",
+        "outpoint": "2fc1511cfeb53b4e5d014d013139d4e3d397d876954564c84b3f1ad6a4cf6312:0",
+        "capSats": 2095,
+        "state": "settled-testnet4",
+        "explorerUrl": "2fc1511cfeb53b4e5d014d013139d4e3d397d876954564c84b3f1ad6a4cf6312"
+      },
+      {
+        "channelId": "ch-bob-offline-t4",
+        "peer": "Bob (Offline)",
+        "kind": "utxo",
+        "outpoint": "2ac7713ebe39faee61f73d1cd5440a0ad3432c487da967709e820b391c51d7b3:0",
+        "capSats": 4540,
+        "state": "routed-offline-settled",
+        "explorerUrl": "2ac7713ebe39faee61f73d1cd5440a0ad3432c487da967709e820b391c51d7b3"
+      },
+      {
+        "channelId": "ch-carol-lp-t4",
+        "peer": "Carol-LP",
+        "kind": "utxo",
+        "outpoint": "2fc1511cfeb53b4e5d014d013139d4e3d397d876954564c84b3f1ad6a4cf6312:1",
+        "capSats": 3555,
+        "state": "settled-testnet4",
+        "explorerUrl": "2fc1511cfeb53b4e5d014d013139d4e3d397d876954564c84b3f1ad6a4cf6312"
+      }
+    ],
+    "dlcEvents": [
+      {
+        "eventId": "shz-t4-epoch-162905",
+        "status": "attested",
+        "height": 162905,
+        "outcomeUsd": 125000,
+        "txid": "c9136b4e090d92e00ffb76416d2af207146abacc095c452443f77160cc3c4551"
+      },
+      {
+        "eventId": "shz-t4-mnr03-162934",
+        "status": "attested",
+        "height": 162934,
+        "outcomeUsd": 100000,
+        "txid": "ca258b44b2700a493360512bc5d6f7f4640ed794edd90ed6d3560d61af8470c1"
+      }
+    ]
+  },
+  "novaBitvmDemo": {
+    "protocol": "SatsHedgeZero Nova/BitVM3 Native Statement Harness v0.2.0",
+    "rowCount": 2,
+    "batchWitnessBytesLen": 18704,
+    "novaExpectedStatement": {
+      "relation_version": "lnmarkets/sha256-transcript-accounting/v2",
+      "step_count": 2,
+      "journal_len": 276,
+      "journal_sha256_hex": "9f7173ceead29a08742363a504f23eb49e157eb194a5aa3f627a4e61c4866f4b",
+      "initial_state": {
+        "count": 0,
+        "total_collateral": 0,
+        "total_payout": 0,
+        "total_fee": 0,
+        "transcript_chain_digest_hex": "0d646d536b16c708b3d5d59c1fbe1a2755929bb8f7628b8950ebfbc6d071b7a5",
+        "journal_sha_low128_le": "239587870357735627896887144652280656287",
+        "journal_sha_high128_le": "100271178036887718561879295170520683934",
+        "epoch": 1
+      },
+      "final_state": {
+        "count": 2,
+        "total_collateral": 3502660,
+        "total_payout": 3500660,
+        "total_fee": 2000,
+        "transcript_chain_digest_hex": "c5d726750908dbf4ba660432d2a2568e7d61c075b8d42a56c8def3fe73fba743",
+        "journal_sha_low128_le": "239587870357735627896887144652280656287",
+        "journal_sha_high128_le": "100271178036887718561879295170520683934",
+        "epoch": 1
+      },
+      "initial_state_fields": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0d646d536b16c708b3d5d59c1fbe1a2755929bb8f7628b8950ebfbc6d071b7a5",
+        "239587870357735627896887144652280656287",
+        "100271178036887718561879295170520683934",
+        "1"
+      ],
+      "final_state_fields": [
+        "2",
+        "3502660",
+        "3500660",
+        "2000",
+        "c5d726750908dbf4ba660432d2a2568e7d61c075b8d42a56c8def3fe73fba743",
+        "239587870357735627896887144652280656287",
+        "100271178036887718561879295170520683934",
+        "1"
+      ],
+      "row_transcript_digests_hex": [
+        "dd732051ef0491787efa483a0379b1eaf9d2f4759edc312def6b620d4fb9f455",
+        "003df8b09772c693df764963e8b191eb1ff4b305be3857837efb69c7f72602cb"
+      ],
+      "verifier_key_pin_hex": null,
+      "honesty": {
+        "native_statement_verified": true,
+        "nova_snark_verified": false,
+        "bitvm3_onchain_verified": false,
+        "production_ready": false
+      }
+    },
+    "bitvm3SettlementStatement": {
+      "magic": "UTXOREF_L2_SETTLEMENT_GROTH16_V0/0",
+      "encoded_len": 304,
+      "network_code": "Regtest",
+      "epoch_id": 1,
+      "assertion_vout": 0,
+      "chain_genesis_hash_hex": "0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206",
+      "contract_id_hex": "f59f73a29b9d349ac56a8bd70e3316ff9c037371a83a2cf56e32a2558b0c77f8",
+      "commitment_hash_hex": "9f7173ceead29a08742363a504f23eb49e157eb194a5aa3f627a4e61c4866f4b",
+      "assertion_txid_hex": "5757e121993bb951135a8e1363cbac605e72776b467ec4f73e24475737590144",
+      "settlement_txid_hex": "e816a78cce88b8c19dfff3729363bd452b60a320b4ba1faa18f89c1c5e9868f2",
+      "program_hash_hex": "7e4f3f5f73a6d5e86e955d985fc43787355414160992fb1dabcf99d96e8132d7",
+      "verifying_key_hash_hex": "af2eb8aa67136a04d4739f696b26f6dee56a8bf1342a04c23c5b9b84fdb8da7d",
+      "policy_hash_hex": "0100a2e3e51cff5c0f3508db3ac37c7abc6ff197a60619eac57d0fccd79854c7",
+      "statement_304b_hex": "5554584f5245465f4c325f534554544c454d454e545f47524f544831365f5630000000000f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206f59f73a29b9d349ac56a8bd70e3316ff9c037371a83a2cf56e32a2558b0c77f89f7173ceead29a08742363a504f23eb49e157eb194a5aa3f627a4e61c4866f4b5757e121993bb951135a8e1363cbac605e72776b467ec4f73e24475737590144e816a78cce88b8c19dfff3729363bd452b60a320b4ba1faa18f89c1c5e9868f27e4f3f5f73a6d5e86e955d985fc43787355414160992fb1dabcf99d96e8132d7af2eb8aa67136a04d4739f696b26f6dee56a8bf1342a04c23c5b9b84fdb8da7d0100a2e3e51cff5c0f3508db3ac37c7abc6ff197a60619eac57d0fccd79854c7010000000000000000000000",
+      "statement_sha256_hex": "e7b6dbc9444e28b9cd698140a3006a9b1fb3d1fb2f6891e272a1692fa3938541",
+      "public_input_limbs_be_dec": [
+        "308001122848272239556016559942973549211",
+        "42139747931558293152199633932723127617"
+      ],
+      "public_input_limbs_be_hex": [
+        "e7b6dbc9444e28b9cd698140a3006a9b",
+        "1fb3d1fb2f6891e272a1692fa3938541"
+      ],
+      "honesty": {
+        "native_statement_verified": true,
+        "nova_snark_verified": false,
+        "bitvm3_onchain_verified": false,
+        "production_ready": false
+      }
+    },
+    "mnr02Bridge": {
+      "bob_offline_routed_txid_hex": "47860b5b6e7ca7b9a94fae453e45c09bb4e5e66738ef9612680b9a55f711bd07",
+      "bob_output_sats": 1538462,
+      "carol_routed_sats": 279720,
+      "alice_closeout_sats": 2180488,
+      "batch_txid_hex": "f376f988d77b8336b5144ebed85bf47a34c8f5b881e2dc96db65c8a0a50f44c3",
+      "bitvm3_statement": {
+        "magic": "UTXOREF_L2_SETTLEMENT_GROTH16_V0/0",
+        "encoded_len": 304,
+        "network_code": "Regtest",
+        "epoch_id": 2,
+        "assertion_vout": 0,
+        "chain_genesis_hash_hex": "0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206",
+        "contract_id_hex": "5d9f69b77a48e36e1aeb382bd9e0ea4705e696b579b52626512eb158c8c51f07",
+        "commitment_hash_hex": "287fd8f28fec85124a50a26c9704dc208bcf01ef14dc31a7b7bf84a875a53fb9",
+        "assertion_txid_hex": "47860b5b6e7ca7b9a94fae453e45c09bb4e5e66738ef9612680b9a55f711bd07",
+        "settlement_txid_hex": "f376f988d77b8336b5144ebed85bf47a34c8f5b881e2dc96db65c8a0a50f44c3",
+        "program_hash_hex": "7e4f3f5f73a6d5e86e955d985fc43787355414160992fb1dabcf99d96e8132d7",
+        "verifying_key_hash_hex": "af2eb8aa67136a04d4739f696b26f6dee56a8bf1342a04c23c5b9b84fdb8da7d",
+        "policy_hash_hex": "0100a2e3e51cff5c0f3508db3ac37c7abc6ff197a60619eac57d0fccd79854c7",
+        "statement_304b_hex": "5554584f5245465f4c325f534554544c454d454e545f47524f544831365f5630000000000f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e22065d9f69b77a48e36e1aeb382bd9e0ea4705e696b579b52626512eb158c8c51f07287fd8f28fec85124a50a26c9704dc208bcf01ef14dc31a7b7bf84a875a53fb947860b5b6e7ca7b9a94fae453e45c09bb4e5e66738ef9612680b9a55f711bd07f376f988d77b8336b5144ebed85bf47a34c8f5b881e2dc96db65c8a0a50f44c37e4f3f5f73a6d5e86e955d985fc43787355414160992fb1dabcf99d96e8132d7af2eb8aa67136a04d4739f696b26f6dee56a8bf1342a04c23c5b9b84fdb8da7d0100a2e3e51cff5c0f3508db3ac37c7abc6ff197a60619eac57d0fccd79854c7020000000000000000000000",
+        "statement_sha256_hex": "01a923ff6e13a531f4c64eb6b6be7d89040753c4a19bab0d2a19a599368811a1",
+        "public_input_limbs_be_dec": [
+          "2207456286461971470915025601994587529",
+          "5354957079881641020257002827696050593"
+        ],
+        "public_input_limbs_be_hex": [
+          "01a923ff6e13a531f4c64eb6b6be7d89",
+          "040753c4a19bab0d2a19a599368811a1"
+        ],
+        "honesty": {
+          "native_statement_verified": true,
+          "nova_snark_verified": false,
+          "bitvm3_onchain_verified": false,
+          "production_ready": false
+        }
+      },
+      "honesty": {
+        "native_statement_verified": true,
+        "nova_snark_verified": false,
+        "bitvm3_onchain_verified": false,
+        "production_ready": false
+      }
+    },
+    "honesty": {
+      "native_statement_verified": true,
+      "nova_snark_verified": false,
+      "bitvm3_onchain_verified": false,
+      "production_ready": false
+    }
+  },
+  "mnr02Regtest": {
+    "issue": "SHZ-MNR-02: Bob-offline multilateral closeout with Bitcoin-enforceable settlement",
+    "coreVersion": "Bitcoin Core daemon version v31.1.0 bitcoind",
+    "bitcoinSpendEnforced": true,
+    "productionReady": false
+  },
+  "mnr03CoreRegtest": {
+    "scenario": "SHZ-MNR-03: 3-Party Multilateral Atomic Clearing with Bob 100% Offline (0x83) + Native Pyth Pro + 6-Block Reorg Watchtower Drill + Unilateral CLTV Fallback + lnm-nova CompressedSNARK",
+    "bobOnline": false,
+    "bitcoinSpendEnforced": true,
+    "cpfpAnchorChildConfirmed": true,
+    "reorgWatchtowerDrillPassed": true,
+    "novaVerified": true
+  },
+  "baselineSimulation": {
+    "protocol": "SatsHedgeZero v0.2.0",
+    "feeBps": 0,
+    "dexSimulation": {
+      "event_id": "SHZ-BTCUSD-PERP-20261123",
+      "execution_price_usd": 100000,
+      "matched_usd_notional": 2000,
+      "protocol_fee_sats": 0,
+      "compressed_cet_count": 5749,
+      "tradelayer_vwap_price_usd": 108200,
+      "tradelayer_merkle_root_hex": "5dbc792917c799a91be81689dcf26aa16f0f5978e9dde3a5f16f82fc1cace605",
+      "coop_close_mark_price_usd": 108000,
+      "coop_close_long_sats": 348148,
+      "coop_close_short_sats": 1851852,
+      "l1_cet_settled_price_usd": 108200,
+      "l1_cet_long_sats": 351562,
+      "l1_cet_short_sats": 1848438,
+      "short_hedged_usd_value_at_settlement": 2000
+    },
+    "fraudSimulation": {
+      "equivocation_verdict": {
+        "event_id": "SHZ-EQUIVOCATION-CASE",
+        "slashed_yocto_near": 1e+28,
+        "challenger_reward_yocto_near": 5e+27,
+        "victim_restitution_yocto_near": 0,
+        "treasury_burn_yocto_near": 5e+27,
+        "extracted_btc_slash_secret_key": [
+          153,
+          153,
+          153,
+          153,
+          153,
+          153,
+          153,
+          153,
+          153,
+          153,
+          153,
+          153,
+          153,
+          153,
+          153,
+          152,
+          84,
+          72,
+          118,
+          128,
+          72,
+          226,
+          57,
+          213,
+          89,
+          107,
+          248,
+          38,
+          105,
+          207,
+          218,
+          219
+        ],
+        "victim_shortfall_sats": 0,
+        "attested_price_usd": 0,
+        "canonical_price_usd": 0,
+        "deviation_bps": 10000
+      },
+      "equivocation_key_matches_confed_pubkey": true,
+      "deviation_borsh_payload_bytes": 2799,
+      "deviation_verdict": {
+        "event_id": "SHZ-DEVIATION-CASE",
+        "slashed_yocto_near": 5e+27,
+        "challenger_reward_yocto_near": 1e+27,
+        "victim_restitution_yocto_near": 1.0547e+24,
+        "treasury_burn_yocto_near": 3.9989453e+27,
+        "extracted_btc_slash_secret_key": null,
+        "victim_shortfall_sats": 105470,
+        "attested_price_usd": 89500,
+        "canonical_price_usd": 100550,
+        "deviation_bps": 1098
+      }
+    }
+  },
+  "whirSoundnessGate": {
+    "schema": "shz-whir-soundness-release-gate-suite/v1",
+    "overallPassed": true,
+    "policy": {
+      "allow_capacity_bound": false,
+      "max_pow_bits": 24,
+      "min_algebraic_bits": 100,
+      "min_classical_merkle_bits": 100,
+      "min_interactive_union_bound_bits": 80,
+      "min_rom_with_pow_union_bound_bits": 100,
+      "policy_name": "shz-whir-production-gate/v1",
+      "require_pure_cpu_zero_cuda_verifier": true
+    },
+    "productionConfigsChecked": 21,
+    "productionConfigsPassed": 21,
+    "negativeControlsChecked": 2,
+    "negativeControlsRejected": 2,
+    "productionReports": [
+      {
+        "label": "espresso_30b_r1_f6_4_p16",
+        "gatePassed": true,
+        "soundnessRegime": "JohnsonBound",
+        "interactiveBits": 100.3774695117726,
+        "romPowBits": 113.65765585503262
+      },
+      {
+        "label": "espresso_30b_r2_f6_4_p24",
+        "gatePassed": true,
+        "soundnessRegime": "JohnsonBound",
+        "interactiveBits": 92.95757024728695,
+        "romPowBits": 113.74095137925092
+      },
+      {
+        "label": "espresso_30b_r3_f6_4_p24",
+        "gatePassed": true,
+        "soundnessRegime": "JohnsonBound",
+        "interactiveBits": 93.05768067694211,
+        "romPowBits": 113.59605468550296
+      },
+      {
+        "label": "espresso_30b_r2_f6_4_p24_unique",
+        "gatePassed": true,
+        "soundnessRegime": "JohnsonBound",
+        "interactiveBits": 92.26393752114767,
+        "romPowBits": 116.25776115010108
+      },
+      {
+        "label": "espresso_30b_r3_f6_4_p24_unique",
+        "gatePassed": true,
+        "soundnessRegime": "JohnsonBound",
+        "interactiveBits": 92.37820928013622,
+        "romPowBits": 116.364952587161
+      },
+      {
+        "label": "lnmjnl01_anchor_r1_f6_4_p16",
+        "gatePassed": true,
+        "soundnessRegime": "JohnsonBound",
+        "interactiveBits": 100.62058919664102,
+        "romPowBits": 113.91634463985923
+      },
+      {
+        "label": "lnmjnl01_anchor_r2_f6_4_p24",
+        "gatePassed": true,
+        "soundnessRegime": "JohnsonBound",
+        "interactiveBits": 93.1141648410901,
+        "romPowBits": 114.07630756252584
+      },
+      {
+        "label": "lnmjnl01_shard_k1_r1_f6_4_p16",
+        "gatePassed": true,
+        "soundnessRegime": "JohnsonBound",
+        "interactiveBits": 100.57706348614778,
+        "romPowBits": 113.79959829258439
+      },
+      {
+        "label": "lnmjnl01_shard_k1_r2_f6_4_p24",
+        "gatePassed": true,
+        "soundnessRegime": "JohnsonBound",
+        "interactiveBits": 93.07315721228655,
+        "romPowBits": 113.98034057784554
+      },
+      {
+        "label": "v5v3_m64_r2_f6_4_p24",
+        "gatePassed": true,
+        "soundnessRegime": "JohnsonBound",
+        "interactiveBits": 93.11389757946775,
+        "romPowBits": 114.0619501491616
+      },
+      {
+        "label": "v5v3_m128_r2_f6_4_p24",
+        "gatePassed": true,
+        "soundnessRegime": "JohnsonBound",
+        "interactiveBits": 92.9575878710079,
+        "romPowBits": 113.74150629358374
+      },
+      {
+        "label": "v5v3_m256_r1_f6_4_p16",
+        "gatePassed": true,
+        "soundnessRegime": "JohnsonBound",
+        "interactiveBits": 100.3774695117726,
+        "romPowBits": 113.65765585503262
+      },
+      {
+        "label": "v5v3_m256_r2_f6_4_p24",
+        "gatePassed": true,
+        "soundnessRegime": "JohnsonBound",
+        "interactiveBits": 92.95757024728695,
+        "romPowBits": 113.74095137925092
+      },
+      {
+        "label": "v5v3_m256_r3_f6_4_p24",
+        "gatePassed": true,
+        "soundnessRegime": "JohnsonBound",
+        "interactiveBits": 93.05768067694211,
+        "romPowBits": 113.59605468550296
+      },
+      {
+        "label": "v5v3_m256_r2_f6_4_p24_unique",
+        "gatePassed": true,
+        "soundnessRegime": "JohnsonBound",
+        "interactiveBits": 92.26393752114767,
+        "romPowBits": 116.25776115010108
+      },
+      {
+        "label": "v5v3_m256_r3_f6_4_p24_unique",
+        "gatePassed": true,
+        "soundnessRegime": "JohnsonBound",
+        "interactiveBits": 92.37820928013622,
+        "romPowBits": 116.364952587161
+      },
+      {
+        "label": "v5v3_m512_r1_f6_4_p16",
+        "gatePassed": true,
+        "soundnessRegime": "JohnsonBound",
+        "interactiveBits": 100.35586770080391,
+        "romPowBits": 113.59876144562242
+      },
+      {
+        "label": "v5v3_m512_r2_f6_4_p24",
+        "gatePassed": true,
+        "soundnessRegime": "JohnsonBound",
+        "interactiveBits": 92.95136463733375,
+        "romPowBits": 113.78664263047655
+      },
+      {
+        "label": "v6_bip340_m64_r1_f6_4_p16",
+        "gatePassed": true,
+        "soundnessRegime": "JohnsonBound",
+        "interactiveBits": 100.36182611820772,
+        "romPowBits": 113.59976726590591
+      },
+      {
+        "label": "v6_bip340_m64_r2_f6_4_p24",
+        "gatePassed": true,
+        "soundnessRegime": "JohnsonBound",
+        "interactiveBits": 92.9513997337004,
+        "romPowBits": 113.7877884054299
+      },
+      {
+        "label": "v5_lnm_bridge_m128_r2_f6_4_p24",
+        "gatePassed": true,
+        "soundnessRegime": "JohnsonBound",
+        "interactiveBits": 92.95758787100758,
+        "romPowBits": 113.7415056954985
+      }
+    ],
+    "negativeControls": [
+      {
+        "label": "negative_capacity_bound",
+        "gatePassed": false,
+        "failures": [
+          "unproved regime 'CapacityBound' rejected by release gate (Kambire arXiv:2604.09724 invalidates capacity-regime soundness arguments; use proved UniqueDecoding [ACFY24] or JohnsonBound [Bordage et al. CCC 2026])"
+        ]
+      },
+      {
+        "label": "negative_weak_interactive_100b_p24",
+        "gatePassed": false,
+        "failures": [
+          "interactive (zero-PoW) union-bound soundness 76.78b < policy minimum 80.00b (binding: witness:r2_queries)",
+          "ROM+PoW union-bound soundness 99.59b < policy minimum 100.00b (binding: fixed_value:r3_folding)"
+        ]
+      }
+    ]
+  },
+  "whirVsFlockBenchmark": {
+    "schema": "shz-whir-production-vs-flock-benchmark/v1",
+    "baseCommitMain": "9e96ed39a5e96ffdb0e067a49f6c3435b56753d0",
+    "spartanWhirCommit": "14d6da4211eda59e65cfd0af5e2dcd89d523edc3",
+    "plonky3Commit": "458ef546a251ab4d9d73c453d24a414334786ca0",
+    "flockCommit": "d5050a6baaccec3270c0609dd74c9f8d75dd5f24",
+    "honestyBoundary": {
+      "offchain_prover_production_ready": true,
+      "pure_cpu_verifier_zero_cuda": true,
+      "vk_authenticated": true,
+      "all_whir_profiles_verified_in_separate_cpu_process": true,
+      "bitvm3_onchain_verified": false,
+      "custody_authorized": false,
+      "mainnet_funded_verdict_binding": false,
+      "pinned_soundness_release_gate_enforced": true,
+      "unconditionally_sound_noninteractive": false,
+      "meets_128bit_pq_collision_bound": false
+    },
+    "axis1Statement": {
+      "statementId": "shz-espresso-01-canonical-epoch-0001",
+      "canonicalRecordBytes": 2383,
+      "canonicalRecordSha256": "8587073cf5f714d6a3353f23e152f4687df5bc644eb99551d8bda4563ad361a3",
+      "whirR1csConstraints": 967365,
+      "whirR1csVariables": 942275
+    }
+  }
+}

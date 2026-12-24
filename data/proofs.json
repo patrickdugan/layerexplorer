@@ -1,0 +1,1869 @@
+{
+  "schema": "layerexplorer-zk-proofs-v4",
+  "bridgesSpec": [
+    {
+      "id": "oracle_handoff_digest",
+      "from": "oracle_top",
+      "fromRange": [
+        128,
+        160
+      ],
+      "to": "oracle_bot",
+      "toRange": [
+        0,
+        32
+      ],
+      "bytes": 32
+    },
+    {
+      "id": "attestation_root",
+      "from": "oracle_top",
+      "fromRange": [
+        32,
+        64
+      ],
+      "to": "clearing_settlement",
+      "toRange": [
+        364,
+        396
+      ],
+      "bytes": 32
+    },
+    {
+      "id": "checkpoint_digest",
+      "from": "oracle_top",
+      "fromRange": [
+        64,
+        96
+      ],
+      "to": "clearing_settlement",
+      "toRange": [
+        404,
+        436
+      ],
+      "bytes": 32
+    },
+    {
+      "id": "statement_digest",
+      "from": "oracle_top",
+      "fromRange": [
+        96,
+        128
+      ],
+      "to": "clearing_settlement",
+      "toRange": [
+        436,
+        468
+      ],
+      "bytes": 32
+    },
+    {
+      "id": "deposit_merkle_root",
+      "from": "chain_freshness",
+      "fromRange": [
+        176,
+        208
+      ],
+      "to": "clearing_inclusion",
+      "toRange": [
+        0,
+        32
+      ],
+      "bytes": 32
+    },
+    {
+      "id": "checkpoint_merkle_root",
+      "from": "chain_freshness",
+      "fromRange": [
+        208,
+        240
+      ],
+      "to": "clearing_inclusion",
+      "toRange": [
+        32,
+        64
+      ],
+      "bytes": 32
+    },
+    {
+      "id": "prev_height_and_hash",
+      "from": "chain_freshness",
+      "fromRange": [
+        40,
+        80
+      ],
+      "to": "clearing_settlement",
+      "toRange": [
+        188,
+        228
+      ],
+      "bytes": 40
+    },
+    {
+      "id": "checkpoint_height_and_hash",
+      "from": "chain_freshness",
+      "fromRange": [
+        80,
+        120
+      ],
+      "to": "clearing_settlement",
+      "toRange": [
+        260,
+        300
+      ],
+      "bytes": 40
+    },
+    {
+      "id": "expiry_height",
+      "from": "chain_freshness",
+      "fromRange": [
+        164,
+        172
+      ],
+      "to": "clearing_settlement",
+      "toRange": [
+        396,
+        404
+      ],
+      "bytes": 8
+    },
+    {
+      "id": "tx_locktime_209b",
+      "from": "chain_freshness",
+      "fromRange": [
+        172,
+        176
+      ],
+      "to": "clearing_settlement",
+      "toRange": [
+        673,
+        677
+      ],
+      "bytes": 4
+    },
+    {
+      "id": "funding_coins",
+      "from": "clearing_inclusion",
+      "fromRange": [
+        64,
+        220
+      ],
+      "to": "clearing_settlement",
+      "toRange": [
+        0,
+        156
+      ],
+      "bytes": 156
+    },
+    {
+      "id": "block_tx_batch_digest",
+      "from": "clearing_inclusion",
+      "fromRange": [
+        220,
+        252
+      ],
+      "to": "clearing_settlement",
+      "toRange": [
+        332,
+        364
+      ],
+      "bytes": 32
+    }
+  ],
+  "specs": {
+    "oracle_top": {
+      "cli": "oracle-ed25519-top",
+      "relationId": "tl/oracle-ed25519-top/v2",
+      "vkPin": "7386109450732486866a09fc0eb2da434db5e68dcb8f7282c387c168978294e6",
+      "publicBytes": 160,
+      "witnessBytes": 226,
+      "constraints": 1831809
+    },
+    "oracle_bot": {
+      "cli": "oracle-ed25519-bot",
+      "relationId": "tl/oracle-ed25519-bot/v2",
+      "vkPin": "08da03051d1982edde7df1bdd61f894594fa12a7473325ad047014df1980b1b5",
+      "publicBytes": 32,
+      "witnessBytes": 438,
+      "constraints": 1488209
+    },
+    "chain_freshness": {
+      "cli": "chain-freshness",
+      "relationId": "tl/chain-freshness/v2",
+      "vkPin": "7f0b94a72ade96e44afabe251752ac0df12cef496686c1ff5590923388e7fbd2",
+      "publicBytes": 240,
+      "witnessBytes": 1282,
+      "constraints": 1545477
+    },
+    "clearing_inclusion": {
+      "cli": "clearing-inclusion",
+      "relationId": "tl/clearing-inclusion/v3",
+      "vkPin": "701bfdba724c54f1184c73acf235e49f91eba823ed8e3a6ad378bcd246d95e46",
+      "publicBytes": 252,
+      "witnessBytes": 1713,
+      "constraints": 2032420
+    },
+    "clearing_settlement": {
+      "cli": "clearing-settlement",
+      "relationId": "tl/clearing-settlement/v3",
+      "vkPin": "cc48cbe938cafd7474d7c6140db9a012e0262b0058b85cdc03ffe9bfaef841f4",
+      "publicBytes": 677,
+      "witnessBytes": 1011,
+      "constraints": 2047057
+    }
+  },
+  "proofs": [
+    {
+      "id": "tl-whir-v3-1k-suite",
+      "title": "TradeLayer 1,000-Block Signet 6-Proof Pure-CPU Spartan-WHIR V3 Suite",
+      "protocol": "tradelayer",
+      "proofSystem": "Spartan-WHIR",
+      "network": "isolated-signet",
+      "enforcementModel": "offchain-6proof-whir-gated-espresso-signer-quorum",
+      "l1ScriptEnforced": false,
+      "productionQualified": false,
+      "verifiedLive": true,
+      "txid": "0eee552524b010d7757f5f60538aae3036168a9f9ed7c25a27bfa395e2ea3d40",
+      "blockHeight": 1356,
+      "totalConstraints": 8944972,
+      "securityBits": 100.17,
+      "soundnessRegime": "JohnsonBound (r1_f6_4_p16, --strict-interactive)",
+      "provingElapsedSecs": 205.08,
+      "vramMiB": 0,
+      "circuits": [
+        {
+          "key": "espresso",
+          "relationId": "shz/espresso-release-pqgc05/v1",
+          "vkSha256": "ee146cd80b0ec03b78ecbcbb0c86dfcfcb524f65507dbc104b7f5a4e5d9eb39a",
+          "constraints": null,
+          "envelopeBytes": null,
+          "classicalBits": 116,
+          "interactiveBits": null,
+          "parserControlsRejected": 16,
+          "soundnessRegime": "JohnsonBound",
+          "backend": "pure-cpu-verifier"
+        },
+        {
+          "key": "oracle_top",
+          "relationId": "tl/oracle-ed25519-top/v2",
+          "vkSha256": "7386109450732486866a09fc0eb2da434db5e68dcb8f7282c387c168978294e6",
+          "recordSha256": "0c904042133649fee593feb9e2dc5c7c07dcbbc70c4f0f4ad432ad126131b2d9",
+          "envelopeSha256": "02b67801547cc6462a4117eb0fdd52ae0ba60f0212afc0fce64ca0365a9a30ee",
+          "constraints": 1831809,
+          "numVars": 1783696,
+          "envelopeBytes": 1448443,
+          "vkBytes": 248841077,
+          "interactiveBits": 100.16865032449792,
+          "romPowBits": 113.57386407198588,
+          "classicalBits": 119.78481374835474,
+          "parserControlsRejected": 16,
+          "strictInteractivePassed": true,
+          "soundnessRegime": "JohnsonBound",
+          "backend": "pure-cpu-verifier"
+        },
+        {
+          "key": "oracle_bot",
+          "relationId": "tl/oracle-ed25519-bot/v2",
+          "vkSha256": "08da03051d1982edde7df1bdd61f894594fa12a7473325ad047014df1980b1b5",
+          "recordSha256": "3c5561de8531ee13fdf6e206ee467a200703b5cc62a04370631ba86fd55c74fa",
+          "envelopeSha256": "b0b2e703188a53f4b93395a97b4cc46239f02171943953a6cf241c86122d8991",
+          "constraints": 1488209,
+          "numVars": 1446965,
+          "envelopeBytes": 1447803,
+          "vkBytes": 219370517,
+          "interactiveBits": 100.16865032449792,
+          "romPowBits": 113.57386407198588,
+          "classicalBits": 119.78481374835474,
+          "parserControlsRejected": 16,
+          "strictInteractivePassed": true,
+          "soundnessRegime": "JohnsonBound",
+          "backend": "pure-cpu-verifier"
+        },
+        {
+          "key": "chain_freshness",
+          "relationId": "tl/chain-freshness/v2",
+          "vkSha256": "7f0b94a72ade96e44afabe251752ac0df12cef496686c1ff5590923388e7fbd2",
+          "recordSha256": "54ef4d6630b856ab604649c28737c7a0d0d1c97ff12377136f8f6cd2f3b28e42",
+          "envelopeSha256": "73c1a90443faa5bd442037b3256f9e8876315cabff7f7da8c2d3692d0ee66f67",
+          "constraints": 1545477,
+          "numVars": 1504348,
+          "envelopeBytes": 1390892,
+          "vkBytes": 168568637,
+          "interactiveBits": 100.35586770080391,
+          "romPowBits": 113.59876144562242,
+          "classicalBits": 119.78481374835474,
+          "parserControlsRejected": 16,
+          "strictInteractivePassed": true,
+          "soundnessRegime": "JohnsonBound",
+          "backend": "pure-cpu-verifier"
+        },
+        {
+          "key": "clearing_inclusion",
+          "relationId": "tl/clearing-inclusion/v3",
+          "vkSha256": "701bfdba724c54f1184c73acf235e49f91eba823ed8e3a6ad378bcd246d95e46",
+          "recordSha256": "eae9defa59ed79abbbe2de8939e48a1e4c031fdc15bc4fcb93a5624a34d463b1",
+          "envelopeSha256": "bba945ed37cf25f902a85ea4e9c0066c939a22086269bbb0eb690b4864ac29a9",
+          "constraints": 2032420,
+          "numVars": 1990029,
+          "envelopeBytes": 1393263,
+          "vkBytes": 222965357,
+          "interactiveBits": 100.35586770080391,
+          "romPowBits": 113.59876144562242,
+          "classicalBits": 119.78481374835474,
+          "parserControlsRejected": 16,
+          "strictInteractivePassed": true,
+          "soundnessRegime": "JohnsonBound",
+          "backend": "pure-cpu-verifier"
+        },
+        {
+          "key": "clearing_settlement",
+          "relationId": "tl/clearing-settlement/v3",
+          "vkSha256": "cc48cbe938cafd7474d7c6140db9a012e0262b0058b85cdc03ffe9bfaef841f4",
+          "recordSha256": "55bea6d61cc96e4d1ac2ef4fb1c75f28203978a79b98d1628d95680c8732dd93",
+          "envelopeSha256": "a215d90ac798aba901a9abefc28bb21dd62aa889c74cee1c52a4b8a906a396f2",
+          "constraints": 2047057,
+          "numVars": 1996601,
+          "envelopeBytes": 1394072,
+          "vkBytes": 225841977,
+          "interactiveBits": 100.35586770080391,
+          "romPowBits": 113.59876144562242,
+          "classicalBits": 119.78481374835474,
+          "parserControlsRejected": 16,
+          "strictInteractivePassed": true,
+          "soundnessRegime": "JohnsonBound",
+          "backend": "pure-cpu-verifier"
+        }
+      ],
+      "signers": [
+        {
+          "role": "guardian0",
+          "releases": 1,
+          "policySha256": "31567b7931d01b7460659004605766c280e3309ecbbaf8cc1de85147bcaae93f",
+          "fingerprint": "65c1c4ec609595dee6b3886d2fb4c5a1df6e7eece22f98213bab6a9edd7392b6",
+          "unsignedSha256": "466c96df5d3371afe83cdd1b447e51ba36aaf7ca4172fafa52b9a62425ad3e1d",
+          "espressoVkSha256": "ee146cd80b0ec03b78ecbcbb0c86dfcfcb524f65507dbc104b7f5a4e5d9eb39a",
+          "classicalBits": 116
+        },
+        {
+          "role": "guardian1",
+          "releases": 1,
+          "policySha256": "3a6985621a78403dee1d586ea709acef2a24612e5f8a3e74cd7ac40caa45ae3f",
+          "fingerprint": "65c1c4ec609595dee6b3886d2fb4c5a1df6e7eece22f98213bab6a9edd7392b6",
+          "unsignedSha256": "466c96df5d3371afe83cdd1b447e51ba36aaf7ca4172fafa52b9a62425ad3e1d",
+          "espressoVkSha256": "ee146cd80b0ec03b78ecbcbb0c86dfcfcb524f65507dbc104b7f5a4e5d9eb39a",
+          "classicalBits": 116
+        },
+        {
+          "role": "pqsb",
+          "releases": 1,
+          "policySha256": "be1afad318787144a33a068695c32a94f1016def3df6fa3820371217f617b1b9",
+          "fingerprint": "65c1c4ec609595dee6b3886d2fb4c5a1df6e7eece22f98213bab6a9edd7392b6",
+          "unsignedSha256": "466c96df5d3371afe83cdd1b447e51ba36aaf7ca4172fafa52b9a62425ad3e1d",
+          "espressoVkSha256": "ee146cd80b0ec03b78ecbcbb0c86dfcfcb524f65507dbc104b7f5a4e5d9eb39a",
+          "classicalBits": 116
+        }
+      ],
+      "linkageVerification": {
+        "ok": true,
+        "mode": "testnet_clearing_v3",
+        "checksPassed": 12,
+        "totalChecks": 12,
+        "reason": null,
+        "oracleTopGenesisHex": "00000008819873e925422c1ff0f99f7cc9bbb232af63a077a480a3633bee1ef6",
+        "recordHashes": {
+          "oracle_top": "0c904042133649fee593feb9e2dc5c7c07dcbbc70c4f0f4ad432ad126131b2d9",
+          "oracle_bot": "3c5561de8531ee13fdf6e206ee467a200703b5cc62a04370631ba86fd55c74fa",
+          "chain_freshness": "54ef4d6630b856ab604649c28737c7a0d0d1c97ff12377136f8f6cd2f3b28e42",
+          "clearing_inclusion": "eae9defa59ed79abbbe2de8939e48a1e4c031fdc15bc4fcb93a5624a34d463b1",
+          "clearing_settlement": "55bea6d61cc96e4d1ac2ef4fb1c75f28203978a79b98d1628d95680c8732dd93"
+        },
+        "checks": [
+          {
+            "id": "oracle_handoff_digest",
+            "from": "oracle_top[128..160]",
+            "to": "oracle_bot[0..32]",
+            "bytes": 32,
+            "lhsHex": "5f57c2903e2a13483d94f411af6aafe0d0fdc67365779a80cfe5dcf2000d004d",
+            "rhsHex": "5f57c2903e2a13483d94f411af6aafe0d0fdc67365779a80cfe5dcf2000d004d",
+            "passed": true
+          },
+          {
+            "id": "attestation_root",
+            "from": "oracle_top[32..64]",
+            "to": "clearing_settlement[364..396]",
+            "bytes": 32,
+            "lhsHex": "8ab102fbc47a883273d455665c4a8f5a8342dc5bf80fc3e83ac4eeb7af88626f",
+            "rhsHex": "8ab102fbc47a883273d455665c4a8f5a8342dc5bf80fc3e83ac4eeb7af88626f",
+            "passed": true
+          },
+          {
+            "id": "checkpoint_digest",
+            "from": "oracle_top[64..96]",
+            "to": "clearing_settlement[404..436]",
+            "bytes": 32,
+            "lhsHex": "1e1878213b3e36b61250c5f392a735564e5c9db548b6532a845c331257025b7a",
+            "rhsHex": "1e1878213b3e36b61250c5f392a735564e5c9db548b6532a845c331257025b7a",
+            "passed": true
+          },
+          {
+            "id": "statement_digest",
+            "from": "oracle_top[96..128]",
+            "to": "clearing_settlement[436..468]",
+            "bytes": 32,
+            "lhsHex": "510f552fe4d75f1f3d75d9247552860cf3d78e2cf62b16f5e5c433c7c384957f",
+            "rhsHex": "510f552fe4d75f1f3d75d9247552860cf3d78e2cf62b16f5e5c433c7c384957f",
+            "passed": true
+          },
+          {
+            "id": "deposit_merkle_root",
+            "from": "chain_freshness[176..208]",
+            "to": "clearing_inclusion[0..32]",
+            "bytes": 32,
+            "lhsHex": "7b68c27eb7971f92776917c11d79f2fee07a31cbb7e1b048e72af5aa1f0dfdcc",
+            "rhsHex": "7b68c27eb7971f92776917c11d79f2fee07a31cbb7e1b048e72af5aa1f0dfdcc",
+            "passed": true
+          },
+          {
+            "id": "checkpoint_merkle_root",
+            "from": "chain_freshness[208..240]",
+            "to": "clearing_inclusion[32..64]",
+            "bytes": 32,
+            "lhsHex": "fcbd15480becb82b75294bc8d75f98921527f97b2bfdb6854a2c0da47fceadc4",
+            "rhsHex": "fcbd15480becb82b75294bc8d75f98921527f97b2bfdb6854a2c0da47fceadc4",
+            "passed": true
+          },
+          {
+            "id": "prev_height_and_hash",
+            "from": "chain_freshness[40..80]",
+            "to": "clearing_settlement[188..228]",
+            "bytes": 40,
+            "lhsHex": "48050000000000000000002e75dac9a6ca3d66a2ac6a651edb919bb04ebbdaa0cc4128fc4c3b04f9",
+            "rhsHex": "48050000000000000000002e75dac9a6ca3d66a2ac6a651edb919bb04ebbdaa0cc4128fc4c3b04f9",
+            "passed": true
+          },
+          {
+            "id": "checkpoint_height_and_hash",
+            "from": "chain_freshness[80..120]",
+            "to": "clearing_settlement[260..300]",
+            "bytes": 40,
+            "lhsHex": "49050000000000000000013fa6332df1195831be7a5530376d9119ac9065cc7ca414912f4725ee0f",
+            "rhsHex": "49050000000000000000013fa6332df1195831be7a5530376d9119ac9065cc7ca414912f4725ee0f",
+            "passed": true
+          },
+          {
+            "id": "expiry_height",
+            "from": "chain_freshness[164..172]",
+            "to": "clearing_settlement[396..404]",
+            "bytes": 8,
+            "lhsHex": "5505000000000000",
+            "rhsHex": "5505000000000000",
+            "passed": true
+          },
+          {
+            "id": "tx_locktime_209b",
+            "from": "chain_freshness[172..176]",
+            "to": "clearing_settlement[673..677]",
+            "bytes": 4,
+            "lhsHex": "0865cd1d",
+            "rhsHex": "0865cd1d",
+            "passed": true
+          },
+          {
+            "id": "funding_coins",
+            "from": "clearing_inclusion[64..220]",
+            "to": "clearing_settlement[0..156]",
+            "bytes": 156,
+            "lhsHex": "05611cc79313eaff3a421cc8e63d94fb4d71b8aa7c0570155e3b22f0cf80263900000000301b0f000000000000203517e7d5d39614f82930095cc4429eae0efab6b69fc93ac45b49c2ae52f0052105611cc79313eaff3a421cc8e63d94fb4d71b8aa7c0570155e3b22f0cf80263902000000102700000000000000203c9a1d85fb10d427601f4032df2e5096c66fb6ae980a849218d7fb788154ddfb",
+            "rhsHex": "05611cc79313eaff3a421cc8e63d94fb4d71b8aa7c0570155e3b22f0cf80263900000000301b0f000000000000203517e7d5d39614f82930095cc4429eae0efab6b69fc93ac45b49c2ae52f0052105611cc79313eaff3a421cc8e63d94fb4d71b8aa7c0570155e3b22f0cf80263902000000102700000000000000203c9a1d85fb10d427601f4032df2e5096c66fb6ae980a849218d7fb788154ddfb",
+            "passed": true
+          },
+          {
+            "id": "block_tx_batch_digest",
+            "from": "clearing_inclusion[220..252]",
+            "to": "clearing_settlement[332..364]",
+            "bytes": 32,
+            "lhsHex": "c19753fcdd49d449c92c9c8c1b83bdb4e0579ecaed39f8a3bc44154eedcdc91e",
+            "rhsHex": "c19753fcdd49d449c92c9c8c1b83bdb4e0579ecaed39f8a3bc44154eedcdc91e",
+            "passed": true
+          }
+        ]
+      },
+      "reportVerification": {
+        "ok": true,
+        "details": [
+          {
+            "check": "qualification_honesty",
+            "ok": true,
+            "note": "All qualification flags strictly false"
+          },
+          {
+            "check": "standard_mempool_relay",
+            "ok": true,
+            "note": "txid 0eee552524b010d7757f5f60538aae3036168a9f9ed7c25a27bfa395e2ea3d40"
+          },
+          {
+            "check": "cross_proof_12_bridges",
+            "ok": true,
+            "note": "12/12 byte bridges matched"
+          },
+          {
+            "check": "genesis_binding",
+            "ok": true,
+            "note": "oracle_top[0..32] == 00000008819873e9..."
+          },
+          {
+            "check": "three_signer_unanimity_and_espresso_vk",
+            "ok": true,
+            "note": "3/3 signers unanimous + distinct policies + pinned Espresso VK"
+          },
+          {
+            "check": "five_v3_vk_pins_soundness_parser_gates",
+            "ok": true,
+            "note": "5/5 V3 proofs pinned, >=96b strict interactive, 16/16 parser controls"
+          }
+        ]
+      },
+      "verifiableBundle": {
+        "report": {
+          "mode": "testnet_clearing_v3",
+          "status": "PASS",
+          "network": "signet",
+          "genesis_hash": "00000008819873e925422c1ff0f99f7cc9bbb232af63a077a480a3633bee1ef6",
+          "whir_record_sha256": "93b1a38a672d6e47fc05a9aa1a6f8b4e9c126b3d6e57658e257e329bb0b8f0a2",
+          "qualification": {
+            "fullReferenceParity": false,
+            "transitionProofComplete": false,
+            "ConsensusReady": false,
+            "custody_authorized": false,
+            "bitvm3_onchain_verified": false,
+            "mainnet_funded_verdict_binding": false,
+            "production_qualified": false,
+            "public_testnet4_qualified": false,
+            "bitcoin_enforced_proof_verification": false,
+            "full_economic_transition_proved": false
+          },
+          "testnet4_verifier_config": {
+            "allow_public_broadcast": false
+          },
+          "settlement": {
+            "txid": "0eee552524b010d7757f5f60538aae3036168a9f9ed7c25a27bfa395e2ea3d40",
+            "mempool_accepted": true,
+            "mining_method": "mempool_generatetoaddress"
+          },
+          "signers": {
+            "guardian0": {
+              "v3_record_sha256": {
+                "oracle_top": "0c904042133649fee593feb9e2dc5c7c07dcbbc70c4f0f4ad432ad126131b2d9",
+                "oracle_bot": "3c5561de8531ee13fdf6e206ee467a200703b5cc62a04370631ba86fd55c74fa",
+                "chain_freshness": "54ef4d6630b856ab604649c28737c7a0d0d1c97ff12377136f8f6cd2f3b28e42",
+                "clearing_inclusion": "eae9defa59ed79abbbe2de8939e48a1e4c031fdc15bc4fcb93a5624a34d463b1",
+                "clearing_settlement": "55bea6d61cc96e4d1ac2ef4fb1c75f28203978a79b98d1628d95680c8732dd93"
+              },
+              "v3_receipts": {
+                "oracle_top": {
+                  "backend": "pure-cpu-verifier",
+                  "classical_security_bits": 116,
+                  "envelope_bytes": 1448443,
+                  "envelope_sha256": "02b67801547cc6462a4117eb0fdd52ae0ba60f0212afc0fce64ca0365a9a30ee",
+                  "honest_verdict": "accepted",
+                  "honesty": {
+                    "bitvm3_onchain_verified": false,
+                    "custody_authorized": false,
+                    "mainnet_funded_verdict_binding": false,
+                    "native_statement_verified": true,
+                    "offchain_whir_proof_verified": true,
+                    "pure_cpu_verifier_zero_cuda": true,
+                    "vk_authenticated": true
+                  },
+                  "negative_controls_checked": 0,
+                  "negative_controls_rejected": 0,
+                  "profile_id": "r1_f6_4_p16",
+                  "proof_bytes": 1447668,
+                  "public_inputs_bytes": 648,
+                  "relation_id": "tl/oracle-ed25519-top/v2",
+                  "schema": "shz-whir-proof-receipt/v1",
+                  "soundness_assumption": "JohnsonBound",
+                  "statement_sha256": "0c904042133649fee593feb9e2dc5c7c07dcbbc70c4f0f4ad432ad126131b2d9",
+                  "status": "accepted",
+                  "vk_sha256": "7386109450732486866a09fc0eb2da434db5e68dcb8f7282c387c168978294e6"
+                },
+                "oracle_bot": {
+                  "backend": "pure-cpu-verifier",
+                  "classical_security_bits": 116,
+                  "envelope_bytes": 1447803,
+                  "envelope_sha256": "b0b2e703188a53f4b93395a97b4cc46239f02171943953a6cf241c86122d8991",
+                  "honest_verdict": "accepted",
+                  "honesty": {
+                    "bitvm3_onchain_verified": false,
+                    "custody_authorized": false,
+                    "mainnet_funded_verdict_binding": false,
+                    "native_statement_verified": true,
+                    "offchain_whir_proof_verified": true,
+                    "pure_cpu_verifier_zero_cuda": true,
+                    "vk_authenticated": true
+                  },
+                  "negative_controls_checked": 0,
+                  "negative_controls_rejected": 0,
+                  "profile_id": "r1_f6_4_p16",
+                  "proof_bytes": 1447540,
+                  "public_inputs_bytes": 136,
+                  "relation_id": "tl/oracle-ed25519-bot/v2",
+                  "schema": "shz-whir-proof-receipt/v1",
+                  "soundness_assumption": "JohnsonBound",
+                  "statement_sha256": "3c5561de8531ee13fdf6e206ee467a200703b5cc62a04370631ba86fd55c74fa",
+                  "status": "accepted",
+                  "vk_sha256": "08da03051d1982edde7df1bdd61f894594fa12a7473325ad047014df1980b1b5"
+                },
+                "chain_freshness": {
+                  "backend": "pure-cpu-verifier",
+                  "classical_security_bits": 116,
+                  "envelope_bytes": 1390892,
+                  "envelope_sha256": "73c1a90443faa5bd442037b3256f9e8876315cabff7f7da8c2d3692d0ee66f67",
+                  "honest_verdict": "accepted",
+                  "honesty": {
+                    "bitvm3_onchain_verified": false,
+                    "custody_authorized": false,
+                    "mainnet_funded_verdict_binding": false,
+                    "native_statement_verified": true,
+                    "offchain_whir_proof_verified": true,
+                    "pure_cpu_verifier_zero_cuda": true,
+                    "vk_authenticated": true
+                  },
+                  "negative_controls_checked": 0,
+                  "negative_controls_rejected": 0,
+                  "profile_id": "r1_f6_4_p16",
+                  "proof_bytes": 1389800,
+                  "public_inputs_bytes": 968,
+                  "relation_id": "tl/chain-freshness/v2",
+                  "schema": "shz-whir-proof-receipt/v1",
+                  "soundness_assumption": "JohnsonBound",
+                  "statement_sha256": "54ef4d6630b856ab604649c28737c7a0d0d1c97ff12377136f8f6cd2f3b28e42",
+                  "status": "accepted",
+                  "vk_sha256": "7f0b94a72ade96e44afabe251752ac0df12cef496686c1ff5590923388e7fbd2"
+                },
+                "clearing_inclusion": {
+                  "backend": "pure-cpu-verifier",
+                  "classical_security_bits": 116,
+                  "envelope_bytes": 1393263,
+                  "envelope_sha256": "bba945ed37cf25f902a85ea4e9c0066c939a22086269bbb0eb690b4864ac29a9",
+                  "honest_verdict": "accepted",
+                  "honesty": {
+                    "bitvm3_onchain_verified": false,
+                    "custody_authorized": false,
+                    "mainnet_funded_verdict_binding": false,
+                    "native_statement_verified": true,
+                    "offchain_whir_proof_verified": true,
+                    "pure_cpu_verifier_zero_cuda": true,
+                    "vk_authenticated": true
+                  },
+                  "negative_controls_checked": 0,
+                  "negative_controls_rejected": 0,
+                  "profile_id": "r1_f6_4_p16",
+                  "proof_bytes": 1392120,
+                  "public_inputs_bytes": 1016,
+                  "relation_id": "tl/clearing-inclusion/v3",
+                  "schema": "shz-whir-proof-receipt/v1",
+                  "soundness_assumption": "JohnsonBound",
+                  "statement_sha256": "eae9defa59ed79abbbe2de8939e48a1e4c031fdc15bc4fcb93a5624a34d463b1",
+                  "status": "accepted",
+                  "vk_sha256": "701bfdba724c54f1184c73acf235e49f91eba823ed8e3a6ad378bcd246d95e46"
+                },
+                "clearing_settlement": {
+                  "backend": "pure-cpu-verifier",
+                  "classical_security_bits": 116,
+                  "envelope_bytes": 1394072,
+                  "envelope_sha256": "a215d90ac798aba901a9abefc28bb21dd62aa889c74cee1c52a4b8a906a396f2",
+                  "honest_verdict": "accepted",
+                  "honesty": {
+                    "bitvm3_onchain_verified": false,
+                    "custody_authorized": false,
+                    "mainnet_funded_verdict_binding": false,
+                    "native_statement_verified": true,
+                    "offchain_whir_proof_verified": true,
+                    "pure_cpu_verifier_zero_cuda": true,
+                    "vk_authenticated": true
+                  },
+                  "negative_controls_checked": 0,
+                  "negative_controls_rejected": 0,
+                  "profile_id": "r1_f6_4_p16",
+                  "proof_bytes": 1391228,
+                  "public_inputs_bytes": 2716,
+                  "relation_id": "tl/clearing-settlement/v3",
+                  "schema": "shz-whir-proof-receipt/v1",
+                  "soundness_assumption": "JohnsonBound",
+                  "statement_sha256": "55bea6d61cc96e4d1ac2ef4fb1c75f28203978a79b98d1628d95680c8732dd93",
+                  "status": "accepted",
+                  "vk_sha256": "cc48cbe938cafd7474d7c6140db9a012e0262b0058b85cdc03ffe9bfaef841f4"
+                }
+              },
+              "v3_soundness_gates": {
+                "oracle_top": {
+                  "composed_classical_merkle_bits": 119.78481374835474,
+                  "composed_quantum_bht_merkle_bits": 81.24651749938393,
+                  "gate_passed": true,
+                  "interactive_union_bound_bits": 100.16865032449792,
+                  "policy": "shz-whir-production-gate/v1",
+                  "regime": "JohnsonBound",
+                  "rom_with_pow_union_bound_bits": 113.57386407198588,
+                  "theorem_backed": true,
+                  "unconditionally_sound_noninteractive": false
+                },
+                "oracle_bot": {
+                  "composed_classical_merkle_bits": 119.78481374835474,
+                  "composed_quantum_bht_merkle_bits": 81.24651749938393,
+                  "gate_passed": true,
+                  "interactive_union_bound_bits": 100.16865032449792,
+                  "policy": "shz-whir-production-gate/v1",
+                  "regime": "JohnsonBound",
+                  "rom_with_pow_union_bound_bits": 113.57386407198588,
+                  "theorem_backed": true,
+                  "unconditionally_sound_noninteractive": false
+                },
+                "chain_freshness": {
+                  "composed_classical_merkle_bits": 119.78481374835474,
+                  "composed_quantum_bht_merkle_bits": 81.24651749938393,
+                  "gate_passed": true,
+                  "interactive_union_bound_bits": 100.35586770080391,
+                  "policy": "shz-whir-production-gate/v1",
+                  "regime": "JohnsonBound",
+                  "rom_with_pow_union_bound_bits": 113.59876144562242,
+                  "theorem_backed": true,
+                  "unconditionally_sound_noninteractive": false
+                },
+                "clearing_inclusion": {
+                  "composed_classical_merkle_bits": 119.78481374835474,
+                  "composed_quantum_bht_merkle_bits": 81.24651749938393,
+                  "gate_passed": true,
+                  "interactive_union_bound_bits": 100.35586770080391,
+                  "policy": "shz-whir-production-gate/v1",
+                  "regime": "JohnsonBound",
+                  "rom_with_pow_union_bound_bits": 113.59876144562242,
+                  "theorem_backed": true,
+                  "unconditionally_sound_noninteractive": false
+                },
+                "clearing_settlement": {
+                  "composed_classical_merkle_bits": 119.78481374835474,
+                  "composed_quantum_bht_merkle_bits": 81.24651749938393,
+                  "gate_passed": true,
+                  "interactive_union_bound_bits": 100.35586770080391,
+                  "policy": "shz-whir-production-gate/v1",
+                  "regime": "JohnsonBound",
+                  "rom_with_pow_union_bound_bits": 113.59876144562242,
+                  "theorem_backed": true,
+                  "unconditionally_sound_noninteractive": false
+                }
+              },
+              "live_tip_height": 1355,
+              "live_tip_hash": "000000e9185f5a474ab95d20bf139924e561d0007945f3a751b9165c108a8f49",
+              "live_tip_timestamp": 1798043887,
+              "role": "guardian0",
+              "policy_sha256": "31567b7931d01b7460659004605766c280e3309ecbbaf8cc1de85147bcaae93f",
+              "fingerprint": "65c1c4ec609595dee6b3886d2fb4c5a1df6e7eece22f98213bab6a9edd7392b6",
+              "record_sha256": "93b1a38a672d6e47fc05a9aa1a6f8b4e9c126b3d6e57658e257e329bb0b8f0a2",
+              "unsigned_sha256": "466c96df5d3371afe83cdd1b447e51ba36aaf7ca4172fafa52b9a62425ad3e1d",
+              "bip143_all": "be4fdf48d04183157b8305bccc2571a173a790c98c2d0d569286c61c1c138c5d",
+              "receipt": {
+                "backend": "pure-cpu-verifier",
+                "classical_security_bits": 116,
+                "envelope_bytes": 1025610,
+                "envelope_sha256": "c47868f9eee7fdad30a983839f0b7e9ac09c1cb34d1044139cb635bc91ffe768",
+                "honest_verdict": "accepted",
+                "honesty": {
+                  "bitvm3_onchain_verified": false,
+                  "custody_authorized": false,
+                  "mainnet_funded_verdict_binding": false,
+                  "native_statement_verified": true,
+                  "offchain_whir_proof_verified": true,
+                  "pure_cpu_verifier_zero_cuda": true,
+                  "vk_authenticated": true
+                },
+                "negative_controls_checked": 0,
+                "negative_controls_rejected": 0,
+                "profile_id": "r1_f6_4_p16",
+                "proof_bytes": 1023165,
+                "public_inputs_bytes": 2312,
+                "relation_id": "shz/espresso-release-pqgc05/v1",
+                "schema": "shz-whir-proof-receipt/v1",
+                "soundness_assumption": "JohnsonBound",
+                "statement_sha256": "93b1a38a672d6e47fc05a9aa1a6f8b4e9c126b3d6e57658e257e329bb0b8f0a2",
+                "status": "accepted",
+                "vk_sha256": "ee146cd80b0ec03b78ecbcbb0c86dfcfcb524f65507dbc104b7f5a4e5d9eb39a"
+              },
+              "soundness_gate": {
+                "composed_classical_merkle_bits": 120.04784815418853,
+                "composed_quantum_bht_merkle_bits": 81.33419563466187,
+                "gate_passed": true,
+                "interactive_union_bound_bits": 100.62058919664102,
+                "policy": "shz-whir-production-gate/v1",
+                "regime": "JohnsonBound",
+                "rom_with_pow_union_bound_bits": 113.91634463985923,
+                "theorem_backed": true,
+                "unconditionally_sound_noninteractive": false
+              },
+              "vk_in_memory_hit": true,
+              "verify_ms": 36.8758,
+              "releases": 1
+            },
+            "guardian1": {
+              "v3_record_sha256": {
+                "oracle_top": "0c904042133649fee593feb9e2dc5c7c07dcbbc70c4f0f4ad432ad126131b2d9",
+                "oracle_bot": "3c5561de8531ee13fdf6e206ee467a200703b5cc62a04370631ba86fd55c74fa",
+                "chain_freshness": "54ef4d6630b856ab604649c28737c7a0d0d1c97ff12377136f8f6cd2f3b28e42",
+                "clearing_inclusion": "eae9defa59ed79abbbe2de8939e48a1e4c031fdc15bc4fcb93a5624a34d463b1",
+                "clearing_settlement": "55bea6d61cc96e4d1ac2ef4fb1c75f28203978a79b98d1628d95680c8732dd93"
+              },
+              "v3_receipts": {
+                "oracle_top": {
+                  "backend": "pure-cpu-verifier",
+                  "classical_security_bits": 116,
+                  "envelope_bytes": 1448443,
+                  "envelope_sha256": "02b67801547cc6462a4117eb0fdd52ae0ba60f0212afc0fce64ca0365a9a30ee",
+                  "honest_verdict": "accepted",
+                  "honesty": {
+                    "bitvm3_onchain_verified": false,
+                    "custody_authorized": false,
+                    "mainnet_funded_verdict_binding": false,
+                    "native_statement_verified": true,
+                    "offchain_whir_proof_verified": true,
+                    "pure_cpu_verifier_zero_cuda": true,
+                    "vk_authenticated": true
+                  },
+                  "negative_controls_checked": 0,
+                  "negative_controls_rejected": 0,
+                  "profile_id": "r1_f6_4_p16",
+                  "proof_bytes": 1447668,
+                  "public_inputs_bytes": 648,
+                  "relation_id": "tl/oracle-ed25519-top/v2",
+                  "schema": "shz-whir-proof-receipt/v1",
+                  "soundness_assumption": "JohnsonBound",
+                  "statement_sha256": "0c904042133649fee593feb9e2dc5c7c07dcbbc70c4f0f4ad432ad126131b2d9",
+                  "status": "accepted",
+                  "vk_sha256": "7386109450732486866a09fc0eb2da434db5e68dcb8f7282c387c168978294e6"
+                },
+                "oracle_bot": {
+                  "backend": "pure-cpu-verifier",
+                  "classical_security_bits": 116,
+                  "envelope_bytes": 1447803,
+                  "envelope_sha256": "b0b2e703188a53f4b93395a97b4cc46239f02171943953a6cf241c86122d8991",
+                  "honest_verdict": "accepted",
+                  "honesty": {
+                    "bitvm3_onchain_verified": false,
+                    "custody_authorized": false,
+                    "mainnet_funded_verdict_binding": false,
+                    "native_statement_verified": true,
+                    "offchain_whir_proof_verified": true,
+                    "pure_cpu_verifier_zero_cuda": true,
+                    "vk_authenticated": true
+                  },
+                  "negative_controls_checked": 0,
+                  "negative_controls_rejected": 0,
+                  "profile_id": "r1_f6_4_p16",
+                  "proof_bytes": 1447540,
+                  "public_inputs_bytes": 136,
+                  "relation_id": "tl/oracle-ed25519-bot/v2",
+                  "schema": "shz-whir-proof-receipt/v1",
+                  "soundness_assumption": "JohnsonBound",
+                  "statement_sha256": "3c5561de8531ee13fdf6e206ee467a200703b5cc62a04370631ba86fd55c74fa",
+                  "status": "accepted",
+                  "vk_sha256": "08da03051d1982edde7df1bdd61f894594fa12a7473325ad047014df1980b1b5"
+                },
+                "chain_freshness": {
+                  "backend": "pure-cpu-verifier",
+                  "classical_security_bits": 116,
+                  "envelope_bytes": 1390892,
+                  "envelope_sha256": "73c1a90443faa5bd442037b3256f9e8876315cabff7f7da8c2d3692d0ee66f67",
+                  "honest_verdict": "accepted",
+                  "honesty": {
+                    "bitvm3_onchain_verified": false,
+                    "custody_authorized": false,
+                    "mainnet_funded_verdict_binding": false,
+                    "native_statement_verified": true,
+                    "offchain_whir_proof_verified": true,
+                    "pure_cpu_verifier_zero_cuda": true,
+                    "vk_authenticated": true
+                  },
+                  "negative_controls_checked": 0,
+                  "negative_controls_rejected": 0,
+                  "profile_id": "r1_f6_4_p16",
+                  "proof_bytes": 1389800,
+                  "public_inputs_bytes": 968,
+                  "relation_id": "tl/chain-freshness/v2",
+                  "schema": "shz-whir-proof-receipt/v1",
+                  "soundness_assumption": "JohnsonBound",
+                  "statement_sha256": "54ef4d6630b856ab604649c28737c7a0d0d1c97ff12377136f8f6cd2f3b28e42",
+                  "status": "accepted",
+                  "vk_sha256": "7f0b94a72ade96e44afabe251752ac0df12cef496686c1ff5590923388e7fbd2"
+                },
+                "clearing_inclusion": {
+                  "backend": "pure-cpu-verifier",
+                  "classical_security_bits": 116,
+                  "envelope_bytes": 1393263,
+                  "envelope_sha256": "bba945ed37cf25f902a85ea4e9c0066c939a22086269bbb0eb690b4864ac29a9",
+                  "honest_verdict": "accepted",
+                  "honesty": {
+                    "bitvm3_onchain_verified": false,
+                    "custody_authorized": false,
+                    "mainnet_funded_verdict_binding": false,
+                    "native_statement_verified": true,
+                    "offchain_whir_proof_verified": true,
+                    "pure_cpu_verifier_zero_cuda": true,
+                    "vk_authenticated": true
+                  },
+                  "negative_controls_checked": 0,
+                  "negative_controls_rejected": 0,
+                  "profile_id": "r1_f6_4_p16",
+                  "proof_bytes": 1392120,
+                  "public_inputs_bytes": 1016,
+                  "relation_id": "tl/clearing-inclusion/v3",
+                  "schema": "shz-whir-proof-receipt/v1",
+                  "soundness_assumption": "JohnsonBound",
+                  "statement_sha256": "eae9defa59ed79abbbe2de8939e48a1e4c031fdc15bc4fcb93a5624a34d463b1",
+                  "status": "accepted",
+                  "vk_sha256": "701bfdba724c54f1184c73acf235e49f91eba823ed8e3a6ad378bcd246d95e46"
+                },
+                "clearing_settlement": {
+                  "backend": "pure-cpu-verifier",
+                  "classical_security_bits": 116,
+                  "envelope_bytes": 1394072,
+                  "envelope_sha256": "a215d90ac798aba901a9abefc28bb21dd62aa889c74cee1c52a4b8a906a396f2",
+                  "honest_verdict": "accepted",
+                  "honesty": {
+                    "bitvm3_onchain_verified": false,
+                    "custody_authorized": false,
+                    "mainnet_funded_verdict_binding": false,
+                    "native_statement_verified": true,
+                    "offchain_whir_proof_verified": true,
+                    "pure_cpu_verifier_zero_cuda": true,
+                    "vk_authenticated": true
+                  },
+                  "negative_controls_checked": 0,
+                  "negative_controls_rejected": 0,
+                  "profile_id": "r1_f6_4_p16",
+                  "proof_bytes": 1391228,
+                  "public_inputs_bytes": 2716,
+                  "relation_id": "tl/clearing-settlement/v3",
+                  "schema": "shz-whir-proof-receipt/v1",
+                  "soundness_assumption": "JohnsonBound",
+                  "statement_sha256": "55bea6d61cc96e4d1ac2ef4fb1c75f28203978a79b98d1628d95680c8732dd93",
+                  "status": "accepted",
+                  "vk_sha256": "cc48cbe938cafd7474d7c6140db9a012e0262b0058b85cdc03ffe9bfaef841f4"
+                }
+              },
+              "v3_soundness_gates": {
+                "oracle_top": {
+                  "composed_classical_merkle_bits": 119.78481374835474,
+                  "composed_quantum_bht_merkle_bits": 81.24651749938393,
+                  "gate_passed": true,
+                  "interactive_union_bound_bits": 100.16865032449792,
+                  "policy": "shz-whir-production-gate/v1",
+                  "regime": "JohnsonBound",
+                  "rom_with_pow_union_bound_bits": 113.57386407198588,
+                  "theorem_backed": true,
+                  "unconditionally_sound_noninteractive": false
+                },
+                "oracle_bot": {
+                  "composed_classical_merkle_bits": 119.78481374835474,
+                  "composed_quantum_bht_merkle_bits": 81.24651749938393,
+                  "gate_passed": true,
+                  "interactive_union_bound_bits": 100.16865032449792,
+                  "policy": "shz-whir-production-gate/v1",
+                  "regime": "JohnsonBound",
+                  "rom_with_pow_union_bound_bits": 113.57386407198588,
+                  "theorem_backed": true,
+                  "unconditionally_sound_noninteractive": false
+                },
+                "chain_freshness": {
+                  "composed_classical_merkle_bits": 119.78481374835474,
+                  "composed_quantum_bht_merkle_bits": 81.24651749938393,
+                  "gate_passed": true,
+                  "interactive_union_bound_bits": 100.35586770080391,
+                  "policy": "shz-whir-production-gate/v1",
+                  "regime": "JohnsonBound",
+                  "rom_with_pow_union_bound_bits": 113.59876144562242,
+                  "theorem_backed": true,
+                  "unconditionally_sound_noninteractive": false
+                },
+                "clearing_inclusion": {
+                  "composed_classical_merkle_bits": 119.78481374835474,
+                  "composed_quantum_bht_merkle_bits": 81.24651749938393,
+                  "gate_passed": true,
+                  "interactive_union_bound_bits": 100.35586770080391,
+                  "policy": "shz-whir-production-gate/v1",
+                  "regime": "JohnsonBound",
+                  "rom_with_pow_union_bound_bits": 113.59876144562242,
+                  "theorem_backed": true,
+                  "unconditionally_sound_noninteractive": false
+                },
+                "clearing_settlement": {
+                  "composed_classical_merkle_bits": 119.78481374835474,
+                  "composed_quantum_bht_merkle_bits": 81.24651749938393,
+                  "gate_passed": true,
+                  "interactive_union_bound_bits": 100.35586770080391,
+                  "policy": "shz-whir-production-gate/v1",
+                  "regime": "JohnsonBound",
+                  "rom_with_pow_union_bound_bits": 113.59876144562242,
+                  "theorem_backed": true,
+                  "unconditionally_sound_noninteractive": false
+                }
+              },
+              "live_tip_height": 1355,
+              "live_tip_hash": "000000e9185f5a474ab95d20bf139924e561d0007945f3a751b9165c108a8f49",
+              "live_tip_timestamp": 1798043887,
+              "role": "guardian1",
+              "policy_sha256": "3a6985621a78403dee1d586ea709acef2a24612e5f8a3e74cd7ac40caa45ae3f",
+              "fingerprint": "65c1c4ec609595dee6b3886d2fb4c5a1df6e7eece22f98213bab6a9edd7392b6",
+              "record_sha256": "93b1a38a672d6e47fc05a9aa1a6f8b4e9c126b3d6e57658e257e329bb0b8f0a2",
+              "unsigned_sha256": "466c96df5d3371afe83cdd1b447e51ba36aaf7ca4172fafa52b9a62425ad3e1d",
+              "bip143_all": "be4fdf48d04183157b8305bccc2571a173a790c98c2d0d569286c61c1c138c5d",
+              "receipt": {
+                "backend": "pure-cpu-verifier",
+                "classical_security_bits": 116,
+                "envelope_bytes": 1025610,
+                "envelope_sha256": "c47868f9eee7fdad30a983839f0b7e9ac09c1cb34d1044139cb635bc91ffe768",
+                "honest_verdict": "accepted",
+                "honesty": {
+                  "bitvm3_onchain_verified": false,
+                  "custody_authorized": false,
+                  "mainnet_funded_verdict_binding": false,
+                  "native_statement_verified": true,
+                  "offchain_whir_proof_verified": true,
+                  "pure_cpu_verifier_zero_cuda": true,
+                  "vk_authenticated": true
+                },
+                "negative_controls_checked": 0,
+                "negative_controls_rejected": 0,
+                "profile_id": "r1_f6_4_p16",
+                "proof_bytes": 1023165,
+                "public_inputs_bytes": 2312,
+                "relation_id": "shz/espresso-release-pqgc05/v1",
+                "schema": "shz-whir-proof-receipt/v1",
+                "soundness_assumption": "JohnsonBound",
+                "statement_sha256": "93b1a38a672d6e47fc05a9aa1a6f8b4e9c126b3d6e57658e257e329bb0b8f0a2",
+                "status": "accepted",
+                "vk_sha256": "ee146cd80b0ec03b78ecbcbb0c86dfcfcb524f65507dbc104b7f5a4e5d9eb39a"
+              },
+              "soundness_gate": {
+                "composed_classical_merkle_bits": 120.04784815418853,
+                "composed_quantum_bht_merkle_bits": 81.33419563466187,
+                "gate_passed": true,
+                "interactive_union_bound_bits": 100.62058919664102,
+                "policy": "shz-whir-production-gate/v1",
+                "regime": "JohnsonBound",
+                "rom_with_pow_union_bound_bits": 113.91634463985923,
+                "theorem_backed": true,
+                "unconditionally_sound_noninteractive": false
+              },
+              "vk_in_memory_hit": true,
+              "verify_ms": 36.0983,
+              "releases": 1
+            },
+            "pqsb": {
+              "v3_record_sha256": {
+                "oracle_top": "0c904042133649fee593feb9e2dc5c7c07dcbbc70c4f0f4ad432ad126131b2d9",
+                "oracle_bot": "3c5561de8531ee13fdf6e206ee467a200703b5cc62a04370631ba86fd55c74fa",
+                "chain_freshness": "54ef4d6630b856ab604649c28737c7a0d0d1c97ff12377136f8f6cd2f3b28e42",
+                "clearing_inclusion": "eae9defa59ed79abbbe2de8939e48a1e4c031fdc15bc4fcb93a5624a34d463b1",
+                "clearing_settlement": "55bea6d61cc96e4d1ac2ef4fb1c75f28203978a79b98d1628d95680c8732dd93"
+              },
+              "v3_receipts": {
+                "oracle_top": {
+                  "backend": "pure-cpu-verifier",
+                  "classical_security_bits": 116,
+                  "envelope_bytes": 1448443,
+                  "envelope_sha256": "02b67801547cc6462a4117eb0fdd52ae0ba60f0212afc0fce64ca0365a9a30ee",
+                  "honest_verdict": "accepted",
+                  "honesty": {
+                    "bitvm3_onchain_verified": false,
+                    "custody_authorized": false,
+                    "mainnet_funded_verdict_binding": false,
+                    "native_statement_verified": true,
+                    "offchain_whir_proof_verified": true,
+                    "pure_cpu_verifier_zero_cuda": true,
+                    "vk_authenticated": true
+                  },
+                  "negative_controls_checked": 0,
+                  "negative_controls_rejected": 0,
+                  "profile_id": "r1_f6_4_p16",
+                  "proof_bytes": 1447668,
+                  "public_inputs_bytes": 648,
+                  "relation_id": "tl/oracle-ed25519-top/v2",
+                  "schema": "shz-whir-proof-receipt/v1",
+                  "soundness_assumption": "JohnsonBound",
+                  "statement_sha256": "0c904042133649fee593feb9e2dc5c7c07dcbbc70c4f0f4ad432ad126131b2d9",
+                  "status": "accepted",
+                  "vk_sha256": "7386109450732486866a09fc0eb2da434db5e68dcb8f7282c387c168978294e6"
+                },
+                "oracle_bot": {
+                  "backend": "pure-cpu-verifier",
+                  "classical_security_bits": 116,
+                  "envelope_bytes": 1447803,
+                  "envelope_sha256": "b0b2e703188a53f4b93395a97b4cc46239f02171943953a6cf241c86122d8991",
+                  "honest_verdict": "accepted",
+                  "honesty": {
+                    "bitvm3_onchain_verified": false,
+                    "custody_authorized": false,
+                    "mainnet_funded_verdict_binding": false,
+                    "native_statement_verified": true,
+                    "offchain_whir_proof_verified": true,
+                    "pure_cpu_verifier_zero_cuda": true,
+                    "vk_authenticated": true
+                  },
+                  "negative_controls_checked": 0,
+                  "negative_controls_rejected": 0,
+                  "profile_id": "r1_f6_4_p16",
+                  "proof_bytes": 1447540,
+                  "public_inputs_bytes": 136,
+                  "relation_id": "tl/oracle-ed25519-bot/v2",
+                  "schema": "shz-whir-proof-receipt/v1",
+                  "soundness_assumption": "JohnsonBound",
+                  "statement_sha256": "3c5561de8531ee13fdf6e206ee467a200703b5cc62a04370631ba86fd55c74fa",
+                  "status": "accepted",
+                  "vk_sha256": "08da03051d1982edde7df1bdd61f894594fa12a7473325ad047014df1980b1b5"
+                },
+                "chain_freshness": {
+                  "backend": "pure-cpu-verifier",
+                  "classical_security_bits": 116,
+                  "envelope_bytes": 1390892,
+                  "envelope_sha256": "73c1a90443faa5bd442037b3256f9e8876315cabff7f7da8c2d3692d0ee66f67",
+                  "honest_verdict": "accepted",
+                  "honesty": {
+                    "bitvm3_onchain_verified": false,
+                    "custody_authorized": false,
+                    "mainnet_funded_verdict_binding": false,
+                    "native_statement_verified": true,
+                    "offchain_whir_proof_verified": true,
+                    "pure_cpu_verifier_zero_cuda": true,
+                    "vk_authenticated": true
+                  },
+                  "negative_controls_checked": 0,
+                  "negative_controls_rejected": 0,
+                  "profile_id": "r1_f6_4_p16",
+                  "proof_bytes": 1389800,
+                  "public_inputs_bytes": 968,
+                  "relation_id": "tl/chain-freshness/v2",
+                  "schema": "shz-whir-proof-receipt/v1",
+                  "soundness_assumption": "JohnsonBound",
+                  "statement_sha256": "54ef4d6630b856ab604649c28737c7a0d0d1c97ff12377136f8f6cd2f3b28e42",
+                  "status": "accepted",
+                  "vk_sha256": "7f0b94a72ade96e44afabe251752ac0df12cef496686c1ff5590923388e7fbd2"
+                },
+                "clearing_inclusion": {
+                  "backend": "pure-cpu-verifier",
+                  "classical_security_bits": 116,
+                  "envelope_bytes": 1393263,
+                  "envelope_sha256": "bba945ed37cf25f902a85ea4e9c0066c939a22086269bbb0eb690b4864ac29a9",
+                  "honest_verdict": "accepted",
+                  "honesty": {
+                    "bitvm3_onchain_verified": false,
+                    "custody_authorized": false,
+                    "mainnet_funded_verdict_binding": false,
+                    "native_statement_verified": true,
+                    "offchain_whir_proof_verified": true,
+                    "pure_cpu_verifier_zero_cuda": true,
+                    "vk_authenticated": true
+                  },
+                  "negative_controls_checked": 0,
+                  "negative_controls_rejected": 0,
+                  "profile_id": "r1_f6_4_p16",
+                  "proof_bytes": 1392120,
+                  "public_inputs_bytes": 1016,
+                  "relation_id": "tl/clearing-inclusion/v3",
+                  "schema": "shz-whir-proof-receipt/v1",
+                  "soundness_assumption": "JohnsonBound",
+                  "statement_sha256": "eae9defa59ed79abbbe2de8939e48a1e4c031fdc15bc4fcb93a5624a34d463b1",
+                  "status": "accepted",
+                  "vk_sha256": "701bfdba724c54f1184c73acf235e49f91eba823ed8e3a6ad378bcd246d95e46"
+                },
+                "clearing_settlement": {
+                  "backend": "pure-cpu-verifier",
+                  "classical_security_bits": 116,
+                  "envelope_bytes": 1394072,
+                  "envelope_sha256": "a215d90ac798aba901a9abefc28bb21dd62aa889c74cee1c52a4b8a906a396f2",
+                  "honest_verdict": "accepted",
+                  "honesty": {
+                    "bitvm3_onchain_verified": false,
+                    "custody_authorized": false,
+                    "mainnet_funded_verdict_binding": false,
+                    "native_statement_verified": true,
+                    "offchain_whir_proof_verified": true,
+                    "pure_cpu_verifier_zero_cuda": true,
+                    "vk_authenticated": true
+                  },
+                  "negative_controls_checked": 0,
+                  "negative_controls_rejected": 0,
+                  "profile_id": "r1_f6_4_p16",
+                  "proof_bytes": 1391228,
+                  "public_inputs_bytes": 2716,
+                  "relation_id": "tl/clearing-settlement/v3",
+                  "schema": "shz-whir-proof-receipt/v1",
+                  "soundness_assumption": "JohnsonBound",
+                  "statement_sha256": "55bea6d61cc96e4d1ac2ef4fb1c75f28203978a79b98d1628d95680c8732dd93",
+                  "status": "accepted",
+                  "vk_sha256": "cc48cbe938cafd7474d7c6140db9a012e0262b0058b85cdc03ffe9bfaef841f4"
+                }
+              },
+              "v3_soundness_gates": {
+                "oracle_top": {
+                  "composed_classical_merkle_bits": 119.78481374835474,
+                  "composed_quantum_bht_merkle_bits": 81.24651749938393,
+                  "gate_passed": true,
+                  "interactive_union_bound_bits": 100.16865032449792,
+                  "policy": "shz-whir-production-gate/v1",
+                  "regime": "JohnsonBound",
+                  "rom_with_pow_union_bound_bits": 113.57386407198588,
+                  "theorem_backed": true,
+                  "unconditionally_sound_noninteractive": false
+                },
+                "oracle_bot": {
+                  "composed_classical_merkle_bits": 119.78481374835474,
+                  "composed_quantum_bht_merkle_bits": 81.24651749938393,
+                  "gate_passed": true,
+                  "interactive_union_bound_bits": 100.16865032449792,
+                  "policy": "shz-whir-production-gate/v1",
+                  "regime": "JohnsonBound",
+                  "rom_with_pow_union_bound_bits": 113.57386407198588,
+                  "theorem_backed": true,
+                  "unconditionally_sound_noninteractive": false
+                },
+                "chain_freshness": {
+                  "composed_classical_merkle_bits": 119.78481374835474,
+                  "composed_quantum_bht_merkle_bits": 81.24651749938393,
+                  "gate_passed": true,
+                  "interactive_union_bound_bits": 100.35586770080391,
+                  "policy": "shz-whir-production-gate/v1",
+                  "regime": "JohnsonBound",
+                  "rom_with_pow_union_bound_bits": 113.59876144562242,
+                  "theorem_backed": true,
+                  "unconditionally_sound_noninteractive": false
+                },
+                "clearing_inclusion": {
+                  "composed_classical_merkle_bits": 119.78481374835474,
+                  "composed_quantum_bht_merkle_bits": 81.24651749938393,
+                  "gate_passed": true,
+                  "interactive_union_bound_bits": 100.35586770080391,
+                  "policy": "shz-whir-production-gate/v1",
+                  "regime": "JohnsonBound",
+                  "rom_with_pow_union_bound_bits": 113.59876144562242,
+                  "theorem_backed": true,
+                  "unconditionally_sound_noninteractive": false
+                },
+                "clearing_settlement": {
+                  "composed_classical_merkle_bits": 119.78481374835474,
+                  "composed_quantum_bht_merkle_bits": 81.24651749938393,
+                  "gate_passed": true,
+                  "interactive_union_bound_bits": 100.35586770080391,
+                  "policy": "shz-whir-production-gate/v1",
+                  "regime": "JohnsonBound",
+                  "rom_with_pow_union_bound_bits": 113.59876144562242,
+                  "theorem_backed": true,
+                  "unconditionally_sound_noninteractive": false
+                }
+              },
+              "live_tip_height": 1355,
+              "live_tip_hash": "000000e9185f5a474ab95d20bf139924e561d0007945f3a751b9165c108a8f49",
+              "live_tip_timestamp": 1798043887,
+              "role": "pqsb",
+              "policy_sha256": "be1afad318787144a33a068695c32a94f1016def3df6fa3820371217f617b1b9",
+              "fingerprint": "65c1c4ec609595dee6b3886d2fb4c5a1df6e7eece22f98213bab6a9edd7392b6",
+              "record_sha256": "93b1a38a672d6e47fc05a9aa1a6f8b4e9c126b3d6e57658e257e329bb0b8f0a2",
+              "unsigned_sha256": "466c96df5d3371afe83cdd1b447e51ba36aaf7ca4172fafa52b9a62425ad3e1d",
+              "bip143_all": "be4fdf48d04183157b8305bccc2571a173a790c98c2d0d569286c61c1c138c5d",
+              "receipt": {
+                "backend": "pure-cpu-verifier",
+                "classical_security_bits": 116,
+                "envelope_bytes": 1025610,
+                "envelope_sha256": "c47868f9eee7fdad30a983839f0b7e9ac09c1cb34d1044139cb635bc91ffe768",
+                "honest_verdict": "accepted",
+                "honesty": {
+                  "bitvm3_onchain_verified": false,
+                  "custody_authorized": false,
+                  "mainnet_funded_verdict_binding": false,
+                  "native_statement_verified": true,
+                  "offchain_whir_proof_verified": true,
+                  "pure_cpu_verifier_zero_cuda": true,
+                  "vk_authenticated": true
+                },
+                "negative_controls_checked": 0,
+                "negative_controls_rejected": 0,
+                "profile_id": "r1_f6_4_p16",
+                "proof_bytes": 1023165,
+                "public_inputs_bytes": 2312,
+                "relation_id": "shz/espresso-release-pqgc05/v1",
+                "schema": "shz-whir-proof-receipt/v1",
+                "soundness_assumption": "JohnsonBound",
+                "statement_sha256": "93b1a38a672d6e47fc05a9aa1a6f8b4e9c126b3d6e57658e257e329bb0b8f0a2",
+                "status": "accepted",
+                "vk_sha256": "ee146cd80b0ec03b78ecbcbb0c86dfcfcb524f65507dbc104b7f5a4e5d9eb39a"
+              },
+              "soundness_gate": {
+                "composed_classical_merkle_bits": 120.04784815418853,
+                "composed_quantum_bht_merkle_bits": 81.33419563466187,
+                "gate_passed": true,
+                "interactive_union_bound_bits": 100.62058919664102,
+                "policy": "shz-whir-production-gate/v1",
+                "regime": "JohnsonBound",
+                "rom_with_pow_union_bound_bits": 113.91634463985923,
+                "theorem_backed": true,
+                "unconditionally_sound_noninteractive": false
+              },
+              "vk_in_memory_hit": true,
+              "verify_ms": 34.6427,
+              "releases": 1
+            }
+          },
+          "v3_proofs": {
+            "oracle_top": {
+              "cli": "oracle-ed25519-top",
+              "relation_id": "tl/oracle-ed25519-top/v2",
+              "record_sha256": "0c904042133649fee593feb9e2dc5c7c07dcbbc70c4f0f4ad432ad126131b2d9",
+              "envelope_sha256": "02b67801547cc6462a4117eb0fdd52ae0ba60f0212afc0fce64ca0365a9a30ee",
+              "envelope_bytes": 1448443,
+              "vk_sha256": "7386109450732486866a09fc0eb2da434db5e68dcb8f7282c387c168978294e6",
+              "vk_bytes": 248841077,
+              "constraints": 1831809,
+              "num_vars": 1783696,
+              "max_nnz": 4157160,
+              "value_domain_size": 4194304,
+              "peak_rss_bytes": 0,
+              "strict_interactive_passed": true,
+              "interactive_union_bound_bits": 100.16865032449792,
+              "rom_with_pow_union_bound_bits": 113.57386407198588,
+              "composed_classical_merkle_bits": 119.78481374835474,
+              "parser_controls_rejected": 16
+            },
+            "oracle_bot": {
+              "cli": "oracle-ed25519-bot",
+              "relation_id": "tl/oracle-ed25519-bot/v2",
+              "record_sha256": "3c5561de8531ee13fdf6e206ee467a200703b5cc62a04370631ba86fd55c74fa",
+              "envelope_sha256": "b0b2e703188a53f4b93395a97b4cc46239f02171943953a6cf241c86122d8991",
+              "envelope_bytes": 1447803,
+              "vk_sha256": "08da03051d1982edde7df1bdd61f894594fa12a7473325ad047014df1980b1b5",
+              "vk_bytes": 219370517,
+              "constraints": 1488209,
+              "num_vars": 1446965,
+              "max_nnz": 3659452,
+              "value_domain_size": 4194304,
+              "peak_rss_bytes": 0,
+              "strict_interactive_passed": true,
+              "interactive_union_bound_bits": 100.16865032449792,
+              "rom_with_pow_union_bound_bits": 113.57386407198588,
+              "composed_classical_merkle_bits": 119.78481374835474,
+              "parser_controls_rejected": 16
+            },
+            "chain_freshness": {
+              "cli": "chain-freshness",
+              "relation_id": "tl/chain-freshness/v2",
+              "record_sha256": "54ef4d6630b856ab604649c28737c7a0d0d1c97ff12377136f8f6cd2f3b28e42",
+              "envelope_sha256": "73c1a90443faa5bd442037b3256f9e8876315cabff7f7da8c2d3692d0ee66f67",
+              "envelope_bytes": 1390892,
+              "vk_sha256": "7f0b94a72ade96e44afabe251752ac0df12cef496686c1ff5590923388e7fbd2",
+              "vk_bytes": 168568637,
+              "constraints": 1545477,
+              "num_vars": 1504348,
+              "max_nnz": 2818844,
+              "value_domain_size": 4194304,
+              "peak_rss_bytes": 0,
+              "strict_interactive_passed": true,
+              "interactive_union_bound_bits": 100.35586770080391,
+              "rom_with_pow_union_bound_bits": 113.59876144562242,
+              "composed_classical_merkle_bits": 119.78481374835474,
+              "parser_controls_rejected": 16
+            },
+            "clearing_inclusion": {
+              "cli": "clearing-inclusion",
+              "relation_id": "tl/clearing-inclusion/v3",
+              "record_sha256": "eae9defa59ed79abbbe2de8939e48a1e4c031fdc15bc4fcb93a5624a34d463b1",
+              "envelope_sha256": "bba945ed37cf25f902a85ea4e9c0066c939a22086269bbb0eb690b4864ac29a9",
+              "envelope_bytes": 1393263,
+              "vk_sha256": "701bfdba724c54f1184c73acf235e49f91eba823ed8e3a6ad378bcd246d95e46",
+              "vk_bytes": 222965357,
+              "constraints": 2032420,
+              "num_vars": 1990029,
+              "max_nnz": 3774453,
+              "value_domain_size": 4194304,
+              "peak_rss_bytes": 0,
+              "strict_interactive_passed": true,
+              "interactive_union_bound_bits": 100.35586770080391,
+              "rom_with_pow_union_bound_bits": 113.59876144562242,
+              "composed_classical_merkle_bits": 119.78481374835474,
+              "parser_controls_rejected": 16
+            },
+            "clearing_settlement": {
+              "cli": "clearing-settlement",
+              "relation_id": "tl/clearing-settlement/v3",
+              "record_sha256": "55bea6d61cc96e4d1ac2ef4fb1c75f28203978a79b98d1628d95680c8732dd93",
+              "envelope_sha256": "a215d90ac798aba901a9abefc28bb21dd62aa889c74cee1c52a4b8a906a396f2",
+              "envelope_bytes": 1394072,
+              "vk_sha256": "cc48cbe938cafd7474d7c6140db9a012e0262b0058b85cdc03ffe9bfaef841f4",
+              "vk_bytes": 225841977,
+              "constraints": 2047057,
+              "num_vars": 1996601,
+              "max_nnz": 3793082,
+              "value_domain_size": 4194304,
+              "peak_rss_bytes": 0,
+              "strict_interactive_passed": true,
+              "interactive_union_bound_bits": 100.35586770080391,
+              "rom_with_pow_union_bound_bits": 113.59876144562242,
+              "composed_classical_merkle_bits": 119.78481374835474,
+              "parser_controls_rejected": 16
+            }
+          }
+        },
+        "bundle": {
+          "schema": "tl-whir-testnet-1000block-offline-bundle",
+          "public_hex": {
+            "oracle_top": "00000008819873e925422c1ff0f99f7cc9bbb232af63a077a480a3633bee1ef68ab102fbc47a883273d455665c4a8f5a8342dc5bf80fc3e83ac4eeb7af88626f1e1878213b3e36b61250c5f392a735564e5c9db548b6532a845c331257025b7a510f552fe4d75f1f3d75d9247552860cf3d78e2cf62b16f5e5c433c7c384957f5f57c2903e2a13483d94f411af6aafe0d0fdc67365779a80cfe5dcf2000d004d",
+            "oracle_bot": "5f57c2903e2a13483d94f411af6aafe0d0fdc67365779a80cfe5dcf2000d004d",
+            "chain_freshness": "4205000000000000000001fd16f42541c39f0b850be05880353329623f782c7fde3c40abc7b667ba48050000000000000000002e75dac9a6ca3d66a2ac6a651edb919bb04ebbdaa0cc4128fc4c3b04f949050000000000000000013fa6332df1195831be7a5530376d9119ac9065cc7ca414912f4725ee0f4b05000000000000000000e9185f5a474ab95d20bf139924e561d0007945f3a751b9165c108a8f49eff82b6b55050000000000000865cd1d7b68c27eb7971f92776917c11d79f2fee07a31cbb7e1b048e72af5aa1f0dfdccfcbd15480becb82b75294bc8d75f98921527f97b2bfdb6854a2c0da47fceadc4",
+            "clearing_inclusion": "7b68c27eb7971f92776917c11d79f2fee07a31cbb7e1b048e72af5aa1f0dfdccfcbd15480becb82b75294bc8d75f98921527f97b2bfdb6854a2c0da47fceadc405611cc79313eaff3a421cc8e63d94fb4d71b8aa7c0570155e3b22f0cf80263900000000301b0f000000000000203517e7d5d39614f82930095cc4429eae0efab6b69fc93ac45b49c2ae52f0052105611cc79313eaff3a421cc8e63d94fb4d71b8aa7c0570155e3b22f0cf80263902000000102700000000000000203c9a1d85fb10d427601f4032df2e5096c66fb6ae980a849218d7fb788154ddfbc19753fcdd49d449c92c9c8c1b83bdb4e0579ecaed39f8a3bc44154eedcdc91e",
+            "clearing_settlement": "05611cc79313eaff3a421cc8e63d94fb4d71b8aa7c0570155e3b22f0cf80263900000000301b0f000000000000203517e7d5d39614f82930095cc4429eae0efab6b69fc93ac45b49c2ae52f0052105611cc79313eaff3a421cc8e63d94fb4d71b8aa7c0570155e3b22f0cf80263902000000102700000000000000203c9a1d85fb10d427601f4032df2e5096c66fb6ae980a849218d7fb788154ddfb3d733b412975ae5d317d19273320ab11bd3256eafec203739e0d4b1feb717ea248050000000000000000002e75dac9a6ca3d66a2ac6a651edb919bb04ebbdaa0cc4128fc4c3b04f9217b15f60deefa0f7ad724da2316eca970bd8426813254f1891d43ea02a3e06049050000000000000000013fa6332df1195831be7a5530376d9119ac9065cc7ca414912f4725ee0f4772fb81faac1b4d632bbe18524718946b82f48427ff6506ebc6e609d40355f5c19753fcdd49d449c92c9c8c1b83bdb4e0579ecaed39f8a3bc44154eedcdc91e8ab102fbc47a883273d455665c4a8f5a8342dc5bf80fc3e83ac4eeb7af88626f55050000000000001e1878213b3e36b61250c5f392a735564e5c9db548b6532a845c331257025b7a510f552fe4d75f1f3d75d9247552860cf3d78e2cf62b16f5e5c433c7c384957f020000000205611cc79313eaff3a421cc8e63d94fb4d71b8aa7c0570155e3b22f0cf80263900000000000100008005611cc79313eaff3a421cc8e63d94fb4d71b8aa7c0570155e3b22f0cf802639020000000007000000033814090000000000160014f9d831484de7e4dd4d5f2d24c649cd938ec646fe0000000000000000226a20aa56e34b3de2d624eae8859fd383f9dc0ca94d7c59da45c2105c915f643d6ce74424060000000000220020b713ecf5c9182f5d346cf9468805cf6f560c35e6093deec309c8d0cf327550f00865cd1d"
+          }
+        }
+      },
+      "sourceUrl": "TESTNET_1000BLOCK_WHIR_LIQUIDATION_REPORT.md"
+    },
+    {
+      "id": "tl-whir-v3-clearing-suite",
+      "title": "TradeLayer Multi-Depositor Clearing 6-Proof WHIR V3 Suite",
+      "protocol": "tradelayer",
+      "proofSystem": "Spartan-WHIR",
+      "network": "isolated-signet",
+      "enforcementModel": "offchain-6proof-whir-gated-espresso-signer-quorum",
+      "l1ScriptEnforced": false,
+      "productionQualified": false,
+      "verifiedLive": true,
+      "txid": "df195b35cd97b387978b282b76eb1a9faac1f49df58fc1bee52eae6d13e26e26",
+      "blockHeight": 121,
+      "totalConstraints": 8944972,
+      "securityBits": 100.17,
+      "soundnessRegime": "JohnsonBound (r1_f6_4_p16)",
+      "vramMiB": 0,
+      "circuits": [
+        {
+          "key": "oracle_top",
+          "relationId": "tl/oracle-ed25519-top/v2",
+          "vkSha256": "7386109450732486866a09fc0eb2da434db5e68dcb8f7282c387c168978294e6",
+          "constraints": 1831809,
+          "envelopeBytes": 1450747,
+          "interactiveBits": 100.16865032449792,
+          "parserControlsRejected": 16
+        },
+        {
+          "key": "oracle_bot",
+          "relationId": "tl/oracle-ed25519-bot/v2",
+          "vkSha256": "08da03051d1982edde7df1bdd61f894594fa12a7473325ad047014df1980b1b5",
+          "constraints": 1488209,
+          "envelopeBytes": 1447163,
+          "interactiveBits": 100.16865032449792,
+          "parserControlsRejected": 16
+        },
+        {
+          "key": "chain_freshness",
+          "relationId": "tl/chain-freshness/v2",
+          "vkSha256": "7f0b94a72ade96e44afabe251752ac0df12cef496686c1ff5590923388e7fbd2",
+          "constraints": 1545477,
+          "envelopeBytes": 1391980,
+          "interactiveBits": 100.35586770080391,
+          "parserControlsRejected": 16
+        },
+        {
+          "key": "clearing_inclusion",
+          "relationId": "tl/clearing-inclusion/v3",
+          "vkSha256": "701bfdba724c54f1184c73acf235e49f91eba823ed8e3a6ad378bcd246d95e46",
+          "constraints": 2032420,
+          "envelopeBytes": 1391055,
+          "interactiveBits": 100.35586770080391,
+          "parserControlsRejected": 16
+        },
+        {
+          "key": "clearing_settlement",
+          "relationId": "tl/clearing-settlement/v3",
+          "vkSha256": "cc48cbe938cafd7474d7c6140db9a012e0262b0058b85cdc03ffe9bfaef841f4",
+          "constraints": 2047057,
+          "envelopeBytes": 1395096,
+          "interactiveBits": 100.35586770080391,
+          "parserControlsRejected": 16
+        }
+      ],
+      "sourceUrl": "ESPRESSOVM_WHIR_ORACLE_CUSTODY_EVAL.md"
+    },
+    {
+      "id": "tl-whir-v2-general-suite",
+      "title": "TradeLayer General Multi-Holder Block 6-Proof WHIR V2 Suite",
+      "protocol": "tradelayer",
+      "proofSystem": "Spartan-WHIR",
+      "network": "isolated-signet",
+      "enforcementModel": "offchain-6proof-whir-gated-espresso-signer-quorum",
+      "l1ScriptEnforced": false,
+      "productionQualified": false,
+      "verifiedLive": true,
+      "txid": "ce32c30e952c8dc5651ae039dd14b8c009af188ef8a83ef7ac89e9f6bfd45835",
+      "blockHeight": 121,
+      "totalConstraints": 8983432,
+      "securityBits": 100.17,
+      "soundnessRegime": "JohnsonBound (r1_f6_4_p16)",
+      "vramMiB": 0,
+      "sourceUrl": "ESPRESSOVM_WHIR_ORACLE_CUSTODY_EVAL.md"
+    },
+    {
+      "id": "tl-whir-v1-redemption",
+      "title": "TradeLayer Singleton Signet Redemption WHIR V1 Proof",
+      "protocol": "tradelayer",
+      "proofSystem": "Spartan-WHIR",
+      "network": "isolated-signet",
+      "enforcementModel": "offchain-2proof-whir-gated-espresso-signer-quorum",
+      "l1ScriptEnforced": false,
+      "productionQualified": false,
+      "verifiedLive": true,
+      "txid": "e93cf133928e0e374e38d9109dcfd0794e7704f04e5b4cb9ecba60c9ee252932",
+      "blockHeight": 119,
+      "totalConstraints": 1391429,
+      "securityBits": 100,
+      "soundnessRegime": "JohnsonBound (tl/private-signet-redemption/v1)",
+      "vramMiB": 0,
+      "sourceUrl": "ESPRESSOVM_WHIR_ORACLE_CUSTODY_EVAL.md"
+    },
+    {
+      "id": "shz-testnet4-3party-nova",
+      "title": "SatsHedgeZero / Lightninger Live Testnet4 3-Party Nova CompressedSNARK",
+      "protocol": "lightninger",
+      "proofSystem": "Nova CompressedSNARK",
+      "network": "bitcoin-testnet4",
+      "enforcementModel": "testnet4-atomic-dlc-clearing-plus-nova-snark",
+      "l1ScriptEnforced": false,
+      "productionQualified": false,
+      "verifiedLive": true,
+      "txid": "c9136b4e090d92e00ffb76416d2af207146abacc095c452443f77160cc3c4551",
+      "blockHeight": 162905,
+      "explorerUri": "c9136b4e090d92e00ffb76416d2af207146abacc095c452443f77160cc3c4551",
+      "totalConstraints": null,
+      "securityBits": 128,
+      "soundnessRegime": "Nova IVC + CompressedSNARK (Pallas/Vesta)",
+      "vramMiB": 0,
+      "summary": "Live Public Bitcoin Testnet4 3-Party, 3-Trade ($80k -> $100k -> $125k) Collated DLC Margin Clearing + BitVM3 Nova CompressedSNARK",
+      "sourceUrl": "testnet4_live_3party_clearing_receipt.json"
+    },
+    {
+      "id": "shz-testnet4-bob-offline-nova",
+      "title": "SatsHedgeZero / Lightninger Live Testnet4 Bob-Offline MNR-03 Nova Proof",
+      "protocol": "lightninger",
+      "proofSystem": "Nova CompressedSNARK",
+      "network": "bitcoin-testnet4",
+      "enforcementModel": "testnet4-bob-offline-routed-clearing-plus-nova-snark",
+      "l1ScriptEnforced": false,
+      "productionQualified": false,
+      "verifiedLive": true,
+      "txid": "ca258b44b2700a493360512bc5d6f7f4640ed794edd90ed6d3560d61af8470c1",
+      "blockHeight": 162934,
+      "explorerUri": "ca258b44b2700a493360512bc5d6f7f4640ed794edd90ed6d3560d61af8470c1",
+      "securityBits": 128,
+      "soundnessRegime": "Oracle-Bound Nova IVC (Bob 100% Offline)",
+      "vramMiB": 0,
+      "summary": "Live Public Bitcoin Testnet4 SHZ-MNR-03 3-Party Multilateral Atomic Clearing with Bob 100% Offline (0x83) + Native Pyth Pro + lnm-nova CompressedSNARK",
+      "sourceUrl": "mnr03_testnet4_bob_offline_receipt.json"
+    },
+    {
+      "id": "shz-core33k-nova",
+      "title": "SatsHedgeZero Core Regtest 33k-Row Atomic DLC Clearing Nova SNARK",
+      "protocol": "lightninger",
+      "proofSystem": "Nova CompressedSNARK",
+      "network": "bitcoin-regtest",
+      "enforcementModel": "core-regtest-dlc-clearing-plus-nova-snark",
+      "l1ScriptEnforced": false,
+      "productionQualified": false,
+      "verifiedLive": true,
+      "txid": "45617343f9f1b0782675b8a054c7d8a5b7b222e45b844a78554c75f9ed1bfeea",
+      "securityBits": 128,
+      "soundnessRegime": "Nova CompressedSNARK + Bitcoin Core Spend Enforced",
+      "vramMiB": 0,
+      "summary": "3-Party, 3-Trade ($50k -> $55k -> $60k) Collated DLC Margin Clearing via BitVM3 Nova & Bitcoin Core",
+      "sourceUrl": "clearing_33k_core_nova_receipt.json"
+    },
+    {
+      "id": "shz-whir-soundness-gate",
+      "title": "SatsHedgeZero Pinned Theorem-Backed WHIR Soundness Release Gate",
+      "protocol": "lightninger",
+      "proofSystem": "Spartan-WHIR",
+      "network": "offline-soundness-gate",
+      "enforcementModel": "theorem-backed-soundness-policy-gate",
+      "l1ScriptEnforced": false,
+      "productionQualified": false,
+      "verifiedLive": true,
+      "securityBits": 100.58,
+      "soundnessRegime": "UniqueDecoding [ACFY24] / JohnsonBound [CCC 2026]; rejects CapacityBound [arXiv:2604.09724]",
+      "vramMiB": 0,
+      "summary": "21/21 production configs passed; 2/2 negative controls rejected",
+      "sourceUrl": "whir_soundness_release_gate.json"
+    },
+    {
+      "id": "utxoref-bitvm3-whir-dispute",
+      "title": "UTXO-Ref Bitcoin L1 Taproot BitVM3 WHIR Proof-Dispute Bond (36,387 Leaves)",
+      "protocol": "utxoref",
+      "proofSystem": "BitVM3 Taproot + Lean 4",
+      "network": "isolated-regtest-core31",
+      "enforcementModel": "bitcoin-l1-nums-taproot-disprove-slashing",
+      "l1ScriptEnforced": true,
+      "fullWhirL1ScriptVerified": false,
+      "productionQualified": false,
+      "verifiedLive": true,
+      "txid": "f0d0abf87292e2051572714ad0ae44b76a56767ab8fb9ee5970dfe193fc83152",
+      "blockHeight": 117,
+      "totalConstraints": 7144,
+      "taprootLeaves": 36387,
+      "securityBits": 128,
+      "soundnessRegime": "NUMS Taproot SHA-256 Bit-Commitments + 1-of-N Challenger Slashing + Lean 4",
+      "vramMiB": 0,
+      "summary": "Bitcoin L1 Tapscript enforces bond custody, CSV=6 timeout, and 1-of-N challenger slashing for WHIR V3 12-bridge linkage + 31-bit KoalaBear fold gate + wire equivocation (full 6.89B-gate WHIR verifier remains off-chain)",
+      "sourceUrl": "UTXOREF_BITVM3_WHIR_L1_DISPUTE_REPORT.md"
+    },
+    {
+      "id": "utxoref-ark-zk-miniscript",
+      "title": "UTXO-Ref Ark ZK Miniscript 5-Role Taproot Proof Corpus",
+      "protocol": "utxoref",
+      "proofSystem": "Cairo / Stwo",
+      "network": "offline-corpus",
+      "enforcementModel": "cairo-stwo-miniscript-claim-corpus",
+      "l1ScriptEnforced": false,
+      "productionQualified": false,
+      "verifiedLive": true,
+      "securityBits": 96,
+      "soundnessRegime": "Cairo-Stwo Proof Receipts (5 Ark Miniscript Roles)",
+      "vramMiB": 0,
+      "roles": [
+        {
+          "role": "cooperative_round",
+          "claimId": "40b3577b81a5e644758c5864a6333bba33cc230b3fda3061f7fcd5b180f3ebd4",
+          "receiptId": "9b8f3a7342bf1815c2951aa62b6dc5b03f006160db2c7c8a29d6ca8ddede6eec",
+          "verified": true,
+          "selectedTaprootPath": {
+            "algorithm": "ark_tapbranch_v1_structural_sha256",
+            "maxDepth": 3,
+            "selectedLeafRole": "cooperative_round",
+            "selectedTapLeafHash": "8dc604fa7fe0838318061c62ab48a284cf78f649705a11c0bf6a654c0072cc3a",
+            "taprootLeafRoot": "c97ebd1a80a2872a8a5ebf409d8493a33fe46762dac1f1ef74430252fa3836f8",
+            "pathDepth": 3,
+            "path": [
+              {
+                "level": 0,
+                "siblingSide": "right",
+                "siblingNodeKind": "leaf",
+                "siblingRole": "owner_csv_exit",
+                "siblingHash": "6e1f2643eb32ddd2be8c61434610158124acecf9e74b7843c0bbdf0565f51536"
+              },
+              {
+                "level": 1,
+                "siblingSide": "right",
+                "siblingNodeKind": "branch",
+                "siblingRole": null,
+                "siblingHash": "bff956c63945a5806280b96ff171a6ea4700095d69ba9cbe453cba570a57a900"
+              },
+              {
+                "level": 2,
+                "siblingSide": "right",
+                "siblingNodeKind": "leaf",
+                "siblingRole": "utxoref_challenge_publication",
+                "siblingHash": "29087138601b332a91f24f03d4c02e40ba5b6f505bdf6b3668b3a0165f43b5a6"
+              }
+            ],
+            "pathCommitment": "bf064b8224e74e9605f43c562397470704546ece370e4b9a76b42d517aa94f07"
+          },
+          "taprootLeafCount": 5,
+          "proofSystem": "cairo-stwo-ark-miniscript"
+        },
+        {
+          "role": "owner_csv_exit",
+          "claimId": "589f156dbccb89aab19cd2cb3fcea21bc6bf0bbc192240c883f7c0732d99d3c1",
+          "receiptId": "e263fe258ba8a08d30df6faab334dbc6cf1012c1674f84552cce38bcf50cc5e5",
+          "verified": true,
+          "selectedTaprootPath": {
+            "algorithm": "ark_tapbranch_v1_structural_sha256",
+            "maxDepth": 3,
+            "selectedLeafRole": "owner_csv_exit",
+            "selectedTapLeafHash": "6e1f2643eb32ddd2be8c61434610158124acecf9e74b7843c0bbdf0565f51536",
+            "taprootLeafRoot": "c97ebd1a80a2872a8a5ebf409d8493a33fe46762dac1f1ef74430252fa3836f8",
+            "pathDepth": 3,
+            "path": [
+              {
+                "level": 0,
+                "siblingSide": "left",
+                "siblingNodeKind": "leaf",
+                "siblingRole": "cooperative_round",
+                "siblingHash": "8dc604fa7fe0838318061c62ab48a284cf78f649705a11c0bf6a654c0072cc3a"
+              },
+              {
+                "level": 1,
+                "siblingSide": "right",
+                "siblingNodeKind": "branch",
+                "siblingRole": null,
+                "siblingHash": "bff956c63945a5806280b96ff171a6ea4700095d69ba9cbe453cba570a57a900"
+              },
+              {
+                "level": 2,
+                "siblingSide": "right",
+                "siblingNodeKind": "leaf",
+                "siblingRole": "utxoref_challenge_publication",
+                "siblingHash": "29087138601b332a91f24f03d4c02e40ba5b6f505bdf6b3668b3a0165f43b5a6"
+              }
+            ],
+            "pathCommitment": "bcc9cd524c3d23cd98394c734379b0c62eb272c2ca6c819d415a08e70c5d29b3"
+          },
+          "taprootLeafCount": 5,
+          "proofSystem": "cairo-stwo-ark-miniscript"
+        },
+        {
+          "role": "asp_forfeit_guard",
+          "claimId": "aeaecf93d8206db4e0a66d72e75580d0ab70a17dab6efdbfa8c57782816cbae2",
+          "receiptId": "45cf25cad368ae31ce24a9368723a790509b416f0aebe195d8be7afff0477817",
+          "verified": true,
+          "selectedTaprootPath": {
+            "algorithm": "ark_tapbranch_v1_structural_sha256",
+            "maxDepth": 3,
+            "selectedLeafRole": "asp_forfeit_guard",
+            "selectedTapLeafHash": "55ac950d92b70e5d8ae4a3c5f7f80305ad366ff594ce73e2ab50ee7a629536e6",
+            "taprootLeafRoot": "c97ebd1a80a2872a8a5ebf409d8493a33fe46762dac1f1ef74430252fa3836f8",
+            "pathDepth": 3,
+            "path": [
+              {
+                "level": 0,
+                "siblingSide": "right",
+                "siblingNodeKind": "leaf",
+                "siblingRole": "dlc_virtual_cet_settlement",
+                "siblingHash": "fa43d12f2f77e6aa29dd88cf370ff5b18f15ebf3385db339fd00be69895f3b92"
+              },
+              {
+                "level": 1,
+                "siblingSide": "left",
+                "siblingNodeKind": "branch",
+                "siblingRole": null,
+                "siblingHash": "c14545b24183f27a73455944b15934f9e10b88fcbd87895a1130dd25b6284fc3"
+              },
+              {
+                "level": 2,
+                "siblingSide": "right",
+                "siblingNodeKind": "leaf",
+                "siblingRole": "utxoref_challenge_publication",
+                "siblingHash": "29087138601b332a91f24f03d4c02e40ba5b6f505bdf6b3668b3a0165f43b5a6"
+              }
+            ],
+            "pathCommitment": "88dd5e20f12e38963089df7fdf7e42081358354d4454df314f6b40acab3ef259"
+          },
+          "taprootLeafCount": 5,
+          "proofSystem": "cairo-stwo-ark-miniscript"
+        },
+        {
+          "role": "dlc_virtual_cet_settlement",
+          "claimId": "de252ed6c94d57221cf3874da2edc3a2014bc6ddb54cbaa97f1fbe2614108e11",
+          "receiptId": "e7b3c9e6f984695fd31788d20ff6437d7ce9889df17d4e2ded2e65f3634ce05c",
+          "verified": true,
+          "selectedTaprootPath": {
+            "algorithm": "ark_tapbranch_v1_structural_sha256",
+            "maxDepth": 3,
+            "selectedLeafRole": "dlc_virtual_cet_settlement",
+            "selectedTapLeafHash": "fa43d12f2f77e6aa29dd88cf370ff5b18f15ebf3385db339fd00be69895f3b92",
+            "taprootLeafRoot": "c97ebd1a80a2872a8a5ebf409d8493a33fe46762dac1f1ef74430252fa3836f8",
+            "pathDepth": 3,
+            "path": [
+              {
+                "level": 0,
+                "siblingSide": "left",
+                "siblingNodeKind": "leaf",
+                "siblingRole": "asp_forfeit_guard",
+                "siblingHash": "55ac950d92b70e5d8ae4a3c5f7f80305ad366ff594ce73e2ab50ee7a629536e6"
+              },
+              {
+                "level": 1,
+                "siblingSide": "left",
+                "siblingNodeKind": "branch",
+                "siblingRole": null,
+                "siblingHash": "c14545b24183f27a73455944b15934f9e10b88fcbd87895a1130dd25b6284fc3"
+              },
+              {
+                "level": 2,
+                "siblingSide": "right",
+                "siblingNodeKind": "leaf",
+                "siblingRole": "utxoref_challenge_publication",
+                "siblingHash": "29087138601b332a91f24f03d4c02e40ba5b6f505bdf6b3668b3a0165f43b5a6"
+              }
+            ],
+            "pathCommitment": "78e258989a2cbd1b6a75a330353be1076ee7289ae978f164184a9342aab614e9"
+          },
+          "taprootLeafCount": 5,
+          "proofSystem": "cairo-stwo-ark-miniscript"
+        },
+        {
+          "role": "utxoref_challenge_publication",
+          "claimId": "283ccd1b82b5b0f5b0182b828466e04da60da30eae0410bbc5ea1b9d2d3936bd",
+          "receiptId": "9e8cf05d6d7d58b10265ff065de8b1339415c7cfaf482e597cfe3e657e4e1f39",
+          "verified": true,
+          "selectedTaprootPath": {
+            "algorithm": "ark_tapbranch_v1_structural_sha256",
+            "maxDepth": 3,
+            "selectedLeafRole": "utxoref_challenge_publication",
+            "selectedTapLeafHash": "29087138601b332a91f24f03d4c02e40ba5b6f505bdf6b3668b3a0165f43b5a6",
+            "taprootLeafRoot": "c97ebd1a80a2872a8a5ebf409d8493a33fe46762dac1f1ef74430252fa3836f8",
+            "pathDepth": 1,
+            "path": [
+              {
+                "level": 2,
+                "siblingSide": "left",
+                "siblingNodeKind": "branch",
+                "siblingRole": null,
+                "siblingHash": "785b966f7f55f690972556df596e1913e83e64ff1f7d9ce5ed21db010fa3ec77"
+              }
+            ],
+            "pathCommitment": "0f3c43506b1311777de98a8a69e72bb4524ba5d09dda5e48a4c72428ed36b256"
+          },
+          "taprootLeafCount": 5,
+          "proofSystem": "cairo-stwo-ark-miniscript"
+        }
+      ],
+      "summary": "5 verified Ark ZK Miniscript claims: cooperative_round, owner_csv_exit, asp_forfeit_guard, dlc_virtual_cet_settlement, utxoref_challenge_publication",
+      "sourceUrl": "ark_zk_miniscript"
+    },
+    {
+      "id": "utxoref-shinigami-virtual-cet",
+      "title": "UTXO-Ref Shinigami-Stwo Virtual CET Proofs (17 / 101 / 1,001 Outcomes)",
+      "protocol": "utxoref",
+      "proofSystem": "Shinigami-Stwo",
+      "network": "offline-corpus",
+      "enforcementModel": "virtual-cet-zero-materialized-cet-proof",
+      "l1ScriptEnforced": false,
+      "productionQualified": false,
+      "verifiedLive": false,
+      "securityBits": 96,
+      "soundnessRegime": "Shinigami-Stwo (0 materialized CETs for 1,001 outcomes)",
+      "vramMiB": 0,
+      "outcomes": [
+        {
+          "receiptId": "dbd69f94ecf07dc5aa799ac7c8c70f10915217287f473ec0666209cdbbb5fe8b",
+          "claimId": "c4b1dde132c5b16c8fac3e4f6fa61e6011bd03334ab58daca020fe8a03bb1324",
+          "proofSystem": "shinigami-stwo",
+          "outcomeCount": 17,
+          "materializedCetCount": 0,
+          "bindingCommitment": "0x41036c6cd88532a744f6c90940aa477b8c11b0b",
+          "verified": true
+        },
+        {
+          "receiptId": "2f5f7587c6c9476c7b4fdc75655223c2944a5881532ca14ea88de2cef046e97b",
+          "claimId": "2825d7f388d5fd60fcc680ca4ddfada223a308d3b49556c9d02d39e2df415bef",
+          "proofSystem": "shinigami-stwo",
+          "outcomeCount": 101,
+          "materializedCetCount": 0,
+          "bindingCommitment": "0x456e99ebacae5d27d9c5c9cd19b8a3c5284a95d",
+          "verified": false
+        },
+        {
+          "receiptId": "0bc431c43fe5e80aa2852876c1d97015e8d2492f948edd5606b627f469af8e8a",
+          "claimId": "51c0abb9dca0adb606c2c264df4577ade7c7142ee7c4e0bc7233017b05e5c97d",
+          "proofSystem": "shinigami-stwo",
+          "outcomeCount": 1001,
+          "materializedCetCount": 0,
+          "bindingCommitment": "0x4f93008734940d8c265867ddb65e1b7d8bd80fc",
+          "verified": false
+        }
+      ],
+      "summary": "Verified Stwo virtual CET compression proving 17, 101, and 1,001 outcome brackets with 0 materialized on-chain CETs",
+      "sourceUrl": "virtual_cet_proofs"
+    }
+  ]
+}

@@ -76,6 +76,10 @@
     }
   },
   "keySourceFiles": {
+    ".gitattributes": {
+      "bytes": 426,
+      "sha256": "50ab9659f589c9ad8c089ea2a6c7b775ffd5f3171ba650d6a1119c3c293b5d43"
+    },
     "package.json": {
       "bytes": 873,
       "sha256": "e567ed9a3ffe70d52c9cdfa5e07706278b9b33e0944d009a3ecc9a5ef4d62e76"
@@ -113,8 +117,8 @@
       "sha256": "b94dc0d7b4e78821c6a7bbe00876bfc4d4ab6fd78a67388a3bd4b544c6322df8"
     },
     "scripts/build_static.mjs": {
-      "bytes": 2965,
-      "sha256": "d973d100487a640f60d62356cc6238a00f094b0314082855c3f7ab946bb2464f"
+      "bytes": 3362,
+      "sha256": "b82649eb1af463059f4f68de2409db5790612814ed937957e24acffa99a0f298"
     },
     "scripts/verify_dist.mjs": {
       "bytes": 3239,

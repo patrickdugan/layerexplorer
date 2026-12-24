@@ -19,6 +19,19 @@ const DIST = outArgIdx !== -1 && process.argv[outArgIdx + 1]
   ? path.resolve(process.argv[outArgIdx + 1])
   : path.join(ROOT, 'dist');
 
+const TEXT_EXTS = new Set(['.html', '.css', '.js', '.mjs', '.json', '.svg', '.txt', '']);
+
+function copyDeterministicFile(src, dst) {
+  fs.mkdirSync(path.dirname(dst), { recursive: true });
+  const ext = path.extname(src).toLowerCase();
+  if (TEXT_EXTS.has(ext)) {
+    const normalized = fs.readFileSync(src, 'utf8').replace(/\r\n/g, '\n');
+    fs.writeFileSync(dst, normalized, 'utf8');
+  } else {
+    fs.copyFileSync(src, dst);
+  }
+}
+
 function copyRecursive(src, dst) {
   const st = fs.statSync(src);
   if (st.isDirectory()) {
@@ -27,8 +40,7 @@ function copyRecursive(src, dst) {
       copyRecursive(path.join(src, entry), path.join(dst, entry));
     }
   } else {
-    fs.mkdirSync(path.dirname(dst), { recursive: true });
-    fs.copyFileSync(src, dst);
+    copyDeterministicFile(src, dst);
   }
 }
 
@@ -38,8 +50,8 @@ fs.mkdirSync(DIST, { recursive: true });
 copyRecursive(path.join(ROOT, 'web'), DIST);
 copyRecursive(path.join(ROOT, 'data'), path.join(DIST, 'data'));
 fs.mkdirSync(path.join(DIST, 'lib'), { recursive: true });
-fs.copyFileSync(path.join(ROOT, 'lib', 'verifiers.mjs'), path.join(DIST, 'lib', 'verifiers.mjs'));
-fs.copyFileSync(path.join(ROOT, 'lib', 'search.mjs'), path.join(DIST, 'lib', 'search.mjs'));
+copyDeterministicFile(path.join(ROOT, 'lib', 'verifiers.mjs'), path.join(DIST, 'lib', 'verifiers.mjs'));
+copyDeterministicFile(path.join(ROOT, 'lib', 'search.mjs'), path.join(DIST, 'lib', 'search.mjs'));
 fs.writeFileSync(path.join(DIST, '_redirects'), '/* /index.html 200\n', 'utf8');
 
 // Compute deterministic sorted SHA-256 checksums (zero wall-clock timestamp inside!)

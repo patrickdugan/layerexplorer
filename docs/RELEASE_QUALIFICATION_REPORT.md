@@ -50,6 +50,7 @@ Every transaction (`20` indexed), ZK proof suite (`11`), Testnet4 header (`20`),
 - Hardened `/api/health` detection in `web/app.js` to verify `Content-Type: application/json` before parsing JSON (eliminates console errors under Netlify `/* /index.html 200` SPA fallback).
 - Added deterministic `dist/release-checksums.json` (zero wall-clock timestamp inside build step), `--out <dir>` flag to `scripts/build_static.mjs`, dual hash + pathname SPA routing, explicit `404 — Route Not Found` page, freshness/staleness banner (`snapshotStaleAfterDays: 7`), `online`/`offline` listeners, and graceful `503` snapshot-unavailable recovery card.
 - Fixed a regex edge case in `scripts/ingest_ecosystem.mjs` (`scrubObject`) where `[A-Z]:/` matched `https://` (`s:/`) and added URL integrity checks across all `sourcePins`, `sourceUrl`, and `explorerUri` fields in `scripts/audit_provenance.mjs`.
+- Added `.gitattributes` enforcing `eol=lf` across all text/JSON/JS/CSS/HTML/SVG files plus LF normalization inside `scripts/build_static.mjs` after the independent Windows clean-checkout replay revealed `core.autocrlf=true` altered `data/*.json` SHA-256 digests relative to Linux CI.
 
 ---
 

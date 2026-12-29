@@ -4,9 +4,10 @@ import { API_URL_BASE } from 'containers/App/constants';
 import { blockLoaded } from 'containers/BlockDetail/actions';
 
 import request from 'utils/request';
+import { encodePathSegment } from 'utils/security';
 
 export function* getBlock({ block }) {
-  const requestURL = `${API_URL_BASE}/block-transactions/${block}`;
+  const requestURL = `${API_URL_BASE}/block-transactions/${encodePathSegment(block)}`;
 
   const result = yield call(request, requestURL);
 

@@ -5,6 +5,7 @@ import { FormattedUnixDateTime } from 'components/FormattedDateTime';
 import SanitizedFormattedNumber from 'components/SanitizedFormattedNumber';
 import { Link } from 'react-router-dom';
 import { API_URL_BASE } from 'containers/App/constants';
+import { encodePathSegment, sanitizeExternalUrl } from 'utils/security';
 
 export default function TokenConfirm(props) {
 
@@ -13,12 +14,14 @@ export default function TokenConfirm(props) {
     const { components, asset } = tokenConfirmProps;
     const { AssetLogo, SubtitleDetail } = components;
 
-    const rawAssetURL = `${API_URL_BASE}/getproperty/${asset.propertyid}`;
+    const rawAssetURL = `${API_URL_BASE}/getproperty/${encodePathSegment(asset.propertyid)}`;
+    const flags = asset.flags || {};
+    const safeAssetUrl = sanitizeExternalUrl(asset.url);
 
     let asseturl;
-    if (asset.url.includes('.')) {
+    if (!flags.duplicate && !flags.scam && safeAssetUrl) {
         asseturl = (
-            <a href={asset.url} target="_blank">
+            <a href={safeAssetUrl} target="_blank" rel="noopener noreferrer">
                 {asset.url}
             </a>
         );
@@ -27,9 +30,9 @@ export default function TokenConfirm(props) {
     }
 
     let registeredMessage;
-    if (asset.flags.registered) {
+    if (flags.registered) {
         registeredMessage = (
-        <span dangerouslySetInnerHTML={{ __html: asset.rdata }} />
+        <span>{asset.rdata}</span>
         );
     } else {
         registeredMessage = (

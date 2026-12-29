@@ -73,7 +73,7 @@ class App extends React.Component {
             content="The block explorer for TradeLayer"
           />
           <link rel="canonical" href="https://omniexplorer.info" />
-          <meta name="referrer" content="always" />
+          <meta name="referrer" content="strict-origin-when-cross-origin" />
         </Helmet>
         <Header />
         <ErrorBoundary>

@@ -11,6 +11,7 @@ import { connect } from 'react-redux';
 import { routeActions } from 'redux-simple-router';
 import styled from 'styled-components';
 import SearchIcon from 'react-icons/lib/io/search';
+import { encodePathSegment } from 'utils/security';
 
 import messages from './messages';
 
@@ -47,7 +48,11 @@ class SearchBox extends React.PureComponent { // eslint-disable-line react/prefe
   }
   
   handleDoSearch(e) {
-    this.props.changeRoute(`/search/${this.state.query.trim()}`);
+    const encodedQuery = encodePathSegment(this.state.query);
+    if (!encodedQuery) {
+      return;
+    }
+    this.props.changeRoute(`/search/${encodedQuery}`);
     this.setState({ query: '' });
   }
   

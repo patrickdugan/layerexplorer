@@ -6,13 +6,12 @@ import {
 import { updateFetch } from 'components/Token/actions';
 import { addressLoaded } from 'containers/AddressDetail/actions';
 import encoderURIParams from 'utils/encoderURIParams';
+import { encodePathSegment, hasOwn } from 'utils/security';
 
 import request from 'utils/request';
 
 export function* getAddress({ addr }) {
   const requestURL = `${API_URL_BASE}/address/addr`;
-
-  console.log('addr:', addr)
 
   const body = encoderURIParams({ addr });
   const options = {
@@ -25,15 +24,17 @@ export function* getAddress({ addr }) {
   
   
   // get BTC balance from blockchain.info for the given wallet
-  const urlBTCBalance = `${API_URL_BASE}/address/addr/${addr}`;
+  const urlBTCBalance = `${API_URL_BASE}/address/addr/${encodePathSegment(addr)}`;
   const [wallet, btcBalance] = yield all([
     call(request, requestURL, options),
     call(request, urlBTCBalance),
   ]);
   // use btc balance from blockchain.info response
-  const btcBalanceValue = btcBalance[addr].final_balance;
-  const walletBTCBalance = wallet.balance.find(x => x.id === 0);
-  if (walletBTCBalance) walletBTCBalance.value = btcBalanceValue;
+  if (hasOwn(btcBalance, addr) && btcBalance[addr]) {
+    const btcBalanceValue = btcBalance[addr].final_balance;
+    const walletBTCBalance = wallet.balance.find(x => x.id === 0);
+    if (walletBTCBalance) walletBTCBalance.value = btcBalanceValue;
+  }
   
   yield put(addressLoaded(wallet));
   yield wallet.balance.map(property =>

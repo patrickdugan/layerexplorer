@@ -16,9 +16,10 @@ import moment from 'moment/src/moment';
 import SanitizedFormattedNumber from 'components/SanitizedFormattedNumber';
 import { FormattedUnixDateTime } from 'components/FormattedDateTime';
 import { API_URL_BASE } from 'containers/App/constants';
+import { encodePathSegment, sanitizeExternalUrl } from 'utils/security';
 
 function AssetInfo(asset) {
-  const rawAssetURL = `${API_URL_BASE}/getproperty/${asset.propertyid}`;
+  const rawAssetURL = `${API_URL_BASE}/getproperty/${encodePathSegment(asset.propertyid)}`;
 
   let tokenName;
   let propertyID;
@@ -66,16 +67,18 @@ function AssetInfo(asset) {
   const Strike = styled.span`
     text-decoration: line-through;
   `;
-  if (asset.flags.duplicate || asset.flags.scam) {
+  const flags = asset.flags || {};
+  const safeAssetUrl = sanitizeExternalUrl(asset.url);
+  if (flags.duplicate || flags.scam) {
     asseturl = (
       <td>
         <Strike>{asset.url}</Strike> See Warning - Be Careful
       </td>
     );
-  } else if (asset.url.includes('.')) {
+  } else if (safeAssetUrl) {
     asseturl = (
       <td>
-        <a href={asset.url} target="_blank">
+        <a href={safeAssetUrl} target="_blank" rel="noopener noreferrer">
           {asset.url}
         </a>
       </td>
@@ -85,9 +88,9 @@ function AssetInfo(asset) {
   }
 
   let registeredMessage;
-  if (asset.flags.registered) {
+  if (flags.registered) {
     registeredMessage = (
-      <td dangerouslySetInnerHTML={{ __html: asset.rdata }} />
+      <td>{asset.rdata}</td>
     );
   } else {
     registeredMessage = (

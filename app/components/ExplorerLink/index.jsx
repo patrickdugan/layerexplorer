@@ -7,6 +7,7 @@
 import React from 'react';
 
 import styled from 'styled-components';
+import { encodePathSegment, hasOwn } from 'utils/security';
 import { EXTERNAL_EXPLORER_BLOCKCHAIR, EXTERNAL_EXPLORER_OTOCASH } from './constants';
 
 const IMG = styled.img.attrs({
@@ -15,7 +16,7 @@ const IMG = styled.img.attrs({
 
 const ExternalLink = styled.a.attrs({
   target: "_blank",
-  rel: "nofollow noopener",
+  rel: "nofollow noopener noreferrer",
   className: "other-explorer",
 })``;
 
@@ -41,9 +42,12 @@ const explorers = {
 };
 
 function ExplorerLink({ explorerId, tx, className }) {
+  if (!hasOwn(explorers, explorerId)) {
+    return null;
+  }
   const explorer = explorers[explorerId];
   const logo = require(`images/external_logos/logo-${explorer.name}.png`);
-  const href = `${explorer.pathbase}${tx}`;
+  const href = `${explorer.pathbase}${encodePathSegment(tx)}`;
 
   return (
     <div className={className}>

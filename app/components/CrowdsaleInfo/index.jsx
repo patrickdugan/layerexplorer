@@ -15,6 +15,7 @@ import { FormattedUnixDateTime } from 'components/FormattedDateTime';
 import styled from 'styled-components';
 import AssetLogo from 'components/AssetLogo';
 import AssetLink from 'components/AssetLink';
+import { encodePathSegment } from 'utils/security';
 
 const StyledTD = styled.td.attrs({
   className: 'align-middle',
@@ -93,9 +94,10 @@ class CrowdsaleInfo extends React.PureComponent {
           <a
             className="btn btn-primary"
             target="_blank"
-            href={`https://www.omniwallet.org/assets/details/${
-              this.props.propertyid
-              }`}
+            rel="noopener noreferrer"
+            href={`https://www.omniwallet.org/assets/details/${encodePathSegment(
+              this.props.propertyid,
+            )}`}
           >
             Buy with
             <br/>

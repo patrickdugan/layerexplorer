@@ -3,12 +3,13 @@ import { LOAD_TRANSACTIONS, LOAD_UNCONFIRMED, SET_TRANSACTION_TYPE } from 'conta
 import { API_URL_BASE } from 'containers/App/constants';
 import request from 'utils/request';
 import encoderURIParams from 'utils/encoderURIParams';
+import { encodePathSegment } from 'utils/security';
 import { transactionsLoaded } from './actions';
 import { makeSelectTransactions } from './selectors';
 
 export function* getUnconfirmed({ addr }) {
   const requestURL = addr
-    ? `${API_URL_BASE}/address-transactions/unconfirmed/${addr}`
+    ? `${API_URL_BASE}/address-transactions/unconfirmed/${encodePathSegment(addr)}`
     : `${API_URL_BASE}/transaction/unconfirmed`;
 
   const transactions = yield call(request, requestURL);
@@ -17,7 +18,7 @@ export function* getUnconfirmed({ addr }) {
 
 export function* getTransactions({ addr }) {
   const state = yield select(makeSelectTransactions());
-  const page = state.currentPage;
+  const page = encodePathSegment(state.currentPage);
   const { txType } = state;
 
   const requestURL = addr

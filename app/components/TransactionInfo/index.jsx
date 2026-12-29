@@ -27,6 +27,7 @@ import { EXTERNAL_EXPLORER_BLOCKCHAIR, EXTERNAL_EXPLORER_OTOCASH } from 'compone
 import { CONFIRMATIONS } from 'containers/Transactions/constants';
 import { API_URL_BASE } from 'containers/App/constants';
 import getTransactionHeading from 'utils/getTransactionHeading';
+import { encodePathSegment } from 'utils/security';
 
 const StyledCard = styled(Card)`
   background-color: #2a72b5;
@@ -72,7 +73,7 @@ function TransactionInfo(props) {
   });
   const invalidReason =
     props.confirmations === 0 ? '' : `Reason: ${props.invalidreason || 'invalid transaction'}`;
-  const rawTransactionURL = `${API_URL_BASE}/transaction/tx/${props.txid}`;
+  const rawTransactionURL = `${API_URL_BASE}/transaction/tx/${encodePathSegment(props.txid)}`;
 
   let warningMessage = null;
   let dtheader;
@@ -299,7 +300,7 @@ function TransactionInfo(props) {
               <td className="field">Raw Data</td>
               <td>
                   <span id="lrawgettx">
-                    <a href={rawTransactionURL} target="_blank">
+                    <a href={rawTransactionURL} target="_blank" rel="noopener noreferrer">
                       Click here for raw transaction...
                     </a>
                   </span>

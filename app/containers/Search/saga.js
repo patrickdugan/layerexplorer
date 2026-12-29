@@ -1,6 +1,7 @@
 import { all, call, put, takeLatest } from 'redux-saga/effects';
 import request from 'utils/request';
 import encoderURIParams from 'utils/encoderURIParams';
+import { encodePathSegment, hasOwn } from 'utils/security';
 import isEmpty from 'lodash/isEmpty';
 
 import {
@@ -28,13 +29,15 @@ export function* getSearch({ query }) {
     const wallet = search.data.address;
     const address = search.query;
 
-    const urlBTCBalance = `${API_URL_BASE}/search/${address}`;
+    const urlBTCBalance = `${API_URL_BASE}/search/${encodePathSegment(address)}`;
     const btcBalance = yield call(request, urlBTCBalance);
 
     // use btc balance from blockchain.info response
-    const btcBalanceValue = btcBalance[address].final_balance;
-    const walletBTCBalance = wallet.balance.find(x => x.id === 0);
-    if (walletBTCBalance) walletBTCBalance.value = btcBalanceValue;
+    if (hasOwn(btcBalance, address) && btcBalance[address]) {
+      const btcBalanceValue = btcBalance[address].final_balance;
+      const walletBTCBalance = wallet.balance.find(x => x.id === 0);
+      if (walletBTCBalance) walletBTCBalance.value = btcBalanceValue;
+    }
   }
 
   yield put(searchLoaded(search));

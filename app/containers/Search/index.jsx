@@ -18,6 +18,7 @@ import isEmpty from 'lodash/isEmpty';
 import injectSaga from 'utils/injectSaga';
 import injectReducer from 'utils/injectReducer';
 import getPropByTx from 'utils/getPropByTx';
+import { encodePathSegment } from 'utils/security';
 
 import Wallet from 'components/Wallet';
 import TransactionInfo from 'components/TransactionInfo';
@@ -55,7 +56,6 @@ export class Search extends React.Component {
   constructor(props) {
     super(props);
     this.query = props.match.params.query.toString();
-    alert(this.query)
     this.props.loadSearch(this.query);
   }
 
@@ -101,7 +101,7 @@ export class Search extends React.Component {
           <div className="container-fluid">
             <Link
               to={{
-                pathname: `/address/${this.query}`,
+                pathname: `/address/${encodePathSegment(this.query)}`,
                 state: { state: this.props.state },
               }}
             >

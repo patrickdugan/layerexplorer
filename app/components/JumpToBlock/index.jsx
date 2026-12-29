@@ -14,6 +14,7 @@ import SearchIcon from 'react-icons/lib/io/search';
 
 import messages from './messages';
 import { Tooltip } from 'reactstrap';
+import { sanitizeNumericId } from 'utils/security';
 
 const Input = styled.input.attrs({
   type: 'number',
@@ -48,7 +49,13 @@ class JumpToBlock extends React.PureComponent {
   }
 
   handleJumpToBlock(e) {
-    this.props.changeRoute(`/block/${this.state.blockToJump.trim()}`);
+    const blockId = sanitizeNumericId(this.state.blockToJump);
+    if (!blockId || (this.props.onValidate && !this.props.onValidate(blockId))) {
+      this.setState({ tooltipOpen: true });
+      this.idTimeout = setTimeout(() => this.setState({ tooltipOpen: false }), 1500);
+      return;
+    }
+    this.props.changeRoute(`/block/${blockId}`);
     this.setState({ blockToJump: '' });
   }
 

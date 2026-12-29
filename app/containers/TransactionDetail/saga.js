@@ -4,9 +4,10 @@ import { API_URL_BASE } from 'containers/App/constants';
 import { transactionLoaded } from 'containers/TransactionDetail/actions';
 
 import request from 'utils/request';
+import { encodePathSegment } from 'utils/security';
 
 export function* getTransaction(action = {}) {
-  const txid = action.tx;
+  const txid = encodePathSegment(action.tx);
   const requestURL = `${API_URL_BASE}/transaction/tx/${txid}`;
 
   const tx = yield call(request, requestURL);

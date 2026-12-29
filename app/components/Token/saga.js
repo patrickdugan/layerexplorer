@@ -2,6 +2,7 @@
 import { delay } from 'redux-saga';
 import { all, call, fork, put, select, take, takeEvery } from 'redux-saga/effects';
 import request from 'utils/request';
+import { encodePathSegment } from 'utils/security';
 
 import { API_URL_BASE } from 'containers/App/constants';
 import { LOAD_PROPERTY, LOAD_PROPERTY_DEEP } from './constants';
@@ -62,7 +63,7 @@ function* fetchPropertyDeep(action) {
 }
 
 function* fetchProperty(propertyId) {
-  const requestURL = `${API_URL_BASE}/properties/getproperty/${propertyId}`;
+  const requestURL = `${API_URL_BASE}/properties/getproperty/${encodePathSegment(propertyId)}`;
   const property = yield call(request, requestURL);
   yield put(updateFetch(property));
 
